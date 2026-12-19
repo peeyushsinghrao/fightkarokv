@@ -5,7 +5,7 @@ uses Nitin's 22-bone skeleton and all 22 of his move clips, so every move, super
 
 ## Needs
 - Node deps in `tools/` (`npm ci` there).
-- Blender as a Python module: `pip install bpy scipy` (Python 3.11+). The pip build can't read Draco files,
+- Blender as a Python module plus helpers: `pip install bpy scipy scikit-image opencv-python-headless` (Python 3.11+). The pip build can't read Draco files,
   so the pipeline always hands Blender Draco-free copies.
 - Chrome/Chromium for the previews and the smoke test (`CHROME_PATH` env var, defaults to the Windows Chrome path).
 
@@ -21,6 +21,19 @@ uses Nitin's 22-bone skeleton and all 22 of his move clips, so every move, super
    portrait, and rebuilds the Staff Room overlay.
 4. Check in the game: `node tools/sumo3d/smoke.mjs <outDir> [--mobile]` screenshots select, entrance, punch,
    kick, grab and the Super, and fails on any page error or missing file.
+
+## Fixing what free image-to-3D models get wrong
+- `retexture`: `{ "picture": "staff/photos/<id>.png", "align": {...}, "headDelta": 25 }` repaints the texture from
+  the picture (`retexture.py`): the front is projected straight from the picture (face, skin tone, mawashi, hair),
+  the far side of a turned face is mirrored from the near side, and everything the picture can't see is recoloured
+  to the picture's colours per material. `align` is the model-to-picture fit (found automatically if left out);
+  `headDelta` turns the head to match the picture's head pose.
+- `headTurn`: `{ "deg": 65, "from": 1.36, "to": 1.47 }` turns a head that looks sideways in the source to face
+  forward, twisting smoothly through the neck.
+- `smoothHead`: smooths stair-steps on the head (brow, nose).
+- `rebuildArms`: true rebuilds each arm below the armpit as its own closed surface (`armrebuild.py`) and closes the
+  body's sides with the voxel body surface. Use it when the source has arms fused to the torso (skin tears when
+  the arm lifts). `armVoxel`, `armGrab`, `armTris`, `armTex`, `patchMargin`, `armpitDrop` tune it.
 
 ## Config (`staff/sumo3d/<id>.json`)
 `source`, `height` (normalized height, default 1.75; the spec's `modelHeight` scales him in the game),

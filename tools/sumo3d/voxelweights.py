@@ -21,9 +21,19 @@ def _sample_surface(V, F, h, rng):
     return np.concatenate([V, P, (a + b) / 2, (b + c) / 2, (c + a) / 2])
 
 
-def voxel_weights(V, F, bones, h, power=4.0, region=None, max_inf=4):
+def _seg_dist(P, a, b):
+    ab = b - a
+    t = np.clip(((P - a) @ ab) / max(ab @ ab, 1e-12), 0, 1)
+    return np.linalg.norm(P - (a + t[:, None] * ab), axis=1)
+
+
+def voxel_weights(V, F, bones, h, power=4.0, region=None, max_inf=4, parts=None, radii=None, cut_z=None, normals=None, smooth=3, medialFrac=None):
     """V (n,3) vertices, F (m,3) triangles, bones: list of (name, head(3), tail(3)), h voxel size.
-    region(name, V) -> extra distance (n,) added for that bone, or None. Returns (n, len(bones)) weights."""
+    region(name, V) -> extra distance (n,) added for that bone, or None. Returns (n, len(bones)) weights.
+    parts/radii/cut_z: optional body-part split. parts[k] is a part id per bone (0 = body, 1, 2 = arms...),
+    radii[k] its rough flesh radius. Every voxel joins the part of the bone it is nearest to relative to that
+    radius, and below height cut_z (axis 2) no path may cross between parts. That separates arms resting on
+    the hips or belly, which a plain voxel solid fuses together."""
     rng = np.random.default_rng(7)
     lo = V.min(0) - 4 * h
     dims = np.ceil((V.max(0) + 4 * h - lo) / h).astype(int) + 1
@@ -52,12 +62,57 @@ def voxel_weights(V, F, bones, h, power=4.0, region=None, max_inf=4):
                 j = np.full(len(coords), -1); j[ok] = idx[tuple(q[ok].T)]
                 m = j >= 0
                 rows.append(np.nonzero(m)[0]); cols.append(j[m]); lens.append(np.full(m.sum(), np.sqrt(dx*dx + dy*dy + dz*dz)))
-    G = coo_matrix((np.concatenate(lens), (np.concatenate(rows), np.concatenate(cols))), shape=(len(coords),) * 2).tocsr()
+    R = np.concatenate(rows); C = np.concatenate(cols); Ls = np.concatenate(lens)
+    if parts is not None:
+        pos = lo + (coords + 0.5) * h
+        rel = np.stack([_seg_dist(pos, b0, b1) / radii[k] for k, (_, b0, b1) in enumerate(bones)], axis=1)
+        part = np.asarray(parts)[np.argmin(rel, axis=1)]
+        low = (pos[R, 2] < cut_z) | (pos[C, 2] < cut_z)
+        keep = ~((part[R] != part[C]) & low)
+        R, C, Ls = R[keep], C[keep], Ls[keep]
+    G = coo_matrix((Ls, (R, C)), shape=(len(coords),) * 2).tocsr()
     # each vertex reads the nearest solid voxel
     vv = vox(V)
-    _, near = ndimage.distance_transform_edt(~solid, return_indices=True)
-    nv = near[:, vv[:, 0], vv[:, 1], vv[:, 2]].T
-    vnode = idx[nv[:, 0], nv[:, 1], nv[:, 2]]
+    vpart = None
+    if parts is not None:
+        relv = np.stack([_seg_dist(V, b0, b1) / radii[k] for k, (_, b0, b1) in enumerate(bones)], axis=1)
+        if normals is not None:
+            # skin belongs to a limb only if it faces away from that limb's bone: the body's side under a
+            # hanging arm faces the arm, so it stays with the body even where the two touch
+            for k, (_, b0, b1) in enumerate(bones):
+                if parts[k] == 0: continue
+                ab = b1 - b0
+                t = np.clip(((V - b0) @ ab) / max(ab @ ab, 1e-12), 0, 1)
+                o = V - (b0 + t[:, None] * ab)
+                facing = np.einsum('ij,ij->i', normals, o) / np.maximum(np.linalg.norm(o, axis=1), 1e-9)
+                relv[facing < -0.15, k] = np.inf
+                # skin on the arm's body side, where arm and torso were fused into one sheet, stays with
+                # the body: the arm then shows its own (double-sided) inside instead of dragging a curtain
+                if cut_z is not None and medialFrac:
+                    side = np.sign((b0 + b1)[0] / 2) or 1.0
+                    medial = -o[:, 0] * side
+                    relv[(medial > medialFrac * radii[k]) & (V[:, 2] < cut_z), k] = np.inf
+        vpart = np.asarray(parts)[np.argmin(relv, axis=1)]
+        # smooth the split over the surface (majority of neighbours) so the cut line is clean, not jagged
+        from scipy.sparse import csr_matrix
+        e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+        A = csr_matrix((np.ones(len(e) * 2), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(V),) * 2)
+        A.data[:] = 1.0
+        ids = np.unique(vpart)
+        for _ in range(8):
+            votes = np.stack([A @ (vpart == i).astype(float) + 1.5 * (vpart == i) for i in ids], axis=1)
+            vpart = ids[np.argmax(votes, axis=1)]
+        grid_part = np.full(dims, -1); grid_part[tuple(coords.T)] = part
+        vnode = np.empty(len(V), np.int64)
+        for pid in np.unique(vpart):  # a vertex reads a voxel of its own part, so arm skin never reads the hip
+            _, near = ndimage.distance_transform_edt(grid_part != pid, return_indices=True)
+            sel = np.nonzero(vpart == pid)[0]
+            nv = near[:, vv[sel, 0], vv[sel, 1], vv[sel, 2]].T
+            vnode[sel] = idx[nv[:, 0], nv[:, 1], nv[:, 2]]
+    else:
+        _, near = ndimage.distance_transform_edt(~solid, return_indices=True)
+        nv = near[:, vv[:, 0], vv[:, 1], vv[:, 2]].T
+        vnode = idx[nv[:, 0], nv[:, 1], nv[:, 2]]
     D = np.empty((len(V), len(bones)))
     for k, s in enumerate(segs):
         src = np.unique(idx[s[:, 0], s[:, 1], s[:, 2]])
@@ -68,9 +123,31 @@ def voxel_weights(V, F, bones, h, power=4.0, region=None, max_inf=4):
             if extra is not None: D[:, k] += extra
     D[~np.isfinite(D)] = 1e3
     W = 1.0 / np.power(D + 0.5 * h, power)
+    if vpart is not None:
+        # below the cut, body skin takes nothing from a limb and limb skin nothing from another part;
+        # a short ramp under the cut keeps the shoulder blend smooth
+        ramp = np.clip((V[:, 2] - cut_z) / (6 * h), 0, 1)
+        P = np.asarray(parts)
+        for k in range(len(bones)):
+            other = vpart != P[k]
+            W[other, k] *= ramp[other]
+    W /= W.sum(1, keepdims=True)
+    # smooth over the surface, never across the arm/body split below the cut
+    if smooth:
+        from scipy.sparse import csr_matrix
+        e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+        if vpart is not None:
+            ok = (vpart[e[:, 0]] == vpart[e[:, 1]]) | ((V[e[:, 0], 2] >= cut_z) & (V[e[:, 1], 2] >= cut_z))
+            e = e[ok]
+        A = csr_matrix((np.ones(len(e) * 2), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(V),) * 2)
+        A.data[:] = 1.0
+        deg = np.maximum(np.asarray(A.sum(1)).ravel(), 1)[:, None]
+        for _ in range(int(smooth)): W = 0.5 * W + 0.5 * (A @ W) / deg
     # keep the strongest few, normalized
     order = np.argsort(-W, axis=1)
     keep = np.zeros_like(W, bool); np.put_along_axis(keep, order[:, :max_inf], True, axis=1)
     W[~keep] = 0
     W /= W.sum(1, keepdims=True)
-    return W, dict(dims=dims.tolist(), solid=int(solid.sum()), nodes=len(coords))
+    info = dict(dims=dims.tolist(), solid=int(solid.sum()), nodes=len(coords))
+    if vpart is not None: info['vpart'] = vpart
+    return W, info

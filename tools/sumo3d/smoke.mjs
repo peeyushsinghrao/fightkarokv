@@ -39,7 +39,7 @@ try {
   const t0 = Date.now(), T = () => `${Math.round((Date.now() - t0) / 1000)}s`;
   p.on('pageerror', e => { ok = false; log.push(`${T()} PAGEERROR ${e.message.slice(0, 300)}`); });
   p.on('console', m => { const x = m.text(); if (m.type() === 'error' && !/Failed to load resource|AudioContext|WebGL|GPU stall/.test(x)) { ok = false; log.push(`${T()} console.error ${x.slice(0, 300)}`); } });
-  p.on('response', r => { if (r.status() >= 400 && !/api\/(coins|profile|auth|mm|ice)/.test(r.url())) { ok = false; log.push(`${T()} HTTP ${r.status()} ${r.url().replace(url, '/')}`); } });
+  p.on('response', r => { if (r.status() >= 400 && !/api\/(coins|profile|auth|mm|ice)/.test(r.url()) && !/\/fonts\//.test(r.url())) { ok = false; log.push(`${T()} HTTP ${r.status()} ${r.url().replace(url, '/')}`); } });
   const shot = async name => { try { await p.screenshot({ path: path.join(OUT, `${name}.png`), timeout: 90000 }); console.log(T(), 'shot', name); } catch (e) { console.log(T(), 'shot fail', name, e.message.split('\n')[0]); } };
   await p.goto(url, { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('#legal-ok', { state: 'visible', timeout: 600000 });

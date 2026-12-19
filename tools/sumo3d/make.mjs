@@ -33,19 +33,26 @@ if (!cfg.joints) {
   process.exit(2);
 }
 fs.writeFileSync(fitPath, JSON.stringify({ ...cfg, joints: cfg.joints }, null, 1));
+let skinSrc = W(`${id}.norm.glb`);
+if (cfg.retexture) {
+  console.log('1b/6 repaint texture from', cfg.retexture.picture);
+  py(path.join(HERE, 'retexture.py'), W(`${id}.norm.glb`), path.resolve(ROOT, cfg.retexture.picture), W(`${id}.tex.png`), fitPath);
+  node(path.join(HERE, 'settexture.mjs'), W(`${id}.norm.glb`), W(`${id}.tex.png`), W(`${id}.textured.glb`));
+  skinSrc = W(`${id}.textured.glb`);
+}
 console.log('2/6 fit preview');
 node(path.join(HERE, 'fitview.mjs'), W(`${id}.norm.glb`), fitPath, W(`${id}.fit.png`));
 const outDirs = [path.join(ROOT, 'staff/models'), path.join(ROOT, 'staff/out')];
 for (const d of outDirs) fs.mkdirSync(path.join(d, 'faces'), { recursive: true });
 for (const [tag, tris, tex, baseGlb] of [['', cfg.tris?.desktop ?? 60000, 2048, path.join(M, `${base}.glb`)], ['.mobile', cfg.tris?.mobile ?? 24000, 1024, path.join(M, `mobile/${base}.glb`)]]) {
   console.log(`3/6 skin${tag || ' desktop'} (${tris} tris)`);
-  py(path.join(HERE, 'rig.py'), W(`${id}.norm.glb`), fitPath, W(`${id}${tag}.skinned.glb`), String(tris));
+  py(path.join(HERE, 'rig.py'), skinSrc, fitPath, W(`${id}${tag}.skinned.glb`), String(tris));
   console.log(`4/6 assemble${tag || ' desktop'}`);
   node(path.join(HERE, 'assemble.mjs'), W(`${id}${tag}.skinned.glb`), fitPath, baseGlb, path.join(outDirs[0], `${id}${tag}.glb`), `--tex=${tex}`, `--name=${id}`);
   fs.copyFileSync(path.join(outDirs[0], `${id}${tag}.glb`), path.join(outDirs[1], `${id}${tag}.glb`));
 }
 console.log('5/6 portrait');
-node(path.join(ROOT, 'tools/render-glb.mjs'), `staff/models/${id}.glb`, W(`${id}_portrait_src.png`), 'head', '0', '', '0', 'clear', cfg.portrait ?? '');
+node(path.join(ROOT, 'tools/render-glb.mjs'), `staff/models/${id}.glb`, W(`${id}_portrait_src.png`), 'head', String(cfg.portraitYaw ?? 0), '', '0', 'clear', cfg.portrait ?? '');
 for (const d of outDirs) await sharp(W(`${id}_portrait_src.png`)).extract({ left: 37, top: 107, width: 615, height: 615 }).resize(320, 320, { kernel: 'lanczos3' }).webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(d, 'faces', `${id}.webp`));
 if (args.build) { console.log('6/6 build overlay'); node(path.join(ROOT, 'tools/build-staff.mjs')); }
 else console.log('6/6 skipped overlay build (pass --build, or run node tools/build-staff.mjs)');

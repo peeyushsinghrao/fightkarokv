@@ -13,7 +13,11 @@ const args = parseArgs(process.argv.slice(2));
 const [skinnedPath, fitPath, basePath, outPath] = pos;
 if (!outPath) throw new Error('usage: node assemble.mjs <skinned.glb> <fit.json> <base.glb> <out.glb> [--tex=2048]');
 const TEX = +(args.tex ?? 2048), NAME = args.name ?? 'sumo_sonii', QUALITY = +(args.quality ?? 86);
-const P = completeFit(JSON.parse(fs.readFileSync(fitPath, 'utf8')));
+const FIT = JSON.parse(fs.readFileSync(fitPath, 'utf8'));
+const P = completeFit(FIT);
+// "turn": { joint: degrees about +Y } = how far that part is turned in the source model (e.g. a head looking
+// sideways, as in the picture). It goes into the bind pose, so in the game the part faces forward again.
+const TURN = FIT.turn ?? {};
 
 // --- tiny vector / quaternion helpers ([x,y,z], [x,y,z,w]) ---
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -67,6 +71,7 @@ function solve(n) {
     const dirLocal = child ? norm(child.getTranslation()) : [0, 1, 0];
     q = qmul(qfromto(qrot(q, dirLocal), sub(P[a], P[n])), q);
   }
+  if (TURN[n]) { const h = TURN[n] * Math.PI / 360; q = qmul([0, Math.sin(h), 0, Math.cos(h)], q); }
   Wq[n] = qnorm(q);
   for (const c of node.listChildren()) if (nodes[c.getName()]) solve(c.getName());
 }
@@ -120,8 +125,10 @@ for (const sm of src.getRoot().listMeshes()) for (const sp of sm.listPrimitives(
   p.setAttribute('JOINTS_0', base.createAccessor().setType('VEC4').setArray(jo).setBuffer(buf));
   p.setIndices(base.createAccessor().setType('SCALAR').setArray(new Uint32Array(sp.getIndices().getArray())).setBuffer(buf));
   const sMat = sp.getMaterial();
-  // "AvatarBody" in the name gives it the game's skin shading (roughness .6) in its material pass
-  const m = base.createMaterial(`${NAME}_AvatarBody${mi ? '_' + mi : ''}`).setRoughnessFactor(0.6).setMetallicFactor(0);
+  // the game's material pass styles materials by name: "outfit" in it gives the matte look of the built-in
+  // fighters' bodies (roughness .88, low reflections); "AvatarBody" would make baked-photo skin look shiny and pale
+  // double-sided: image-to-3D meshes have small holes and thin flaps that would otherwise show through
+  const m = base.createMaterial(`${NAME}_outfit_skin${mi ? '_' + mi : ''}`).setRoughnessFactor(0.88).setMetallicFactor(0).setDoubleSided(true);
   if (sMat) {
     m.setBaseColorFactor(sMat.getBaseColorFactor());
     const bt = await copyTexture(sMat.getBaseColorTexture()); if (bt) m.setBaseColorTexture(bt);

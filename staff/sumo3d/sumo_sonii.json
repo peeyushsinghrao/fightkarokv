@@ -1,0 +1,121 @@
+{
+ "note": "sumo3d settings for Sumo Sonii. Source: free Hunyuan3D image-to-3D model made from the reference picture (picture kept in staff/photos/, git-ignored). Joints in normalized model space (m, +Y up, facing +Z); Right mirrors Left.",
+ "source": "staff/sumo3d/sumo_sonii.source.glb",
+ "base": "nitin",
+ "height": 1.75,
+ "tris": {
+  "desktop": 40000,
+  "mobile": 22000
+ },
+ "joints": {
+  "Hips": [
+   0,
+   0.8,
+   -0.05
+  ],
+  "LeftUpLeg": [
+   0.13,
+   0.76,
+   -0.035
+  ],
+  "LeftLeg": [
+   0.22,
+   0.36,
+   -0.06
+  ],
+  "LeftFoot": [
+   0.29,
+   0.095,
+   -0.06
+  ],
+  "LeftToeBase": [
+   0.32,
+   0.03,
+   0.08
+  ],
+  "LeftToeEnd": [
+   0.34,
+   0.02,
+   0.16
+  ],
+  "Spine": [
+   0,
+   0.92,
+   -0.08
+  ],
+  "Spine1": [
+   0,
+   1.045,
+   -0.1
+  ],
+  "Spine2": [
+   0,
+   1.19,
+   -0.1
+  ],
+  "Neck": [
+   0,
+   1.43,
+   -0.08
+  ],
+  "Head": [
+   0,
+   1.53,
+   -0.07
+  ],
+  "HeadTop": [
+   0,
+   1.75,
+   -0.07
+  ],
+  "LeftShoulder": [
+   0.04,
+   1.39,
+   -0.06
+  ],
+  "LeftArm": [
+   0.27,
+   1.33,
+   -0.05
+  ],
+  "LeftForeArm": [
+   0.39,
+   1.08,
+   -0.06
+  ],
+  "LeftHand": [
+   0.41,
+   0.87,
+   -0.01
+  ],
+  "LeftHandEnd": [
+   0.42,
+   0.77,
+   0.01
+  ]
+ },
+ "retexture": {
+  "picture": "staff/photos/sumo_sonii.png",
+  "align": {
+   "s": 813.0,
+   "ax": 0.94,
+   "tx": 508.0,
+   "ty": 1472.0
+  },
+  "headDelta": 25
+ },
+ "smoothHead": {
+  "below": 1.47,
+  "factor": 0.6,
+  "repeat": 8
+ },
+ "armpitDrop": 0.05,
+ "headTurn": {
+  "deg": 65,
+  "from": 1.36,
+  "to": 1.47
+ },
+ "rebuildArms": true,
+ "portrait": "yfrac=0.10&distmul=0.62",
+ "portraitYaw": 22
+}
