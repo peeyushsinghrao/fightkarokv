@@ -128,7 +128,7 @@ for (const sm of src.getRoot().listMeshes()) for (const sp of sm.listPrimitives(
   // the game's material pass styles materials by name: "outfit" in it gives the matte look of the built-in
   // fighters' bodies (roughness .88, low reflections); "AvatarBody" would make baked-photo skin look shiny and pale
   // double-sided: image-to-3D meshes have small holes and thin flaps that would otherwise show through
-  const m = base.createMaterial(`${NAME}_outfit_skin${mi ? '_' + mi : ''}`).setRoughnessFactor(0.88).setMetallicFactor(0).setDoubleSided(true);
+  const m = base.createMaterial(`${NAME}_outfit_skin${mi ? '_' + mi : ''}`).setRoughnessFactor(0.88).setMetallicFactor(0).setDoubleSided(args.singleSided ? false : true); // a closed (clean) mesh can cull back faces, so skin pressed into skin never shows its dark inside
   if (sMat) {
     m.setBaseColorFactor(sMat.getBaseColorFactor());
     const bt = await copyTexture(sMat.getBaseColorTexture()); if (bt) m.setBaseColorTexture(bt);

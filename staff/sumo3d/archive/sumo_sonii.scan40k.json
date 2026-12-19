@@ -1,0 +1,112 @@
+{
+ "note": "sumo3d settings for Sumo Sonii. Source: Kunal's new model (2M triangles, 4096 textures), simplified to 40k triangles with tools/sumo3d/simplify.mjs (meshoptimizer) into sumo_sonii.source.glb. Texture and colours kept as they are. Joints in normalized model space (m, +Y up, facing +Z); Right mirrors Left.",
+ "source": "staff/sumo3d/sumo_sonii.source.glb",
+ "base": "nitin",
+ "height": 1.75,
+ "tris": {
+  "desktop": 40000,
+  "mobile": 24000
+ },
+ "joints": {
+  "Hips": [
+   0,
+   0.84,
+   -0.04
+  ],
+  "LeftUpLeg": [
+   0.15,
+   0.79,
+   -0.03
+  ],
+  "LeftLeg": [
+   0.245,
+   0.37,
+   -0.1
+  ],
+  "LeftFoot": [
+   0.285,
+   0.1,
+   -0.115
+  ],
+  "LeftToeBase": [
+   0.33,
+   0.03,
+   0.04
+  ],
+  "LeftToeEnd": [
+   0.37,
+   0.02,
+   0.15
+  ],
+  "Spine": [
+   0,
+   0.95,
+   -0.1
+  ],
+  "Spine1": [
+   0,
+   1.08,
+   -0.11
+  ],
+  "Spine2": [
+   0,
+   1.22,
+   -0.11
+  ],
+  "Neck": [
+   0,
+   1.43,
+   -0.08
+  ],
+  "Head": [
+   0,
+   1.53,
+   -0.07
+  ],
+  "HeadTop": [
+   0,
+   1.75,
+   -0.07
+  ],
+  "LeftShoulder": [
+   0.06,
+   1.4,
+   -0.1
+  ],
+  "LeftArm": [
+   0.3,
+   1.33,
+   -0.12
+  ],
+  "LeftForeArm": [
+   0.42,
+   1.02,
+   -0.12
+  ],
+  "LeftHand": [
+   0.42,
+   0.85,
+   -0.045
+  ],
+  "LeftHandEnd": [
+   0.42,
+   0.74,
+   -0.01
+  ]
+ },
+ "portrait": "yfrac=0.10&distmul=0.62",
+ "portraitYaw": 0,
+ "simplify": true,
+ "yaw": -20,
+ "headTurn": {
+  "deg": 45,
+  "from": 1.36,
+  "to": 1.5
+ },
+ "capArmCut": true,
+ "partRadius": {
+  "Arm": 0.13,
+  "ForeArm": 0.1,
+  "Hand": 0.08
+ }
+}

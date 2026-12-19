@@ -54,7 +54,7 @@ for (const [tag, tris, tex, baseGlb] of [['', cfg.tris?.desktop ?? 60000, 2048, 
   console.log(`3/6 skin${tag || ' desktop'} (${tris} tris)`);
   py(path.join(HERE, 'rig.py'), src, fitPath, W(`${id}${tag}.skinned.glb`), budget);
   console.log(`4/6 assemble${tag || ' desktop'}`);
-  node(path.join(HERE, 'assemble.mjs'), W(`${id}${tag}.skinned.glb`), fitPath, baseGlb, path.join(outDirs[0], `${id}${tag}.glb`), `--tex=${tex}`, `--name=${id}`);
+  node(path.join(HERE, 'assemble.mjs'), W(`${id}${tag}.skinned.glb`), fitPath, baseGlb, path.join(outDirs[0], `${id}${tag}.glb`), `--tex=${tex}`, `--name=${id}`, ...(cfg.singleSided ? ['--singleSided'] : []));
   fs.copyFileSync(path.join(outDirs[0], `${id}${tag}.glb`), path.join(outDirs[1], `${id}${tag}.glb`));
 }
 console.log('5/6 portrait');

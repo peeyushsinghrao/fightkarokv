@@ -27,7 +27,7 @@ def _seg_dist(P, a, b):
     return np.linalg.norm(P - (a + t[:, None] * ab), axis=1)
 
 
-def voxel_weights(V, F, bones, h, power=4.0, region=None, max_inf=4, parts=None, radii=None, cut_z=None, normals=None, smooth=3, medialFrac=None):
+def voxel_weights(V, F, bones, h, power=4.0, region=None, max_inf=4, parts=None, radii=None, cut_z=None, normals=None, smooth=3, medialFrac=None, torso=None, torsoSmooth=0):
     """V (n,3) vertices, F (m,3) triangles, bones: list of (name, head(3), tail(3)), h voxel size.
     region(name, V) -> extra distance (n,) added for that bone, or None. Returns (n, len(bones)) weights.
     parts/radii/cut_z: optional body-part split. parts[k] is a part id per bone (0 = body, 1, 2 = arms...),
@@ -158,6 +158,16 @@ def voxel_weights(V, F, bones, h, power=4.0, region=None, max_inf=4, parts=None,
         A.data[:] = 1.0
         deg = np.maximum(np.asarray(A.sum(1)).ravel(), 1)[:, None]
         for _ in range(int(smooth)): W = 0.5 * W + 0.5 * (A @ W) / deg
+        # a big belly folds into the chest when the spine bends unless the trunk bones blend over a
+        # long distance; spread them further, on trunk skin only (limbs keep their sharper joints)
+        if torso is not None and torsoSmooth:
+            tcols = np.asarray(torso); trunk = W[:, tcols].sum(1) > 0.9
+            Wt = W[:, tcols].copy()
+            for _ in range(int(torsoSmooth)):
+                nx = 0.5 * Wt + 0.5 * (A @ Wt) / deg
+                Wt[trunk] = nx[trunk]
+            Wt /= np.maximum(Wt.sum(1, keepdims=True), 1e-9); W[trunk][:, tcols]
+            W[np.ix_(trunk, tcols)] = Wt[trunk] * W[trunk][:, tcols].sum(1, keepdims=True)
     # keep the strongest few, normalized
     order = np.argsort(-W, axis=1)
     keep = np.zeros_like(W, bool); np.put_along_axis(keep, order[:, :max_inf], True, axis=1)

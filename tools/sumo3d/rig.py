@@ -148,6 +148,7 @@ else:
     cut = (b(J['LeftArm']).z - float(fit.get('armpitDrop', 0.12)) * S)
     W, info = voxel_weights(V, F, bones, float(fit.get('voxel', 0.012)) * S, region=region,
                             parts=[part(n) for n, _, _ in bones], radii=[rad(n) for n, _, _ in bones], cut_z=cut, smooth=int(fit.get('smooth', 3)),
+                            torso=[i for i, (n, _, _) in enumerate(bones) if n in ('Hips', 'Spine', 'Spine1', 'Spine2')], torsoSmooth=int(fit.get('torsoSmooth', 0)),
                             normals=np.array([v.normal[:] for v in me.vertices]))
     vpart = info.pop('vpart'); print('voxel weights', info)
     if os.environ.get('SUMO3D_DEBUG'): np.savez(os.environ['SUMO3D_DEBUG'], V=V / S, F=F, W=W, vpart=vpart, names=[n for n, _, _ in bones])

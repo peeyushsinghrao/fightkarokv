@@ -55,3 +55,17 @@ default 0.012 m), `armRadius` (default 0.07 m), `smooth` (weight smoothing passe
 - `assemble.mjs`: keeps Nitin's bone rest rotations (the game's procedural poses depend on them), gives the
   bones the model's own lengths, builds inverse bind matrices from the fit pose (so any source pose works),
   scales the Hips translation keys to the new hip height, then writes Draco + WebP.
+
+## Clean rebuild of a dense scan (cleanbuild.py)
+
+For a very dense image-to-3D model (millions of triangles, arms fused to the body), rebuild it as a
+clean game mesh before rigging:
+
+1. `node tools/sumo3d/normalize.mjs <scan.glb> staff/work/hp_norm.glb --height=1.75 --yaw=<deg>`
+2. skin it once with the old settings: `python3 tools/sumo3d/rig.py staff/work/hp_norm.glb <fit.json> staff/work/hp_skinned.glb 0`
+3. `node tools/sumo3d/repose.mjs staff/work/hp_skinned.glb <fit.json> staff/work/hp_posed.glb staff/work/hp_posed.fit.json --arms=24`
+   (only for the new arm joint positions; copy its "joints" into the config)
+4. `python3 tools/sumo3d/cleanbuild.py staff/work/hp_norm.glb staff/work/hp_skinned.glb <fit.json> staff/sumo3d/<id>.source.glb --faces=20000`
+   poses the arms out (A-pose) and the head forward, makes the body solid, even voxel retopology thinned
+   to 40k triangles, xatlas UVs, bakes the scan's own colours and a normal map at 2048. Needs `pip install xatlas`.
+5. set `yaw` 0, drop `headTurn`/`capArmCut`, add `keepArmContact` and `singleSided`, and run make.mjs as usual.
