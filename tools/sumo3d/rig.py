@@ -166,7 +166,7 @@ else:
         from armrebuild import arm_surfaces, bake_texture
         grab = float(fit.get('armGrab', 1.4))  # arms take a little more of the flesh they were pressed into
         surf = arm_surfaces(V, F, bones, [part(n) for n, _, _ in bones], [rad(n) * (grab if part(n) else 1) for n, _, _ in bones], cut,
-                            float(fit.get('armVoxel', 0.006)) * S, overlap=0.03 * S)
+                            float(fit.get('armVoxel', 0.006)) * S, overlap=float(fit.get('armOverlap', 0.03)) * S)
         body_tree = cKDTree(surf[0][0]) if 0 in surf else None
         print('original verts inside the rebuilt arms', int((surf['inside_arm'](V) & (V[:, 2] < cut)).sum()))
     if len(mixed) and not fit.get('keepArmContact'):

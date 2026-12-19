@@ -1,5 +1,5 @@
 {
- "note": "sumo3d settings for Sumo Sonii. Source: the free Hunyuan3D image-to-3D model made from the reference picture, used as it is (mesh and texture untouched; only rigged, scaled and compressed). Joints in normalized model space (m, +Y up, facing +Z); Right mirrors Left.",
+ "note": "sumo3d settings for Sumo Sonii. Source: the free Hunyuan3D image-to-3D model made from the reference picture. Its texture is kept as it is; only the arms (rebuilt as separate pieces, texture taken from the original surface) and the head turn (faces forward) are fixed. Joints in normalized model space (m, +Y up, facing +Z); Right mirrors Left.",
  "source": "staff/sumo3d/sumo_sonii.source.glb",
  "base": "nitin",
  "height": 1.75,
@@ -96,5 +96,11 @@
  },
  "portrait": "yfrac=0.10&distmul=0.62",
  "portraitYaw": -30,
- "keepArmContact": true
+ "rebuildArms": true,
+ "armpitDrop": 0.0,
+ "headTurn": {
+  "deg": 52,
+  "from": 1.3,
+  "to": 1.47
+ }
 }
