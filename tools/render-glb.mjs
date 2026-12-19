@@ -10,7 +10,7 @@ const srv = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': mime[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 }).listen(0);
 const port = srv.address().port;
-const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 700, height: 900 } });
 p.on('console', m => { if (m.type() === 'error') console.log('console.error', m.text()); });
 await p.goto(`http://localhost:${port}/viewer/index.html?m=/repo/${glb}&view=${view}&yaw=${yaw}&clip=${clip}&t=${t}&bg=${bg}${extra ? '&' + extra : ''}`);

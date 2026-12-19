@@ -1,0 +1,199 @@
+{
+ "note": "Face rebuilt from Kunal's reference picture (full-body render, 3/4 view). Landmarks: [render x,y] in the 700px head render (yaw 35, pitch 2, dist 2.3, fov 12, target [-0.0174,1.585,-0.0605]) and [ref x,y] in the picture cropped to (350,20,650,320) and scaled to 700px.",
+ "picture": "staff/photos/sumo_sonii_face_ref.png",
+ "crop": [
+  350,
+  20,
+  650,
+  320
+ ],
+ "camera": {
+  "target": [
+   -0.0174,
+   1.585,
+   -0.0605
+  ],
+  "yaw": 35,
+  "pitch": 2,
+  "dist": 2.3,
+  "fov": 12,
+  "size": 700
+ },
+ "landmarks": {
+  "near_eye_outer": [
+   [
+    170,
+    397
+   ],
+   [
+    157,
+    415
+   ]
+  ],
+  "near_eye_inner": [
+   [
+    195,
+    402
+   ],
+   [
+    212,
+    420
+   ]
+  ],
+  "far_eye_inner": [
+   [
+    260,
+    402
+   ],
+   [
+    280,
+    417
+   ]
+  ],
+  "far_eye_outer": [
+   [
+    310,
+    405
+   ],
+   [
+    352,
+    415
+   ]
+  ],
+  "near_brow_outer": [
+   [
+    160,
+    362
+   ],
+   [
+    140,
+    380
+   ]
+  ],
+  "near_brow_inner": [
+   [
+    195,
+    380
+   ],
+   [
+    215,
+    387
+   ]
+  ],
+  "far_brow_inner": [
+   [
+    232,
+    377
+   ],
+   [
+    247,
+    380
+   ]
+  ],
+  "far_brow_outer": [
+   [
+    342,
+    370
+   ],
+   [
+    355,
+    385
+   ]
+  ],
+  "nose_tip": [
+   [
+    187,
+    460
+   ],
+   [
+    197,
+    490
+   ]
+  ],
+  "near_alar": [
+   [
+    193,
+    480
+   ],
+   [
+    187,
+    502
+   ]
+  ],
+  "far_alar": [
+   [
+    260,
+    473
+   ],
+   [
+    272,
+    507
+   ]
+  ],
+  "subnasal": [
+   [
+    220,
+    483
+   ],
+   [
+    227,
+    520
+   ]
+  ],
+  "mouth_near": [
+   [
+    180,
+    520
+   ],
+   [
+    197,
+    575
+   ]
+  ],
+  "mouth_far": [
+   [
+    263,
+    533
+   ],
+   [
+    295,
+    580
+   ]
+  ],
+  "upper_lip": [
+   [
+    213,
+    505
+   ],
+   [
+    227,
+    552
+   ]
+  ],
+  "lower_lip": [
+   [
+    220,
+    542
+   ],
+   [
+    237,
+    595
+   ]
+  ],
+  "chin": [
+   [
+    220,
+    597
+   ],
+   [
+    235,
+    640
+   ]
+  ]
+ },
+ "options": {
+  "grow": 16,
+  "feather": 10
+ },
+ "run": "python3 tools/sumo3d/face.py <clean source unwrapped with --faceScale=3.5> staff/sumo3d/sumo_sonii.face.json <prefix> --grow=16 --feather=10, then node tools/sumo3d/applyface.mjs <clean source> <prefix> staff/sumo3d/sumo_sonii.source.glb"
+}

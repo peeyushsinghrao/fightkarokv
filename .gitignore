@@ -12,3 +12,6 @@ netlify-site/
 
 # Local Netlify folder
 .netlify
+
+# python caches
+__pycache__/

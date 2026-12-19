@@ -1,0 +1,109 @@
+{
+ "note": "Clean rebuild (tools/sumo3d/cleanbuild.py) of Kunal's 2M-triangle model: arms posed out to an A-pose, head turned to face forward, made solid, even voxel retopology thinned to 40k triangles, xatlas UVs, his own colours and a normal map baked from the full-detail model. Previous settings: archive/sumo_sonii.scan40k.json. v2: face rebuilt from his reference picture with tools/sumo3d/face.py (settings in sumo_sonii.face.json), on a rebuild unwrapped with --faceScale=3.5 so the face gets more texture; v1 is kept in staff/v1/.",
+ "source": "staff/sumo3d/sumo_sonii.source.glb",
+ "base": "nitin",
+ "height": 1.75,
+ "tris": {
+  "desktop": 40000,
+  "mobile": 24000
+ },
+ "joints": {
+  "Hips": [
+   0.0005,
+   0.84,
+   -0.04
+  ],
+  "LeftUpLeg": [
+   0.1505,
+   0.79,
+   -0.03
+  ],
+  "LeftLeg": [
+   0.2455,
+   0.37,
+   -0.1
+  ],
+  "LeftFoot": [
+   0.2855,
+   0.1,
+   -0.115
+  ],
+  "LeftToeBase": [
+   0.3305,
+   0.03,
+   0.04
+  ],
+  "LeftToeEnd": [
+   0.3705,
+   0.02,
+   0.15
+  ],
+  "Spine": [
+   0.0005,
+   0.95,
+   -0.1
+  ],
+  "Spine1": [
+   0.0005,
+   1.08,
+   -0.11
+  ],
+  "Spine2": [
+   0.0005,
+   1.22,
+   -0.11
+  ],
+  "Neck": [
+   0.0005,
+   1.43,
+   -0.08
+  ],
+  "Head": [
+   0.0005,
+   1.53,
+   -0.07
+  ],
+  "HeadTop": [
+   0.0005,
+   1.75,
+   -0.07
+  ],
+  "LeftShoulder": [
+   0.0605,
+   1.4,
+   -0.1
+  ],
+  "LeftArm": [
+   0.3005,
+   1.33,
+   -0.12
+  ],
+  "LeftForeArm": [
+   0.5362,
+   1.0956,
+   -0.12
+  ],
+  "LeftHand": [
+   0.6053,
+   0.9403,
+   -0.045
+  ],
+  "LeftHandEnd": [
+   0.6501,
+   0.8398,
+   -0.01
+  ]
+ },
+ "portrait": "yfrac=0.10&distmul=0.62",
+ "portraitYaw": 0,
+ "simplify": true,
+ "yaw": 0,
+ "partRadius": {
+  "Arm": 0.13,
+  "ForeArm": 0.1,
+  "Hand": 0.08
+ },
+ "keepArmContact": true,
+ "smooth": 25,
+ "singleSided": true
+}

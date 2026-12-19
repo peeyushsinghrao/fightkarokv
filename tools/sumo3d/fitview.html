@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#20242c}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/tools/node_modules/three/build/three.module.js","three/addons/":"/tools/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Front + side orthographic views of a model with its fit joints drawn on top (for checking the rig fit by eye).
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+const q=new URLSearchParams(location.search);
+const W=+q.get('w')||1400,H=+q.get('h')||1000;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setPixelRatio(1);r.autoClear=false;document.body.append(r.domElement);
+r.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,2.2));
+const dr=new DRACOLoader();dr.setDecoderPath('/tools/node_modules/three/examples/jsm/libs/draco/gltf/');
+const L=new GLTFLoader();L.setDRACOLoader(dr);
+const fit=await (await fetch(q.get('f'))).json();
+const J={...fit.joints};
+for(const [k,v] of Object.entries(fit.joints)) if(k.startsWith('Left')&&!J['Right'+k.slice(4)]) J['Right'+k.slice(4)]=[-v[0],v[1],v[2]];
+const AIM={Hips:'Spine',Spine:'Spine1',Spine1:'Spine2',Spine2:'Neck',Neck:'Head',Head:'HeadTop',LeftUpLeg:'LeftLeg',LeftLeg:'LeftFoot',LeftFoot:'LeftToeBase',LeftToeBase:'LeftToeEnd',RightUpLeg:'RightLeg',RightLeg:'RightFoot',RightFoot:'RightToeBase',RightToeBase:'RightToeEnd',LeftShoulder:'LeftArm',LeftArm:'LeftForeArm',LeftForeArm:'LeftHand',LeftHand:'LeftHandEnd',RightShoulder:'RightArm',RightArm:'RightForeArm',RightForeArm:'RightHand',RightHand:'RightHandEnd'};
+const PAR={LeftUpLeg:'Hips',RightUpLeg:'Hips',LeftShoulder:'Spine2',RightShoulder:'Spine2'};
+const over=new THREE.Scene();
+const pts=[];for(const [a,b] of [...Object.entries(AIM),...Object.entries(PAR)]) if(J[a]&&J[b]) pts.push(new THREE.Vector3(...J[a]),new THREE.Vector3(...J[b]));
+over.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x00ff66,depthTest:false})));
+for(const [k,v] of Object.entries(J)){const m=new THREE.Mesh(new THREE.SphereGeometry(0.012,8,6),new THREE.MeshBasicMaterial({color:k.startsWith('Right')?0x33aaff:0xff3344,depthTest:false}));m.position.set(...v);over.add(m);}
+// grid every 0.1 m
+const gp=[];for(let y=0;y<=2.4;y+=0.1){gp.push(new THREE.Vector3(-1.5,y,0),new THREE.Vector3(1.5,y,0));}for(let x=-1.5;x<=1.5;x+=0.1){gp.push(new THREE.Vector3(x,0,0),new THREE.Vector3(x,2.4,0));}
+const grid=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gp),new THREE.LineBasicMaterial({color:0x445066}));
+const gridS=grid.clone();gridS.rotation.y=Math.PI/2;
+L.load(q.get('m'),g=>{
+  const m=g.scene;scene.add(m);
+  m.traverse(o=>{if(o.isMesh){for(const mat of [].concat(o.material)){mat.transparent=true;mat.opacity=+(q.get('op')||0.55);mat.depthWrite=false;}}});
+  const box=new THREE.Box3().setFromObject(m);const top=Math.max(box.max.y,fit.height||1.8)+0.05;
+  const half=W/4/(H/top);
+  const views=[[0,0,1],[1,0,0]];
+  views.forEach((d,i)=>{
+    const cam=new THREE.OrthographicCamera(-half,half,top,-0.02,0.01,50);cam.position.set(d[0]*10,0,d[2]*10);cam.lookAt(0,0,0);
+    r.setViewport(i*W/2,0,W/2,H);r.setScissor(i*W/2,0,W/2,H);r.setScissorTest(true);
+    r.setClearColor(0x20242c);r.clear();
+    const gs=new THREE.Scene();gs.add(i?gridS:grid);r.render(gs,cam);
+    r.render(scene,cam);r.clearDepth();r.render(over,cam);
+  });
+  window.__done=true;
+},undefined,e=>{window.__err=String(e);window.__done=true});
+</script>

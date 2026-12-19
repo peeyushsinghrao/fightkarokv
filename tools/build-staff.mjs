@@ -20,12 +20,14 @@ const specs = fs.readdirSync(STAFF)
 if (!specs.length) throw new Error('no staff specs found');
 const ids = specs.map(s => s.id);
 // content-hash in model/portrait file names: the service worker caches /models and /faces by ?v, so renamed files can never go stale
-const fileTag = id => { const h = crypto.createHash('sha1'); for (const f of [`staff/out/${id}.glb`, `staff/out/${id}.mobile.glb`, `staff/out/faces/${id}.webp`]) h.update(fs.readFileSync(path.join(ROOT, f))); return h.digest('hex').slice(0, 8); };
+// a character's built files: staff/out/ (local, git-ignored bakes) first, else the committed staff/models/
+const staffFile = rel => { const out = path.join(ROOT, 'staff/out', rel); if (fs.existsSync(out)) return out; const kept = path.join(ROOT, 'staff/models', rel); return fs.existsSync(kept) ? kept : out; };
+const fileTag = id => { const h = crypto.createHash('sha1'); for (const f of [`${id}.glb`, `${id}.mobile.glb`, `faces/${id}.webp`]) h.update(fs.readFileSync(staffFile(f))); return h.digest('hex').slice(0, 8); };
 const tags = Object.fromEntries(ids.map(i => [i, fileTag(i)]));
 // the tag drives the service-worker cache purge, so it must change whenever ANY shipped staff file changes
 const buildTag = 'staff-' + (() => {
   const h = crypto.createHash('sha1').update(JSON.stringify(specs));
-  for (const dir of ['staff/super', 'staff/entry', 'staff/audio', 'staff/out', 'staff/out/faces']) { const d = path.join(ROOT, dir); if (fs.existsSync(d)) for (const f of fs.readdirSync(d).sort()) { const fp = path.join(d, f); if (fs.statSync(fp).isFile()) h.update(f).update(fs.readFileSync(fp)); } }
+  for (const dir of ['staff/super', 'staff/entry', 'staff/audio', 'staff/out', 'staff/out/faces', 'staff/models', 'staff/models/faces']) { const d = path.join(ROOT, dir); if (fs.existsSync(d)) for (const f of fs.readdirSync(d).sort()) { const fp = path.join(d, f); if (fs.statSync(fp).isFile()) h.update(f).update(fs.readFileSync(fp)); } }
   return h.digest('hex').slice(0, 8);
 })();
 const J = JSON.stringify;
@@ -195,11 +197,10 @@ fs.writeFileSync(path.join(OUT, 'assets/main-CCWTWGpF.js'), out);
 
 // ---------- per-character assets ----------
 for (const s of specs) {
-  const o = path.join(ROOT, 'staff/out');
   const cp = (from, to) => { fs.mkdirSync(path.dirname(path.join(OUT, to)), { recursive: true }); fs.copyFileSync(from, path.join(OUT, to)); };
-  cp(path.join(o, `${s.id}.glb`), `models/${s.id}.${tags[s.id]}.glb`);
-  cp(path.join(o, `${s.id}.mobile.glb`), `models/mobile/${s.id}.${tags[s.id]}.glb`);
-  cp(path.join(o, `faces/${s.id}.webp`), `faces/${s.id}.${tags[s.id]}.webp`);
+  cp(staffFile(`${s.id}.glb`), `models/${s.id}.${tags[s.id]}.glb`);
+  cp(staffFile(`${s.id}.mobile.glb`), `models/mobile/${s.id}.${tags[s.id]}.glb`);
+  cp(staffFile(`faces/${s.id}.webp`), `faces/${s.id}.${tags[s.id]}.webp`);
   const sup = path.join(ROOT, `staff/super/${s.id}.js`);
   const styleFile = s.style ? (s.styleFile ?? (fs.existsSync(path.join(ROOT, 'staff/super', `${s.id}_test.js`)) ? `${s.id}_test.js` : `${s.id}_${s.style.id}.js`)) : null;
   if (styleFile) { const tst = path.join(ROOT, `staff/super/${styleFile}`); if (fs.existsSync(tst)) cp(tst, `assets/staff-${styleFile}`); }
