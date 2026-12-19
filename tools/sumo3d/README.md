@@ -22,6 +22,12 @@ uses Nitin's 22-bone skeleton and all 22 of his move clips, so every move, super
 4. Check in the game: `node tools/sumo3d/smoke.mjs <outDir> [--mobile]` screenshots select, entrance, punch,
    kick, grab and the Super, and fails on any page error or missing file.
 
+## Very dense models
+`"simplify": true` cuts each version down to its `tris` budget with meshoptimizer (`simplify.mjs`), which keeps
+UV seams and the silhouette; Blender's decimate breaks dense scans apart. For a multi-million-triangle export,
+run `node tools/sumo3d/simplify.mjs big.glb staff/sumo3d/<id>.source.glb 40000` once and commit the result.
+`yaw` squares up a model that stands turned to the camera; `partRadius` widens the arm zones for thick arms.
+
 ## Fixing what free image-to-3D models get wrong
 - `retexture`: `{ "picture": "staff/photos/<id>.png", "align": {...}, "headDelta": 25 }` repaints the texture from
   the picture (`retexture.py`): the front is projected straight from the picture (face, skin tone, mawashi, hair),

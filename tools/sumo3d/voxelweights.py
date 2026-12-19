@@ -102,6 +102,21 @@ def voxel_weights(V, F, bones, h, power=4.0, region=None, max_inf=4, parts=None,
         for _ in range(8):
             votes = np.stack([A @ (vpart == i).astype(float) + 1.5 * (vpart == i) for i in ids], axis=1)
             vpart = ids[np.argmax(votes, axis=1)]
+        # islands: a small patch of one part surrounded by another (the inside of a curled fist read as
+        # body, a scrap of armpit read as arm) joins the part around it, so nothing is left behind in a move
+        from scipy.sparse.csgraph import connected_components
+        Ac = A.tocoo()
+        for _ in range(3):
+            same = vpart[Ac.row] == vpart[Ac.col]
+            G2 = csr_matrix((np.ones(same.sum()), (Ac.row[same], Ac.col[same])), shape=A.shape)
+            n, comp = connected_components(G2, directed=False)
+            sizes = np.bincount(comp)
+            small = sizes[comp] < max(30, int(0.02 * len(V)))
+            if not small.any(): break
+            for c in np.unique(comp[small]):
+                m = comp == c
+                nb = vpart[(A @ m.astype(float) > 0) & ~m]
+                if len(nb): vpart[m] = np.bincount(nb).argmax()
         grid_part = np.full(dims, -1); grid_part[tuple(coords.T)] = part
         vnode = np.empty(len(V), np.int64)
         for pid in np.unique(vpart):  # a vertex reads a voxel of its own part, so arm skin never reads the hip

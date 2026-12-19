@@ -45,8 +45,14 @@ node(path.join(HERE, 'fitview.mjs'), W(`${id}.norm.glb`), fitPath, W(`${id}.fit.
 const outDirs = [path.join(ROOT, 'staff/models'), path.join(ROOT, 'staff/out')];
 for (const d of outDirs) fs.mkdirSync(path.join(d, 'faces'), { recursive: true });
 for (const [tag, tris, tex, baseGlb] of [['', cfg.tris?.desktop ?? 60000, 2048, path.join(M, `${base}.glb`)], ['.mobile', cfg.tris?.mobile ?? 24000, 1024, path.join(M, `mobile/${base}.glb`)]]) {
+  let src = skinSrc, budget = String(tris);
+  if (cfg.simplify) { // meshoptimizer keeps UV seams and shape far better than Blender's decimate on dense scans
+    src = W(`${id}${tag}.simplified.glb`);
+    node(path.join(HERE, 'simplify.mjs'), skinSrc, src, String(tris), `--error=${cfg.simplifyError ?? 0.01}`);
+    budget = '0';
+  }
   console.log(`3/6 skin${tag || ' desktop'} (${tris} tris)`);
-  py(path.join(HERE, 'rig.py'), skinSrc, fitPath, W(`${id}${tag}.skinned.glb`), String(tris));
+  py(path.join(HERE, 'rig.py'), src, fitPath, W(`${id}${tag}.skinned.glb`), budget);
   console.log(`4/6 assemble${tag || ' desktop'}`);
   node(path.join(HERE, 'assemble.mjs'), W(`${id}${tag}.skinned.glb`), fitPath, baseGlb, path.join(outDirs[0], `${id}${tag}.glb`), `--tex=${tex}`, `--name=${id}`);
   fs.copyFileSync(path.join(outDirs[0], `${id}${tag}.glb`), path.join(outDirs[1], `${id}${tag}.glb`));
