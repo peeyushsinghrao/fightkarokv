@@ -1,0 +1,104 @@
+{
+  "_status": "v1 - Sumo Sonii (heavyweight classmate akhada fighter)",
+  "id": "sumo_sonii",
+  "order": 2,
+  "builder": "sumo",
+  "base": "nitin",
+  "nameplate": "SUMO SONII",
+  "fullName": "Sumo Sonii",
+  "callName": "Sumo bhai",
+  "party": "Akhada Bench",
+  "accent": "#ff7a2f",
+  "icon": "🐘",
+  "scale": 1.12,
+  "modelHeight": 0.98,
+  "headScale": 1.04,
+  "fighter": {
+    "walkFwd": 2.1,
+    "walkBack": 1.65,
+    "jumpV": 7.4,
+    "jumpVx": 2.35,
+    "damageMul": 1.04
+  },
+  "playstyle": "Heavyweight powerhouse with slightly slower walk, crisp Nitin punch/kick chains, a Hathi walk-in entrance, Gorilla Chomp + Skibidi Dop Dop main Super (30% dmg), and unlocked Hathi Stampede bonus Style.",
+  "moveNames": {
+    "jab": "TIFFIN SLAP!",
+    "cross": "BELLY BOUNCE!",
+    "kick": "AKHADA KICK!",
+    "uppercut": "HATHI UPPERCUT!",
+    "roundhouse": "MAWASHI SPIN!",
+    "finisher": "DESI GHEE COMBO!",
+    "lowJab": "RECESS BODY SHOT!",
+    "sweep": "DARI SWEEP!",
+    "special1": "GORILLA BARRAGE!",
+    "special2": "PEHLWAN FLYING KICK!",
+    "grab": "BEAR HUG TAKEDOWN!"
+  },
+  "superName": "GORILLA CHOMP",
+  "superDesc": "Sumo drops into full Gorilla Mode, beats his chest, chomps down with cartoon jaws, and unleashes a Skibidi Dop Dop belly-drum barrage before launching the opponent across the Sansad! 30% damage.",
+  "introLine": "Moww! Ek mota hathi jhoom ke chala!",
+  "winLine": "Skibidi dop dop yes yes! Tiffin break mein milna!",
+  "superClip": "/assets/sumo_super.mp3",
+  "entryClip": "/assets/sumo_entry.mp3",
+  "winClip": "/assets/sumo_win.mp3",
+  "dance": {
+    "label": "SKIBIDI BELLY BOUNCE!",
+    "colors": [
+      16742959,
+      16777215,
+      16763984
+    ]
+  },
+  "nick": "Sumo bhai",
+  "superLines": {
+    "hype": "GORILLA MODE ON! Skibidi dop dop yes yes!!",
+    "spin": "Bro got chomped & belly-bounced into the canteen 💀",
+    "ticker": "Sansad floor seismograph spikes as Sumo Sonii enters Gorilla Mode"
+  },
+  "excuses": [
+    "\"Lunch break khatam nahi hua tha, main warm-up kar raha tha.\" - Sumo camp",
+    "\"Meri mawashi thodi dheeli pad gayi thi.\" - Sumo camp",
+    "\"Skibidi beat thoda fast chal gaya!\" - Sumo camp",
+    "\"Extra paranthe kha ke aaya hota toh khatam kar deta.\" - Sumo camp",
+    "\"Yeh gorilla mode sirf demo version tha bhai.\" - Sumo camp"
+  ],
+  "headlines": {
+    "big": "GORILLA CHOMP: SUMO SONII SHAKES SANSAD!",
+    "close": "SUMO SONII WINS BY ONE BELLY BOUNCE!"
+  },
+  "taunts": [
+    "Ek mota hathi aa raha hai — side hato!",
+    "Skibidi dop dop... taiyaar ho?",
+    "Tiffin mein kya laaye ho aaj?",
+    "Itni hawa? Ek thappad mein chutti!",
+    "Akhada bench zindabad!"
+  ],
+  "superSfx": [
+    "cutin_slash",
+    "crunch",
+    "slap",
+    "bonk",
+    "monkey",
+    "thud",
+    "boom",
+    "whoom",
+    "whoosh",
+    "pop",
+    "drumroll",
+    "thunder",
+    "boing",
+    "crate_crash"
+  ],
+  "victimLines": {
+    "grab": "Arre bhai bhai, pasli todoge kya?!",
+    "tariff": "Mere samoson pe tax mat lagao!",
+    "bulldozer": "Yeh hathi ke aage JCB kuch nahi hai!"
+  },
+  "styleFile": "sumo_sonii_hathi.js",
+  "style": {
+    "id": "sumo_hathi",
+    "name": "HATHI STAMPEDE",
+    "desc": "An elephant trumpet clears the stage! Seismic Hathi footsteps bounce the opponent sky-high, ending in an arena-shaking Belly Flop for 30% damage.",
+    "clip": "/assets/sumo_style.mp3"
+  }
+}

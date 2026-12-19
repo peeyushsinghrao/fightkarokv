@@ -1,0 +1,66 @@
+{
+  "sourceBundle": "main-CCWTWGpF.js",
+  "aiDifficultyPresets_PE": {
+    "easy": {
+      "breakChance": 0.08,
+      "reaction": 0.42,
+      "blockChance": 0.18,
+      "punishChance": 0.2,
+      "aggression": 0.45,
+      "superChance": 0.35,
+      "bossRead": 0.2
+    },
+    "normal": {
+      "breakChance": 0.3,
+      "reaction": 0.26,
+      "blockChance": 0.45,
+      "punishChance": 0.5,
+      "aggression": 0.65,
+      "superChance": 0.7,
+      "bossRead": 0.35
+    },
+    "hard": {
+      "breakChance": 0.6,
+      "reaction": 0.14,
+      "blockChance": 0.75,
+      "punishChance": 0.85,
+      "aggression": 0.8,
+      "superChance": 1,
+      "bossRead": 0.8,
+      "bossReaction": 0.06
+    }
+  },
+  "aiController_FE": {
+    "startLine": 29704,
+    "endLine": 29970,
+    "decisionKeys": [
+      "kind",
+      "time",
+      "buttons",
+      "reaction",
+      "button",
+      "forward",
+      "lowBlock",
+      "aggression",
+      "blockChance",
+      "punishChance",
+      "breakChance",
+      "superChance",
+      "down",
+      "approach",
+      "retreat",
+      "block",
+      "jumpIn",
+      "super"
+    ]
+  },
+  "bossIntros_lines": {
+    "DD": 30826,
+    "AD": 30864,
+    "MD": 31049,
+    "FD": 31121,
+    "VD": 31309
+  },
+  "bossFinisherOverlay_SD_line": 30702,
+  "mbapuEntrance_UE_line": 30020
+}

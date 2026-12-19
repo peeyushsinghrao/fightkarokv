@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Opening PayU · FightKaro</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #120a06; color: #ffe9c4; font: 600 16px/1.5 system-ui, sans-serif; text-align: center; }
+    .spin { width: 40px; height: 40px; margin: 0 auto 14px; border: 4px solid rgba(255, 211, 107, 0.25); border-top-color: #ffd36b; border-radius: 50%; animation: s 0.8s linear infinite; }
+    @keyframes s { to { transform: rotate(360deg); } }
+    a { color: #ffd36b; }
+    p { margin: 6px 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="spin" aria-hidden="true"></div>
+    <p id="msg">Opening PayU…</p>
+    <p><a id="back" href="/">Back to the game</a></p>
+  </main>
+  <script>
+    // The step between the game and PayU's payment page (29 Nov 2026). The game saves the order here
+    // and opens this page; it sends the player on to PayU. Pressing Back on PayU's page (and
+    // cancelling there) goes back through the browser's history, sometimes more than one page: this
+    // page is that extra page, and it sends the player straight back into the game, which checks the
+    // order (src/coins/client.ts, unfinishedPack). A finished or cancelled payment comes back through
+    // PayU's own return instead (/api/pay?action=return → /?coins=<order>).
+    (function () {
+      var KEY = 'sansad-showdown:pay-go-v1';
+      var PAYU = /^https:\/\/(secure|test)\.payu\.in\/_payment$/;
+      function read() {
+        try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+      }
+      function save(p) {
+        try { sessionStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* private window: nothing to keep */ }
+      }
+      function run(fromHistory) {
+        var p = read();
+        if (!p || typeof p.order !== 'string' || !/^ss_[A-Za-z0-9_-]{16,64}$/.test(p.order)) {
+          location.replace('/');
+          return;
+        }
+        var game = '/?coins=' + encodeURIComponent(p.order) + '&back=1';
+        document.getElementById('back').href = game;
+        // Here again (Back from PayU's page): into the game, which says what happened to the order.
+        if (p.sent || fromHistory) {
+          document.getElementById('msg').textContent = 'Back to the game…';
+          location.replace(game);
+          return;
+        }
+        if (!PAYU.test(p.action) || !p.fields || typeof p.fields !== 'object') {
+          location.replace(game);
+          return;
+        }
+        p.sent = true;
+        save(p);
+        // A second entry for this page, so going back two or three pages from PayU's still lands here
+        // or on the game, never past it.
+        try { history.pushState({ pay: 1 }, '', location.href); } catch (e) { /* fine without it */ }
+        var form = document.createElement('form');
+        form.method = 'POST';
+        form.action = p.action;
+        for (var name in p.fields) {
+          if (!Object.prototype.hasOwnProperty.call(p.fields, name)) continue;
+          var input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = String(p.fields[name]);
+          form.appendChild(input);
+        }
+        document.body.appendChild(form);
+        // Once this page has finished loading: sent while it's still loading, the browser would put
+        // PayU's page in place of this one in the history, and Back would skip it.
+        setTimeout(function () { form.submit(); }, 50);
+      }
+      window.addEventListener('pageshow', function (e) { run(e.persisted); });
+    })();
+  </script>
+</body>
+</html>

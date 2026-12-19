@@ -1,0 +1,39 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": false
+  },
+  "start_url": {
+    "url": "https://fightkaro.com/about.html",
+    "query": []
+  },
+  "storage": {
+    "local_storage": [
+      {
+        "origin": "https://fightkaro.com",
+        "entries": [
+          { "name": "sansad-showdown:legal-v1", "value": { "source": "literal", "value": "1" } }
+        ]
+      }
+    ]
+  },
+  "actions": [
+    { "step_id": "goto_game", "action": "goto", "destination": { "url": "https://fightkaro.com/" }, "wait_until": "domcontentloaded", "timeout_ms": 30000 },
+    { "step_id": "wait_title", "action": "wait_for", "locator": { "kind": "css", "selector": "#title:not(.hidden)" }, "state": "visible", "timeout_ms": 90000 },
+    { "step_id": "enter_select", "action": "click", "locator": { "kind": "css", "selector": "#title" } },
+    { "step_id": "wait_select", "action": "wait_for", "locator": { "kind": "css", "selector": "#select:not(.hidden)" }, "state": "visible", "timeout_ms": 15000 },
+    { "step_id": "select_settle", "action": "wait_for_timeout", "duration_ms": 2000 },
+    { "step_id": "open_daily", "action": "click", "locator": { "kind": "css", "selector": "#daily-btn" } },
+    { "step_id": "daily_settle", "action": "wait_for_timeout", "duration_ms": 600 },
+    { "step_id": "close_daily", "action": "click", "locator": { "kind": "css", "selector": "#daily-panel .st-close" } },
+    { "step_id": "open_styles", "action": "click", "locator": { "kind": "css", "selector": "#coin-btn" } },
+    { "step_id": "styles_settle", "action": "wait_for_timeout", "duration_ms": 600 }
+  ],
+  "capture": {
+    "after_each_step": ["screenshot"],
+    "at_end": ["url", "dom", "storage"],
+    "events": ["console", "page-errors", "network"],
+    "network": { "header_values": false, "request_body": false, "response_body": false }
+  }
+}

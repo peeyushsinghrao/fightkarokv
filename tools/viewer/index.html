@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#cfd8e3}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+const q=new URLSearchParams(location.search);
+const W=+q.get('w')||700,H=+q.get('h')||900;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});r.setSize(W,H);r.setPixelRatio(1);document.body.append(r.domElement);
+r.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();if(q.get('bg')!=='clear')scene.background=new THREE.Color(0xcfd8e3);else{r.setClearColor(0,0);document.documentElement.style.background='transparent';document.body.style.background='transparent';}
+scene.add(new THREE.HemisphereLight(0xffffff,0x8899aa,1.6));const d=new THREE.DirectionalLight(0xffffff,2.2);d.position.set(2,4,5);scene.add(d);
+const dr=new DRACOLoader();dr.setDecoderPath('/node_modules/three/examples/jsm/libs/draco/gltf/');
+const L=new GLTFLoader();L.setDRACOLoader(dr);
+window.__done=false;
+L.load(q.get('m'),g=>{
+  const m=g.scene;scene.add(m);
+  const names=g.animations.map(a=>a.name);window.__anims=names;
+  const clip=q.get('clip');const mixer=new THREE.AnimationMixer(m);
+  if(clip){const c=g.animations.find(a=>a.name===clip);if(c){mixer.clipAction(c).play();mixer.setTime(+q.get('t')||0);}}
+  m.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(m);const size=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());
+  window.__box={size:size.toArray(),min:box.min.toArray(),max:box.max.toArray()};
+  const cam=new THREE.PerspectiveCamera(30,W/H,.01,100);
+  const view=q.get('view')||'full';const yaw=(+q.get('yaw')||0)*Math.PI/180;
+  let target,dist;
+  if(view==='head'){const yf=+(q.get('yfrac')||0.07),dm=+(q.get('distmul')||0.55);target=new THREE.Vector3(ctr.x,box.max.y-size.y*yf,ctr.z);dist=size.y*dm}
+  else{target=ctr;dist=size.y*2.1}
+  cam.position.set(target.x+Math.sin(yaw)*dist,target.y,target.z+Math.cos(yaw)*dist);cam.lookAt(target);
+  r.render(scene,cam);window.__done=true;
+},undefined,e=>{window.__err=String(e);window.__done=true});
+</script>

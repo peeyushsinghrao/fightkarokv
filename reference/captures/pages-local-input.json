@@ -1,0 +1,22 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": true
+  },
+  "start_url": {
+    "url": "http://127.0.0.1:4173/fighters.html",
+    "query": []
+  },
+  "actions": [
+    { "step_id": "fighters_wait", "action": "wait_for_timeout", "duration_ms": 300 },
+    { "step_id": "goto_howto", "action": "goto", "destination": { "url": "http://127.0.0.1:4173/how-to-play.html", "query": [] }, "wait_until": "load", "timeout_ms": 15000 },
+    { "step_id": "goto_about", "action": "goto", "destination": { "url": "http://127.0.0.1:4173/about.html", "query": [] }, "wait_until": "load", "timeout_ms": 15000 },
+    { "step_id": "goto_faq", "action": "goto", "destination": { "url": "http://127.0.0.1:4173/faq.html", "query": [] }, "wait_until": "load", "timeout_ms": 15000 }
+  ],
+  "capture": {
+    "after_each_step": ["screenshot"],
+    "at_end": ["url", "dom"],
+    "events": ["console", "page-errors"]
+  }
+}

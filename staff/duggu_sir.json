@@ -1,0 +1,223 @@
+{
+  "_status": "v2 - humour pass (BPT mega-combo, entry, voice, style)",
+  "id": "duggu_sir",
+  "subject": "Maths",
+  "nameplate": "DUGGU DON",
+  "fullName": "Duggu Don",
+  "party": "Team Maths",
+  "accent": "#2e8b57",
+  "icon": "📐",
+  "scale": 1,
+  "look_notes_from_photos": {
+    "hair": "short black, side-parted, slightly thinning on top",
+    "glasses": "thin rectangular frames (worn in 3 of 4 photos)",
+    "build": "slim, average height",
+    "outfits": [
+      "pink-white check shirt + blue jeans",
+      "grey full-sleeve polo + navy trousers"
+    ],
+    "stance": "calm, hands clasped in front, serious face",
+    "base_model_candidates": [
+      "nitin (separate head/body textures)",
+      "samay",
+      "akhilesh"
+    ],
+    "note": "Face crop only. Photos stay in staff/photos (git-ignored). Backgrounds and bystanders are discarded."
+  },
+  "fighter": {
+    "walkFwd": 2.4,
+    "walkBack": 1.7,
+    "jumpV": 7.6,
+    "jumpVx": 2.5,
+    "damageMul": 1
+  },
+  "playstyle": "Balanced rushdown with one book projectile. Stats match base fighters; no power creep.",
+  "moveNames": {
+    "special1": "RD SHARMA SMASH!",
+    "special2": "SURPRISE TEST!",
+    "finisher": "HOMEWORK DOUBLE-DOSE COMBO!",
+    "sweep": "MINUS MARKS SWEEP!",
+    "uppercut": "CARRY-OVER UPPERCUT!",
+    "grab": "COPY CHECK GRAB!",
+    "roundhouse": "HYPOTENUSE ROUNDHOUSE!"
+  },
+  "superName": "BPT MEGA-COMBO",
+  "superDesc": "A giant blackboard drops in and he draws triangle ABC, then DE parallel to BC. \"BPT PROOF KARO!\" The opponent cannot, so failed test papers rain down with red 0/100 marks, a giant RD Sharma slams on top and the verdict is: PROOF? ZERO! 30% damage.",
+  "introLine": "Chup! Sab chup! BPT proof karo!",
+  "winLine": "Proof nahi aaya na? Kal copy leke aana!",
+  "dance": {
+    "label": "RIGHT-ANGLE TWIST!",
+    "colors": [
+      3050327,
+      16777215,
+      16765503
+    ]
+  },
+  "nick": "Don ji",
+  "superLines": {
+    "hype": "BPT PROOF KARO! Nahi aata? Khade ho jao!",
+    "spin": "Bro got failed with a giant RD Sharma. Ghar pe copy leke aana 💀",
+    "ticker": "Surprise test announced mid-fight; students report sudden stomach aches"
+  },
+  "excuses": [
+    "\"Question out of syllabus tha.\" - Duggu Don camp",
+    "\"Calculator ki battery khatam ho gayi.\" - Duggu Don camp",
+    "\"Answer key mein hi galti thi.\" - Duggu Don camp",
+    "\"Maine toh grace marks diye the.\" - Duggu Don camp",
+    "\"Pehle BPT prove karo, phir haar maanunga.\" - Duggu Don camp"
+  ],
+  "headlines": {
+    "big": "BPT PROVED: DUGGU DON WINS BIG!",
+    "close": "DUGGU DON WINS BY GRACE MARKS!"
+  },
+  "taunts": [
+    "BPT aata hai? Nahi? Bahar jao!",
+    "Dhyan kidhar hai? Board pe dekho!",
+    "Copy kholo. Galat. Phir se!",
+    "RD Sharma ghar pe chhod ke aaye ho?",
+    "Doubt hai toh abhi pooch le!"
+  ],
+  "open_for_user": [
+    "real nickname spelling (Duggu / Dugu?)",
+    "any catchphrase students actually imitate",
+    "should he carry a ruler, chalk or only RD Sharma?"
+  ],
+  "base": "dhruv",
+  "bake": {
+    "photo": {
+      "file": "photos/duggu_3_ig_shirt.jpg",
+      "crop": [
+        1000,
+        470,
+        170,
+        170
+      ],
+      "saturation": 0.95,
+      "brightness": 1,
+      "skinPatches": [
+        [
+          150,
+          240,
+          9
+        ],
+        [
+          255,
+          232,
+          9
+        ]
+      ],
+      "contrast": 1.12,
+      "offset": -16,
+      "skinTone": [
+        160,
+        116,
+        100
+      ]
+    },
+    "outfit": {
+      "top": "#b9b7b1",
+      "bottom": "#1b2036",
+      "shoes": "#1a1a1a"
+    },
+    "headCenterZ": 0.024,
+    "map": {
+      "pxPerM": 1900,
+      "cx": 350,
+      "cy": 450,
+      "y0": 1.6275,
+      "renderEyeX": 339,
+      "photoEyeX": 198,
+      "xScale": 1.15,
+      "photoRows": [
+        50,
+        182,
+        236,
+        266,
+        320
+      ],
+      "renderRows": [
+        232,
+        473,
+        545,
+        597,
+        695
+      ],
+      "minNz": 0.42,
+      "fullNz": 0.78,
+      "chinY": 1.499,
+      "topY": 1.742,
+      "mask": {
+        "cx": 200,
+        "cy": 195,
+        "rx": 92,
+        "ry": 140,
+        "feather": 0.22
+      },
+      "fillBelowY": 1.572,
+      "neckMinY": 1.43,
+      "sideFillY": 1.665,
+      "hairlineY": 108
+    },
+    "warp": {
+      "hairShrink": 0.011,
+      "crownY": 1.69,
+      "crownFlatten": 0.3,
+      "quiffBack": 0.018,
+      "jawNarrow": 0.075,
+      "chinDrop": 0.01,
+      "cheekHollow": 0.004
+    },
+    "glasses": {
+      "lensL": [
+        145,
+        187
+      ],
+      "lensR": [
+        250,
+        178
+      ],
+      "w": 0.046,
+      "h": 0.03,
+      "rim": 0.0028,
+      "depth": 0.0035,
+      "lift": 0.004,
+      "earY": 1.625,
+      "color": [
+        0.06,
+        0.06,
+        0.07,
+        1
+      ]
+    }
+  },
+  "callName": "Duggu Don",
+  "superSfx": [
+    "cutin_slash",
+    "pen_scribble",
+    "stamp_slam",
+    "drumroll",
+    "crate_crash",
+    "kaching",
+    "whoom",
+    "whoosh",
+    "thud",
+    "boom",
+    "crunch",
+    "pop",
+    "shimmer",
+    "bell",
+    "thunder",
+    "snap",
+    "wrapper_crinkle"
+  ],
+  "victimLines": {
+    "grab": "Arre, haath chhodo! Copy check karni hai!",
+    "tariff": "Yeh tax kaunse chapter mein aata hai?!",
+    "bulldozer": "Yeh toh syllabus ke bahar hai!"
+  },
+  "style": {
+    "id": "duggu_test",
+    "name": "SURPRISE TEST",
+    "desc": "The classroom takes over: desks crash in, test papers flutter down and a red pen stamps a giant F, then a ruler slap seals it."
+  }
+}

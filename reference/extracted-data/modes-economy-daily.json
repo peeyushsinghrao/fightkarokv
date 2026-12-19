@@ -1,0 +1,777 @@
+{
+  "sourceBundle": "main-CCWTWGpF.js",
+  "coinPacks_Eo": [
+    {
+      "id": "t11",
+      "rupees": 11,
+      "coins": 500,
+      "topup": true
+    },
+    {
+      "id": "p31",
+      "rupees": 31,
+      "coins": 1500
+    },
+    {
+      "id": "p79",
+      "rupees": 79,
+      "coins": 4200
+    },
+    {
+      "id": "p159",
+      "rupees": 159,
+      "coins": 9000
+    }
+  ],
+  "superStylesCatalog_$o": [
+    {
+      "id": "modi_thali",
+      "char": "modi",
+      "name": "THALI BAJAO",
+      "desc": "The whole stadium bangs steel thalis, a giant thali goes TANNNNG, and the hall lights up with diyas at 9."
+    },
+    {
+      "id": "rahul_khatakhat",
+      "char": "rahul",
+      "name": "KHATA-KHAT",
+      "desc": "He throws his phone, it sucks the opponent into the screen and pays them out of a second phone across the stage, khata-khat."
+    },
+    {
+      "id": "didi_khela",
+      "char": "didi",
+      "name": "KHELA HOBE",
+      "desc": "She keeps the ball up, then a flaming shot carries the opponent into the net. It stretches, and snaps them back. GOOOAL!"
+    },
+    {
+      "id": "trump_visa",
+      "char": "trump",
+      "name": "VISA REJECTED",
+      "desc": "REJECTED. The visa form folds itself round the opponent into a paper plane and flies them out of the country."
+    },
+    {
+      "id": "yogi_naam",
+      "char": "yogi",
+      "name": "NAAM BADLO",
+      "desc": "A storm rips the opponent's name off the signboard, spins them up inside the letters, and a new board comes up when they land."
+    },
+    {
+      "id": "nitin_toll",
+      "char": "nitin",
+      "name": "TOLL NAKA",
+      "desc": "Low balance? The road opens. The opponent falls past pipes and potholes, bursts a water main and comes back up on the fountain."
+    },
+    {
+      "id": "ravi_dhishoom",
+      "char": "ravi",
+      "name": "LIGHTS CAMERA DHISHOOM",
+      "desc": "Lights, clapper, action: one filmi punch sends the opponent once round the Earth and back in from the other side."
+    },
+    {
+      "id": "lalu_samosa",
+      "char": "lalu",
+      "name": "SAMOSE MEIN AALOO",
+      "desc": "He folds the opponent into a samosa, fries it in a kadhai the size of a tempo, and it bursts. Aaloo everywhere."
+    },
+    {
+      "id": "mbapu_bandar",
+      "char": "mbapu",
+      "name": "TEEN BANDAR",
+      "desc": "Three monkeys cover the opponent's eyes, ears and mouth, then play catch with them and throw them across the stage."
+    },
+    {
+      "id": "amit_chronology",
+      "char": "amit",
+      "name": "CHRONOLOGY SAMJHIYE",
+      "desc": "Pehle aap aaye, phir aap bole... time stops. The third card lets go and the opponent is blown back across the stage."
+    },
+    {
+      "id": "dhruv_bell",
+      "char": "dhruv",
+      "name": "BELL ICON DABAO",
+      "desc": "Like, share, subscribe: a golden bell swings like a wrecking ball and sticks the opponent onto a giant video screen.",
+      "clip": null
+    },
+    {
+      "id": "kim_rocket",
+      "char": "kim_jong_un",
+      "name": "RIDE THE ROCKET",
+      "desc": "One more test launch, with the opponent on board. The guidance fails, it loops the whole arena and goes off like a firework."
+    },
+    {
+      "id": "melodi_vesuvio",
+      "char": "melodi",
+      "name": "VESUVIO",
+      "desc": "A volcano rises under the opponent and erupts. Lava, lightning, a long way down, and one selfie."
+    },
+    {
+      "id": "putin_frozen",
+      "char": "putin",
+      "name": "FROZEN ASSET",
+      "desc": "A snowball swallows the opponent and leaves them in a block of ice. One chop and it is liquidated."
+    },
+    {
+      "id": "hitler_safe",
+      "char": "hitler",
+      "name": "SAFE DEPOSIT",
+      "desc": "Lasers, a flying vault door, and a time lock. The vault is crushed with the opponent inside, then pays out in gold."
+    },
+    {
+      "id": "queen_salute",
+      "char": "queen_elizabeth",
+      "name": "ROYAL SALUTE",
+      "desc": "A golden cannon fires the opponent across the moon and into the face of the great clock. Then tea."
+    }
+  ],
+  "disabledSuperStyles_Co": [
+    "dhruv_bell"
+  ],
+  "quickChat_Qu": [
+    [
+      "hi",
+      "Namaste 🙏"
+    ],
+    [
+      "gg",
+      "GG 🤝"
+    ],
+    [
+      "wp",
+      "Well played!"
+    ],
+    [
+      "nice",
+      "Nice super! 🔥"
+    ],
+    [
+      "lol",
+      "😂😂😂"
+    ],
+    [
+      "rematch",
+      "Rematch? ⚔️"
+    ],
+    [
+      "nahi",
+      "Nahi hora kya?"
+    ],
+    [
+      "ghee",
+      "Ghee khatam?"
+    ],
+    [
+      "noob",
+      "Chl be nooob"
+    ],
+    [
+      "allbest",
+      "All the best! 👊"
+    ],
+    [
+      "spam",
+      "Spam mat kar 😤"
+    ],
+    [
+      "bach",
+      "Bach gaya! 😅"
+    ],
+    [
+      "ok",
+      "Okay"
+    ],
+    [
+      "net",
+      "Net slow hai 📶"
+    ]
+  ],
+  "newsdesk": {
+    "jh": {
+      "godi": "modi",
+      "troll": "rahul"
+    },
+    "Nh": {
+      "modi": "MITRAMAN",
+      "rahul": "YATRA BOY",
+      "didi": "DEEDEE",
+      "trump": "TARIFF TAAU",
+      "yogi": "DOZER DADA",
+      "nitin": "TOLL MAN",
+      "mbapu": "MBAPU",
+      "ravi": "SUTTI BABU",
+      "lalu": "RAIL RAJA",
+      "amit": "GHAR MANTRI",
+      "akhilesh": "CYCLE BHAIYA",
+      "vijay": "MASS ANNA",
+      "amitabh": "CROREPATI CHACHA",
+      "samay": "CHECKMATE KID",
+      "dhruv": "FACT BHAI"
+    },
+    "Vh": {
+      "godi": [
+        "MASTERSTROKE! {M} — nation is proud!",
+        "Historic! Unprecedented! {AN} ka {M}!",
+        "Experts say: best {M} of the century!",
+        "Opposition is SPEECHLESS!",
+        "Doston, josh is HIGH!",
+        "Full power! {D} cannot handle it!"
+      ],
+      "troll": [
+        "#{M} trending No. 1 worldwide!",
+        "Yatra route se direct delivery!",
+        "{AN} ne fatafat maar diya!",
+        "Screenshot le lo, history ban rahi hai!",
+        "{D} got ratio'd in real life!",
+        "Bro just dropped a viral {M} fr fr!"
+      ]
+    },
+    "qh": {
+      "modi": {
+        "hype": "MITRA CHAKRA! Goosebumps, mitron!",
+        "spin": "Bro brought a pizza cutter to a fight 💀",
+        "ticker": "Seismologists alarmed"
+      },
+      "rahul": {
+        "hype": "ALOO SE SONA! The machine actually works!",
+        "spin": "Potato in, gold out?! Auditors are investigating!",
+        "ticker": "Aloo prices hit all-time high"
+      },
+      "didi": {
+        "hype": "HUMBA HUMBA! Jadu hobe, full power!",
+        "spin": "Jadu?! Call the referee!",
+        "ticker": "Frog population of Delhi rises by one"
+      },
+      "trump": {
+        "hype": "TARIFF TSUNAMI! The best tariff, everybody says so!",
+        "spin": "He just taxed a punch at 50%?!",
+        "ticker": "Kursi Index crashes as crates rain on Sansad"
+      },
+      "yogi": {
+        "hype": "DOZER KA DHAMAKA! Laser eyes, full power!",
+        "spin": "Bro parked a bulldozer on the opponent 💀",
+        "ticker": "Bulldozer seen leaving Sansad, no number plate"
+      },
+      "nitin": {
+        "hype": "GADDHA BLAST! Ganna to E20, matchstick, cool walk!",
+        "spin": "Bro walked away from the fire like a movie hero 💀",
+        "ticker": "Pothole on Desi Sadak catches fire, repair tender floated"
+      },
+      "ravi": {
+        "hype": "TIME IS MONEY! Sikke bhi uske fan hain!",
+        "spin": "Bro froze time and got chased by his own coins 💀",
+        "ticker": "Clock towers across India run backwards as a coin dragon is spotted"
+      },
+      "lalu": {
+        "hype": "RAIL RAJA EXPRESS! Superfast, no waiting list!",
+        "spin": "Bro got hit by the 3:15 express 💀",
+        "ticker": "Railways announce a new non-stop service through Sansad"
+      },
+      "amit": {
+        "hype": "SHAH-MAAT! \"Kya baat kar rahe ho aap\" — har shabd ek ghoonsa!",
+        "spin": "Bro went full aggressive and the words started hitting harder than fists 💀",
+        "ticker": "Opponent's own fans pledge \"jaan de denge\" — for the other side"
+      },
+      "akhilesh": {
+        "hype": "CYCLE RALLY! Ghanti baji aur poori rally nikal padi!",
+        "spin": "Bro got run over by a rally with no riders 💀",
+        "ticker": "Traffic advisory: cycle rally passing through Sansad, opponents advised to move"
+      },
+      "vijay": {
+        "hype": "MASS ENTRY! Ek entry, ek punch, picture khatam!",
+        "spin": "Bro got punched through the title card before the opening credits 💀",
+        "ticker": "Housefull at Sansad: opponent exits through the screen"
+      },
+      "amitabh": {
+        "hype": "CRORE KA SAWAAL! Answer locked, board on fire, jackpot!",
+        "spin": "Bro answered one quiz question and got roasted by the scoreboard 💀",
+        "ticker": "Quiz board catches fire in Sansad; host seen patting out his own shawl"
+      },
+      "samay": {
+        "hype": "NANAJI AA GAYE! Patthar fail, ghoda pass!",
+        "spin": "Bro threw three stones and then called his grandpa 💀",
+        "ticker": "Giant glowing knight lands in Sansad; witnesses report an old man on a cloud"
+      },
+      "dhruv": {
+        "hype": "DOOMSCROLL! Mood nahi tha, phir bhi scroll kar ke uda diya!",
+        "spin": "Bro procrastinated so hard the opponent got scrolled away 💀",
+        "ticker": "Fight postponed to \"kal\"; opponent last seen as the next reel"
+      },
+      "mbapu": {
+        "hype": "MANCH CHHODO! Shanti wheel spinning at lightspeed!",
+        "spin": "Bro got gift-wrapped and thrown off the stage 💀",
+        "ticker": "Shanti Index hits a record high across the stage"
+      }
+    },
+    "Xh": {
+      "modi": [
+        "Mitron, main intezaar kar raha hoon!",
+        "Itna time toh notebandi mein bhi nahi laga!",
+        "Aao, lamba bhashan sunte hain!"
+      ],
+      "rahul": [
+        "Ruko mat, attack karo!",
+        "Main toh yatra pe nikal jaaunga!",
+        "Fatafat, fatafat... kab?"
+      ],
+      "didi": [
+        "Dharna hobe! Kab ladega?",
+        "Ami tomake chharbo na!",
+        "Aao, poora maidan dekhega!"
+      ],
+      "trump": [
+        "Very slow. Sad!",
+        "Deal off! Unless you fight.",
+        "I have the best punches. Tremendous!"
+      ],
+      "yogi": [
+        "Bulldozer ka engine garam ho raha hai!",
+        "Hard hat pehen lo, kaam shuru!",
+        "Aao, site pe milte hain!"
+      ],
+      "nitin": [
+        "Highway khaali hai, aao!",
+        "Itna slow? Speed breaker ho kya?",
+        "Toll bharo, phir ladna!"
+      ],
+      "ravi": [
+        "Jaldi aao, late mat karo!",
+        "Home from work chalo!",
+        "Step dekho, step!"
+      ],
+      "lalu": [
+        "Gaadi chhoot jayegi, jaldi aao!",
+        "Kulhad wali chai piyoge?",
+        "Yatrigan, dhyan dein!"
+      ],
+      "amit": [
+        "Chronology samjho, phir aao!",
+        "Main chaal sochta hoon, tum bas chalte raho.",
+        "Har booth pe mera pyaada hai!"
+      ],
+      "dhruv": [
+        "Doston, isko dhyaan se samjhiye!",
+        "Source kya hai? Batao!",
+        "Video poora dekhna, skip mat karna!"
+      ],
+      "akhilesh": [
+        "Ghanti baj gayi, raasta do!",
+        "Pedal maaro, bahaane nahi!",
+        "Hawa nikal gayi kya?"
+      ],
+      "vijay": [
+        "Entry abhi baaki hai, nanba!",
+        "Yeh trailer tha, picture baaki hai!",
+        "Seeti bajao, show shuru!"
+      ],
+      "amitabh": [
+        "Ghadi chal rahi hai... tick, tick, tick!",
+        "Lifeline chahiye? Mil jaayegi.",
+        "Hot seat thanda ho raha hai, aaiye!"
+      ],
+      "samay": [
+        "Tera move, bhai. Clock chal rahi hai.",
+        "Itna sochoge toh flag gir jaayega!",
+        "Chal, blitz khelte hain!"
+      ],
+      "mbapu": [
+        "Shanti rakho... par defense bhi seekho!",
+        "Sabar se bada koi hathiyar nahi.",
+        "Gehri saans lo, phir haaro!"
+      ]
+    }
+  },
+  "audioMaps": {
+    "Yn": {},
+    "Ba": {
+      "modi": [
+        "charge_chakra",
+        "bed_chakra",
+        "release_chakra"
+      ],
+      "rahul": [
+        "bed_tariff",
+        "release_tariff",
+        "eye_zing",
+        "poof",
+        "plop",
+        "horn_short",
+        "engine_loop",
+        "drumroll",
+        "kaching",
+        "coins"
+      ],
+      "didi": [
+        "bed_jadu",
+        "release_jadu",
+        "thunder",
+        "poof",
+        "frog",
+        "snap",
+        "plop"
+      ],
+      "trump": [
+        "bed_tariff",
+        "release_tariff",
+        "pen_scribble",
+        "kaching",
+        "coins",
+        "drumroll",
+        "crate_crash",
+        "stamp_slam"
+      ],
+      "nitin": [
+        "release_bulldozer",
+        "thunder",
+        "snap",
+        "plop",
+        "poof",
+        "metal_crunch",
+        "horn_short"
+      ],
+      "yogi": [
+        "bed_bulldozer",
+        "release_bulldozer",
+        "eye_zing",
+        "horn_long",
+        "horn_short",
+        "engine_loop",
+        "reverse_beeps",
+        "metal_crunch"
+      ],
+      "mbapu": [
+        "whoosh",
+        "thud",
+        "boom",
+        "slap",
+        "thunder",
+        "eye_zing",
+        "stamp_slam",
+        "drone",
+        "heartbeat",
+        "bell",
+        "shimmer"
+      ],
+      "ravi": [
+        "release_tariff",
+        "reverse_beeps",
+        "eye_zing",
+        "snap",
+        "metal_crunch",
+        "kaching",
+        "coins"
+      ],
+      "lalu": [
+        "release_bulldozer",
+        "horn_long",
+        "horn_short",
+        "engine_loop",
+        "metal_crunch",
+        "thunder"
+      ],
+      "amit": [
+        "release_bulldozer",
+        "shimmer",
+        "bell",
+        "drumroll",
+        "heartbeat"
+      ],
+      "dhruv": [
+        "bed_tariff",
+        "release_tariff",
+        "shimmer",
+        "plop",
+        "eye_zing",
+        "bark",
+        "heartbeat"
+      ],
+      "akhilesh": [
+        "bed_bulldozer",
+        "release_bulldozer",
+        "metal_crunch",
+        "horn_short",
+        "eye_zing",
+        "snap",
+        "shimmer",
+        "bell",
+        "poof",
+        "plop"
+      ],
+      "amitabh": [
+        "bed_tariff",
+        "release_tariff",
+        "drumroll",
+        "heartbeat",
+        "tick",
+        "stamp_slam",
+        "kaching",
+        "coins",
+        "whoom",
+        "sizzle",
+        "big_blast",
+        "boing",
+        "squeak",
+        "shimmer",
+        "poof"
+      ],
+      "samay": [
+        "bed_tariff",
+        "release_tariff",
+        "drumroll",
+        "bonk",
+        "pop",
+        "thunder",
+        "shimmer",
+        "magic_chimes",
+        "whoom",
+        "big_blast",
+        "rumble",
+        "time_stop",
+        "stamp_slam",
+        "snap",
+        "eye_zing"
+      ],
+      "vijay": [
+        "bed_tariff",
+        "release_tariff",
+        "drumroll",
+        "heartbeat",
+        "frame_slam",
+        "eye_zing",
+        "shimmer",
+        "thunder",
+        "crate_crash",
+        "snap",
+        "winter_wind",
+        "plop"
+      ]
+    },
+    "Ha": {
+      "modi": [
+        "cutin_slash",
+        "thali_spoon",
+        "thali_clash",
+        "thali_crowd",
+        "thali_tang",
+        "shimmer",
+        "whoom"
+      ],
+      "rahul": [
+        "cutin_slash",
+        "upi_ding",
+        "khat",
+        "kaching",
+        "coins",
+        "pop",
+        "suck",
+        "whoom"
+      ],
+      "didi": [
+        "cutin_slash",
+        "whistle",
+        "kick",
+        "net_swish",
+        "boing",
+        "bonk",
+        "metal_creak",
+        "rocket_launch",
+        "whoom"
+      ],
+      "trump": [
+        "cutin_slash",
+        "pen_scribble",
+        "stamp_slam",
+        "kaching",
+        "crunch",
+        "pop",
+        "whoom",
+        "whoosh",
+        "wrapper_crinkle"
+      ],
+      "yogi": [
+        "cutin_slash",
+        "chain_clank",
+        "metal_creak",
+        "snap",
+        "bonk",
+        "metal_crunch",
+        "bell_ding",
+        "crate_crash",
+        "frame_slam",
+        "ice_crack",
+        "poof",
+        "rumble",
+        "whoom",
+        "winter_wind"
+      ],
+      "nitin": [
+        "cutin_slash",
+        "beep",
+        "error_beep",
+        "bonk",
+        "metal_crunch",
+        "printer",
+        "kaching",
+        "coins",
+        "crate_crash",
+        "geyser",
+        "ice_crack",
+        "rumble",
+        "whoom",
+        "whoosh",
+        "winter_wind"
+      ],
+      "ravi": [
+        "cutin_slash",
+        "button_clunk",
+        "clapper",
+        "dhishoom",
+        "bonk",
+        "chai_ting",
+        "crate_crash",
+        "drone",
+        "error_beep",
+        "metal_crunch",
+        "rocket_launch",
+        "shimmer",
+        "whoom",
+        "whoosh"
+      ],
+      "lalu": [
+        "cutin_slash",
+        "sizzle",
+        "crunch",
+        "choco_splat",
+        "bell_ding",
+        "metal_creak",
+        "plop",
+        "pop",
+        "whoom",
+        "wrapper_crinkle"
+      ],
+      "mbapu": [
+        "cutin_slash",
+        "pop",
+        "monkey",
+        "bonk",
+        "boing",
+        "slap",
+        "whoom",
+        "whoosh"
+      ],
+      "amit": [
+        "cutin_slash",
+        "chain_clank",
+        "tick",
+        "frame_slam",
+        "time_stop",
+        "whoom"
+      ],
+      "dhruv": [
+        "cutin_slash",
+        "bell_ding",
+        "bell_dong",
+        "pop",
+        "choco_splat",
+        "metal_creak",
+        "squeak",
+        "tick",
+        "whoom"
+      ],
+      "kim_jong_un": [
+        "cutin_slash",
+        "klaxon",
+        "button_clunk",
+        "rumble",
+        "metal_creak",
+        "beep",
+        "error_beep",
+        "rocket_launch",
+        "big_blast",
+        "thunder",
+        "crate_crash",
+        "whoosh",
+        "whoom"
+      ],
+      "melodi": [
+        "cutin_slash",
+        "rumble",
+        "sizzle",
+        "geyser",
+        "big_blast",
+        "thunder",
+        "snap",
+        "crate_crash",
+        "whoom"
+      ],
+      "putin": [
+        "cutin_slash",
+        "winter_wind",
+        "kick",
+        "snow_crunch",
+        "rumble",
+        "poof",
+        "ice_crack",
+        "stamp_slam",
+        "ice_shatter",
+        "whoosh",
+        "whoom"
+      ],
+      "hitler": [
+        "cutin_slash",
+        "klaxon",
+        "eye_zing",
+        "rumble",
+        "metal_creak",
+        "frame_slam",
+        "crown_clang",
+        "button_clunk",
+        "chain_clank",
+        "tick",
+        "metal_crunch",
+        "big_blast",
+        "coins",
+        "kaching",
+        "whoosh",
+        "whoom"
+      ],
+      "queen_elizabeth": [
+        "cutin_slash",
+        "horn_long",
+        "metal_creak",
+        "drumroll",
+        "big_blast",
+        "dhishoom",
+        "shimmer",
+        "bell_dong",
+        "cup_break",
+        "crown_clang",
+        "crate_crash",
+        "chai_ting",
+        "whoosh",
+        "whoom"
+      ]
+    }
+  },
+  "kohinoorPinkyMessages_Ym": {
+    "kim_jong_un": "Beta, Rome mein sirf MitraMan jaayenge. Melodi ji ne specially unhi ko bulaya hai 😉 #Melodi",
+    "melodi": "Woh Italy wali selfie dekhi maine. Dhyaan Kohinoor pe rakho, beta!",
+    "putin": "Moscow mein sweater pehna tha na? Thand lag jayegi!",
+    "hitler": "Sharma ji ka beta toh do Kohinoor le aaya. Tum kab lauto ge?"
+  },
+  "featureFlagsEndpoint": "https://sansad-flags.shivam-builds.workers.dev/fightkaro.json",
+  "persistenceKeys": {
+    "legal": "sansad-showdown:legal-v1",
+    "graphics": "sansad-showdown:gfx",
+    "kohinoorSave": "bapu-v1"
+  },
+  "modes_lines": {
+    "aajKaMudda_eE_iE": [
+      29170,
+      -1
+    ],
+    "dailyJumla_Jj": -1,
+    "storyRunner_cM_lM": [
+      -1,
+      35163
+    ],
+    "testLab_bP": -1
+  }
+}

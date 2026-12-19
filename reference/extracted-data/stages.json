@@ -1,0 +1,127 @@
+{
+  "sourceBundle": "main-CCWTWGpF.js",
+  "arenaBounds": {
+    "halfWidth_A": 6.5,
+    "minZ_or_depth": 0.72
+  },
+  "stageThemes_Jt": {
+    "sansad": {
+      "name": "SANSAD BHAVAN",
+      "subtitle": "Parliament at sunset"
+    },
+    "jantar": {
+      "name": "JANTAR MANTAR",
+      "subtitle": "Protest ground, New Delhi"
+    },
+    "road": {
+      "name": "DESI SADAK",
+      "subtitle": "Gali, thela aur traffic"
+    }
+  },
+  "stageConfigs_Zt": {
+    "sansad": {
+      "skyTop": 1780314,
+      "skyMid": 15232828,
+      "skyBottom": 16762739,
+      "fog": 15310950,
+      "fogNear": 28,
+      "fogFar": 75,
+      "ground": 9071178,
+      "platformSide": 9190174,
+      "sunColor": 16766624,
+      "sunIntensity": 2.6,
+      "sunPos": [
+        -6,
+        12,
+        9
+      ],
+      "hemiSky": 16769728,
+      "hemiGround": 5913386,
+      "hemiIntensity": 1.25,
+      "sunDisc": [
+        -30,
+        9,
+        -80
+      ],
+      "sunDiscColor": 16773572,
+      "exposure": 1.05,
+      "floorRoughness": 0.62
+    },
+    "jantar": {
+      "skyTop": 3108804,
+      "skyMid": 9683690,
+      "skyBottom": 15916992,
+      "fog": 14207922,
+      "fogNear": 35,
+      "fogFar": 110,
+      "ground": 6130234,
+      "platformSide": 11028282,
+      "sunColor": 16773592,
+      "sunIntensity": 2.8,
+      "sunPos": [
+        7,
+        16,
+        10
+      ],
+      "hemiSky": 14478335,
+      "hemiGround": 7033398,
+      "hemiIntensity": 1.3,
+      "sunDisc": [
+        45,
+        38,
+        -90
+      ],
+      "sunDiscColor": 16776168,
+      "exposure": 0.95,
+      "floorRoughness": 0.9
+    },
+    "road": {
+      "skyTop": 8364996,
+      "skyMid": 14206882,
+      "skyBottom": 15389606,
+      "fog": 13481100,
+      "fogNear": 22,
+      "fogFar": 70,
+      "ground": 7233873,
+      "platformSide": 4144442,
+      "sunColor": 16769712,
+      "sunIntensity": 2.5,
+      "sunPos": [
+        -8,
+        14,
+        9
+      ],
+      "hemiSky": 15852228,
+      "hemiGround": 5917240,
+      "hemiIntensity": 1.3,
+      "sunDisc": [
+        -40,
+        30,
+        -90
+      ],
+      "sunDiscColor": 16773320,
+      "exposure": 1,
+      "floorRoughness": 0.95
+    }
+  },
+  "dynamicElements": {
+    "chaiwala_cg": {
+      "line": 12638,
+      "lines_Qh": [
+        "Chai! Chai!",
+        "Garam chai!",
+        "Cutting chai, ₹10!",
+        "Chai le lo, chai!"
+      ]
+    },
+    "cow_pg": {
+      "line": 12849
+    },
+    "sabziWalaCart_qE": {
+      "line": 30202
+    },
+    "kohinoorWorldMap_Rm": {
+      "line": 9790
+    }
+  }
+}

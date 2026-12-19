@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy · Sansad Showdown</title>
+  <meta name="description" content="What Sansad Showdown keeps about you, why, and how to delete it." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://fightkaro.com/privacy" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    @font-face { font-family: 'Bebas Neue'; src: url('/fonts/bebas-neue-latin.woff2') format('woff2'); font-display: swap; }
+    :root { --bg: #120d08; --card: #1d150d; --ink: #f4ead8; --dim: #c2b49c; --gold: #ffb43a; --line: #3a2c1a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1, h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: 0.04em; line-height: 1.1; }
+    h1 { font-size: 44px; margin: 0 0 4px; color: var(--gold); }
+    h2 { font-size: 26px; margin: 36px 0 8px; }
+    p, li { color: var(--dim); }
+    strong { color: var(--ink); }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    a { color: var(--gold); }
+    .when { margin: 0 0 24px; font-size: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .card p { margin: 0; }
+    .links { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+    .links a { display: inline-block; margin: 0 14px 6px 0; }
+    .back { display: inline-block; margin-top: 40px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 22px; letter-spacing: 0.06em; text-decoration: none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Privacy</h1>
+  <p class="when">Sansad Showdown, made by Shivam Builds · Last updated 9 December 2026</p>
+
+  <div class="card">
+    <p><strong>In short:</strong> you can play the whole game without an account. If you sign in with Google, we keep a random account ID, your first name and your game progress, encrypted. We never get your email address or photo, we don't sell anything about you, ads (when shown) are non-personalised, and you can delete your account from inside the game at any time.</p>
+  </div>
+
+  <h2>Playing without signing in</h2>
+  <ul>
+    <li><strong>On your device:</strong> your progress, settings and unlocks are kept in your browser's local storage. They never leave your device unless you sign in.</li>
+    <li><strong>Your player name:</strong> every player gets a username and a fighter portrait as an avatar. A guest starts with a made-up name. When you sign in with Google, it becomes your first name and a number (like Aaryan4821), unless you already picked a name of your own, which you keep. You can change it. Your username is public: other players see it in matches and on the leaderboard. For guests, this is linked to a random guest ID kept in a cookie on your device. Guest profiles that aren't seen for 90 days are deleted, which frees the name.</li>
+    <li><strong>Offline files:</strong> the game keeps its 3D models, sounds and code on your device so it loads faster next time. These are game files only, not data about you.</li>
+  </ul>
+
+  <h2>Signing in with Google (optional)</h2>
+  <p>Signing in saves your progress to your account. When you sign in, Google tells us who you are, and we keep only:</p>
+  <ul>
+    <li><strong>An account ID:</strong> a code worked out from your Google user ID with a secret key, so we never store Google's own ID for you.</li>
+    <li><strong>Your first name,</strong> as Google gives it. If you have no username yet, it starts as your first name and a number, written in English letters.</li>
+    <li><strong>Your game progress:</strong> wins, unlocks, best scores and your Operation Kohinoor keys.</li>
+  </ul>
+  <p>We don't ask Google for your email address, photo, contacts or anything else. Your record is encrypted on our server and is useless without our key. You stay signed in with a secure cookie for up to 30 days at a time. An account nobody signs into or saves to for 400 days is deleted automatically.</p>
+  <p>Google's sign-in button is loaded from Google, and Google's own <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">privacy policy</a> covers what happens on their side.</p>
+
+  <h2>Playing online with a friend</h2>
+  <p>Online matches connect your device straight to your friend's. To set that up, a room code and connection details pass through our server for a few minutes. Like any direct connection, your friend's device can see your internet address. If a direct connection is blocked, the match can go through a Cloudflare relay instead. We don't record matches.</p>
+
+  <h2>Chat in online matches</h2>
+  <p>In an online match, ranked or with a friend, you can send quick phrases or type short messages (not during the fight itself). Messages go straight from your device to the other player's over the match's own connection. They don't pass through our server and we don't keep them. Typed messages go through a filter that hides abusive words, phone numbers, links, emails and @handles. You can mute the other player with 🔇, or turn chat off in ⚙️ Settings.</p>
+
+  <h2>Find Match (ranked online play)</h2>
+  <p>⚔️ FIND MATCH is for players signed in with Google. We keep your rank (a rating number, wins and losses) and your last ranked matches: the fighters, the score, and your opponent's username and avatar at the time. Your opponent sees only your username, avatar and rank, never your account. While you search, our server uses your rough location (about city level, estimated by Cloudflare from your internet connection) to match you with players near you, for a lower ping. It's used only while you search and never saved.</p>
+  <p><strong>Leaderboard:</strong> once your rank is settled, your username, avatar, rating, wins and losses can appear on the public ranked leaderboard, which every player can see. All of this is deleted with your account.</p>
+
+  <h2>Analytics</h2>
+  <p>We use Google Analytics to count visits and see which parts of the game get played (for example, which fighters are picked and how often matches finish). It doesn't tell us who you are. Google's <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">page on how it uses this data</a> explains their side.</p>
+
+  <h2>Ads</h2>
+  <p>To keep the game free, it may show ads from Google AdSense. Ads appear only at breaks, such as after a match or while you wait for an opponent, never during a fight. Some are optional: you choose to watch one for an in-game reward.</p>
+  <ul>
+    <li><strong>Non-personalised:</strong> we ask Google to show ads that aren't based on a profile of you. They're chosen from things like the page and your rough location.</li>
+    <li><strong>Cookies:</strong> Google may still use cookies or similar storage on your device to limit how often you see the same ad and to stop fraud.</li>
+    <li><strong>Consent:</strong> visitors in the European Economic Area, the UK and Switzerland are asked before any ad cookies are used.</li>
+  </ul>
+  <p>Google's <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">page on how it uses information from sites that use its services</a> explains their side, and <a href="https://adssettings.google.com/" rel="noopener noreferrer" target="_blank">Google's ad settings</a> let you control ads across the web.</p>
+
+  <h2>Security and abuse</h2>
+  <p>To stop spam and attacks, our server briefly uses your internet address to limit how many requests one device can make. We don't store it with your account.</p>
+
+  <h2>Where your data is kept</h2>
+  <p>The game and its server run on Cloudflare. Sign-in records and usernames are stored in a Cloudflare database in the Asia-Pacific region. Online matches may use Cloudflare relays close to you.</p>
+
+  <h2>Coins, Super Styles and payments</h2>
+  <p>Coins and Super Styles are for players signed in with Google. With your account we keep your coin balance, a list of the coins you earned or spent and what for, the Super Styles you own and which one each fighter uses. In an online match, your opponent's game is told which Super Style you use, so they see it too.</p>
+  <p><strong>Buying a coin pack:</strong> you pay on the secure page of PayU, our payment provider. You type your card, UPI or bank details there, never in the game, and we never see them. We don't send PayU your name, email or phone, only the pack and its price. We keep a record of each order (the pack, the amount, whether it was paid, the date and PayU's payment reference) so the coins are added exactly once and any problem can be sorted out. PayU's own privacy policy covers what happens on their side.</p>
+
+  <!-- Donations hidden 28 Nov 2026 (src/features.ts SUPPORT_ENABLED). When they're back:
+  <h2>Supporting the game</h2>
+  <p>If you choose to support the game, the payment happens in your UPI app. We never see your bank or card details.</p>
+  -->
+
+  <h2>Your choices</h2>
+  <ul>
+    <li><strong>Delete your account:</strong> in the game, open ⚙️ Settings → General, then "Delete account" (<a href="/delete-account.html">step by step</a>). Your saved progress, username, coins and Super Styles are removed from our server for good. Records of paid orders are kept, because they are payment records.</li>
+    <li><strong>Sign out</strong> from the 👤 account button.</li>
+    <li><strong>Clear what's on your device</strong> by clearing this site's data in your browser settings.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>The game is a political satire meant for general audiences. Sign-in is not meant for children under 13.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, we'll update the date at the top. Questions or deletion requests: email <a href="mailto:shivmbuilds@gmail.com">shivmbuilds@gmail.com</a> or message <a href="https://www.instagram.com/shivmbuilds/" rel="noopener noreferrer" target="_blank">@shivmbuilds on Instagram</a>.</p>
+
+  <nav class="links" aria-label="More about the game">
+    <a href="/about.html">About</a>
+    <a href="/how-to-play.html">How to play</a>
+    <a href="/fighters.html">Fighters</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+  <a class="back" href="/">← Back to the game</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "sansad-showdown-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local backend for the Sansad Showdown clone: serves the mirrored client and implements /api/* (profile, coins, rooms, ranked).",
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": { "ws": "^8.18.0" }
+}

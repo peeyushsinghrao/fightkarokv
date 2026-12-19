@@ -1,0 +1,6071 @@
+{
+  "sourceBundle": "main-CCWTWGpF.js",
+  "constants": {
+    "fixedTimestep_lt": 0.016666666666666666,
+    "arenaHalfWidth_A": 6.5,
+    "fighterMinSeparation_ut": 0.72,
+    "comboWallPushOrMax_Ch": 45
+  },
+  "frameData_Qm": {
+    "jab": {
+      "id": "jab",
+      "startup": 5,
+      "active": 3,
+      "recovery": 10,
+      "damage": 5,
+      "height": "high",
+      "hitstun": 16,
+      "blockstun": 10,
+      "knockdown": false,
+      "launch": 0,
+      "push": 1.6,
+      "lunge": 1.6,
+      "chains": {
+        "punch": "cross",
+        "kick": "kick"
+      }
+    },
+    "cross": {
+      "id": "cross",
+      "startup": 6,
+      "active": 3,
+      "recovery": 12,
+      "damage": 6,
+      "height": "high",
+      "hitstun": 18,
+      "blockstun": 11,
+      "knockdown": false,
+      "launch": 0,
+      "push": 1.8,
+      "lunge": 2,
+      "chains": {
+        "punch": "uppercut",
+        "kick": "finisher"
+      }
+    },
+    "kick": {
+      "id": "kick",
+      "startup": 9,
+      "active": 4,
+      "recovery": 15,
+      "damage": 9,
+      "height": "mid",
+      "hitstun": 22,
+      "blockstun": 13,
+      "knockdown": false,
+      "launch": 0,
+      "push": 2,
+      "lunge": 1.4,
+      "chains": {
+        "kick": "roundhouse"
+      }
+    },
+    "uppercut": {
+      "id": "uppercut",
+      "startup": 9,
+      "active": 4,
+      "recovery": 20,
+      "damage": 11,
+      "height": "mid",
+      "hitstun": 24,
+      "blockstun": 15,
+      "knockdown": true,
+      "launch": 8,
+      "push": 1.4,
+      "lunge": 1.8
+    },
+    "roundhouse": {
+      "id": "roundhouse",
+      "startup": 11,
+      "active": 5,
+      "recovery": 22,
+      "damage": 13,
+      "height": "high",
+      "hitstun": 26,
+      "blockstun": 16,
+      "knockdown": true,
+      "launch": 5,
+      "push": 4.5,
+      "lunge": 1.6
+    },
+    "finisher": {
+      "id": "finisher",
+      "startup": 10,
+      "active": 4,
+      "recovery": 20,
+      "damage": 12,
+      "height": "mid",
+      "hitstun": 24,
+      "blockstun": 15,
+      "knockdown": true,
+      "launch": 5.5,
+      "push": 3.5,
+      "lunge": 2.2
+    },
+    "lowJab": {
+      "id": "lowJab",
+      "startup": 6,
+      "active": 3,
+      "recovery": 11,
+      "damage": 4,
+      "height": "low",
+      "hitstun": 18,
+      "blockstun": 9,
+      "knockdown": false,
+      "launch": 0,
+      "push": 1.2,
+      "lunge": 1,
+      "crouching": true,
+      "chains": {
+        "punch": "uppercut",
+        "kick": "sweep"
+      }
+    },
+    "sweep": {
+      "id": "sweep",
+      "startup": 11,
+      "active": 4,
+      "recovery": 24,
+      "damage": 8,
+      "height": "low",
+      "hitstun": 22,
+      "blockstun": 14,
+      "knockdown": true,
+      "launch": 3.2,
+      "push": 1.6,
+      "lunge": 1,
+      "crouching": true
+    },
+    "special1": {
+      "id": "special1",
+      "startup": 13,
+      "active": 4,
+      "recovery": 22,
+      "damage": 13,
+      "height": "mid",
+      "hitstun": 26,
+      "blockstun": 16,
+      "knockdown": true,
+      "launch": 7.5,
+      "push": 2.2,
+      "lunge": 3
+    },
+    "special2": {
+      "id": "special2",
+      "startup": 15,
+      "active": 5,
+      "recovery": 20,
+      "damage": 14,
+      "height": "mid",
+      "hitstun": 26,
+      "blockstun": 16,
+      "knockdown": true,
+      "launch": 4.5,
+      "push": 5.2,
+      "lunge": 2.6
+    },
+    "airPunch": {
+      "id": "airPunch",
+      "startup": 4,
+      "active": 10,
+      "recovery": 0,
+      "damage": 6,
+      "height": "mid",
+      "hitstun": 14,
+      "blockstun": 11,
+      "knockdown": false,
+      "launch": 0,
+      "push": 2,
+      "lunge": 0,
+      "air": true
+    },
+    "grab": {
+      "id": "grab",
+      "startup": 6,
+      "active": 3,
+      "recovery": 24,
+      "damage": 0,
+      "height": "high",
+      "hitstun": 0,
+      "blockstun": 0,
+      "knockdown": false,
+      "launch": 0,
+      "push": 0,
+      "lunge": 0.6,
+      "grab": true
+    },
+    "airKick": {
+      "id": "airKick",
+      "startup": 7,
+      "active": 12,
+      "recovery": 0,
+      "damage": 8,
+      "height": "mid",
+      "hitstun": 16,
+      "blockstun": 12,
+      "knockdown": false,
+      "launch": 0,
+      "push": 2.2,
+      "lunge": 0,
+      "air": true
+    },
+    "landing": {
+      "id": "landing",
+      "startup": 0,
+      "active": 0,
+      "recovery": 14,
+      "damage": 0,
+      "height": "mid",
+      "hitstun": 0,
+      "blockstun": 0,
+      "knockdown": false,
+      "launch": 0,
+      "push": 0,
+      "lunge": 0
+    }
+  },
+  "movePoses_th": {
+    "jab": [
+      0.2,
+      0.56,
+      0.95
+    ],
+    "cross": [
+      0.1,
+      0.37,
+      0.8
+    ],
+    "uppercut": [
+      0.15,
+      0.47,
+      1.2
+    ],
+    "palm": [
+      1,
+      1.4,
+      2
+    ],
+    "lowjab": [
+      0.55,
+      0.9,
+      1.5
+    ],
+    "kick": [
+      0.25,
+      0.67,
+      1.4
+    ],
+    "highkick": [
+      0.25,
+      0.73,
+      1.5
+    ],
+    "roundhouse": [
+      0.5,
+      1,
+      1.9
+    ],
+    "spinback": [
+      0.3,
+      0.9,
+      1.9
+    ],
+    "flyingkick": [
+      0,
+      0.37,
+      1.4
+    ],
+    "hurricane": [
+      0.46,
+      0.92,
+      1.8
+    ],
+    "sweep": [
+      0.35,
+      0.87,
+      1.6
+    ],
+    "sweep360": [
+      0.6,
+      1.3,
+      2.2
+    ],
+    "crescent": [
+      0.9,
+      1.33,
+      1.9
+    ],
+    "butterfly": [
+      1.45,
+      1.97,
+      2.5
+    ],
+    "jabelbow": [
+      0.6,
+      1,
+      1.6
+    ],
+    "frontkick": [
+      0.55,
+      0.97,
+      1.5
+    ],
+    "jabcross": [
+      0.3,
+      0.67,
+      1.2
+    ],
+    "flipkick": [
+      0.75,
+      1.33,
+      2
+    ],
+    "snapkick2": [
+      0.3,
+      0.63,
+      1.2
+    ],
+    "thaiknee": [
+      0.3,
+      0.63,
+      1.2
+    ],
+    "elbowhead": [
+      0.4,
+      0.77,
+      1.3
+    ],
+    "stomp": [
+      0.5,
+      0.93,
+      1.5
+    ],
+    "hook": [
+      0.3,
+      0.63,
+      1.2
+    ],
+    "headbutt": [
+      0.45,
+      0.87,
+      1.5
+    ],
+    "dropkick": [
+      0.9,
+      1.4,
+      2.2
+    ],
+    "thrustkick": [
+      0.6,
+      1.03,
+      1.6
+    ],
+    "elbowupper": [
+      0.35,
+      0.7,
+      1.3
+    ],
+    "kneeupper": [
+      1.3,
+      1.63,
+      2.2
+    ],
+    "mmaround": [
+      0.4,
+      0.83,
+      1.4
+    ],
+    "spinback2": [
+      1.3,
+      1.83,
+      2.4
+    ],
+    "quadpunch": [
+      0.2,
+      0.5,
+      1.4
+    ],
+    "sidekick": [
+      0.3,
+      0.7,
+      1.3
+    ],
+    "eightpunch": [
+      0.9,
+      1.67,
+      2.45
+    ],
+    "spinflip": [
+      1.3,
+      1.93,
+      2.6
+    ],
+    "twirl": [
+      0.85,
+      1.3,
+      1.95
+    ],
+    "longhook": [
+      0.25,
+      0.63,
+      1.2
+    ],
+    "pushkick": [
+      0.8,
+      1.27,
+      1.8
+    ],
+    "bodypunch": [
+      0.5,
+      0.9,
+      1.5
+    ],
+    "k_jab": [
+      0.1,
+      0.4,
+      0.9
+    ],
+    "k_jabcross": [
+      0.3,
+      0.7,
+      1.25
+    ],
+    "k_snapkick": [
+      0.8,
+      1.23,
+      1.8
+    ],
+    "k_flipupper": [
+      2.2,
+      2.64,
+      3.2
+    ],
+    "k_roundhouse": [
+      0.55,
+      1,
+      1.6
+    ],
+    "k_spinback": [
+      1.3,
+      1.83,
+      2.45
+    ],
+    "k_kneekick": [
+      0.45,
+      0.83,
+      1.35
+    ],
+    "k_sweep": [
+      0.4,
+      0.87,
+      1.5
+    ],
+    "k_flyknee": [
+      1.15,
+      1.57,
+      2.15
+    ],
+    "k_alt2": [
+      0.3,
+      0.73,
+      1.3
+    ],
+    "k_longjab": [
+      0.15,
+      0.5,
+      1
+    ],
+    "k_alt1": [
+      0.25,
+      0.63,
+      1.15
+    ],
+    "m_bodyjab": [
+      0.05,
+      0.37,
+      0.85
+    ],
+    "m_bodyjab2": [
+      0.1,
+      0.43,
+      0.95
+    ],
+    "m_bencao": [
+      0.3,
+      0.67,
+      1.2
+    ],
+    "m_meialua": [
+      0.4,
+      0.83,
+      1.4
+    ],
+    "m_martelo": [
+      0.05,
+      0.43,
+      1
+    ],
+    "m_martelochau": [
+      0.8,
+      1.23,
+      1.85
+    ],
+    "m_pontera": [
+      0.3,
+      0.7,
+      1.25
+    ],
+    "m_chapeu": [
+      0.65,
+      1.1,
+      1.75
+    ],
+    "m_alt2": [
+      1.5,
+      1.93,
+      2.5
+    ],
+    "m_martelo3": [
+      0.45,
+      0.87,
+      1.45
+    ],
+    "m_bodyjablong": [
+      0.3,
+      0.67,
+      1.2
+    ],
+    "m_alt1": [
+      0.3,
+      0.67,
+      1.2
+    ],
+    "g_jab": [
+      0.1,
+      0.43,
+      0.95
+    ],
+    "g_cross": [
+      0.3,
+      0.67,
+      1.2
+    ],
+    "g_sidekick": [
+      0.3,
+      0.67,
+      1.25
+    ],
+    "g_bigupper": [
+      0.1,
+      0.47,
+      1.05
+    ],
+    "g_spinkick": [
+      0.45,
+      0.9,
+      1.5
+    ],
+    "g_elbowstep": [
+      0.25,
+      0.63,
+      1.2
+    ],
+    "g_bodyjab": [
+      0.1,
+      0.47,
+      1
+    ],
+    "g_bodyhook": [
+      0.6,
+      1,
+      1.55
+    ],
+    "g_fourpunch": [
+      0.25,
+      0.63,
+      1.35
+    ],
+    "g_alt2": [
+      0.2,
+      0.6,
+      1.2
+    ],
+    "g_leadhook": [
+      0.1,
+      0.47,
+      1
+    ],
+    "g_elbow": [
+      0.15,
+      0.53,
+      1.1
+    ],
+    "g_jabcross": [
+      0.3,
+      0.67,
+      1.2
+    ],
+    "q_jab": [
+      0.05,
+      0.37,
+      0.85
+    ],
+    "q_hook": [
+      0.1,
+      0.43,
+      0.9
+    ],
+    "q_palmcombo": [
+      1,
+      1.4,
+      2
+    ],
+    "q_bodyhook": [
+      0.5,
+      0.9,
+      1.45
+    ],
+    "q_sweep360": [
+      0.3,
+      0.67,
+      1.3
+    ],
+    "q_bodyjab": [
+      0.1,
+      0.47,
+      0.95
+    ],
+    "q_backsweep": [
+      0.25,
+      0.63,
+      1.2
+    ],
+    "q_frontsweep": [
+      0.45,
+      0.87,
+      1.45
+    ],
+    "q_solar": [
+      0.35,
+      0.73,
+      1.35
+    ],
+    "q_midjab": [
+      0.15,
+      0.5,
+      1
+    ],
+    "q_lowkick": [
+      0.2,
+      0.6,
+      1.15
+    ],
+    "q_alt1": [
+      0.1,
+      0.47,
+      1
+    ],
+    "q_midhook": [
+      0.15,
+      0.5,
+      1.05
+    ],
+    "bxjab": [
+      0.3,
+      0.53,
+      0.7
+    ],
+    "bxcross": [
+      0,
+      0.2,
+      0.55
+    ],
+    "bxbody": [
+      0,
+      0.22,
+      0.6
+    ],
+    "bxflurry": [
+      0.1,
+      0.93,
+      1.2
+    ],
+    "bigfront": [
+      0.3,
+      0.88,
+      1.35
+    ],
+    "spinkick": [
+      0.05,
+      0.9,
+      1.45
+    ],
+    "sbupper": [
+      0.05,
+      0.25,
+      0.55
+    ],
+    "sbcombo": [
+      0.05,
+      0.25,
+      1.05
+    ],
+    "spartankick": [
+      0.1,
+      0.62,
+      1.25
+    ],
+    "highkick2": [
+      0.15,
+      0.6,
+      1.4
+    ],
+    "flyingfist": [
+      0.05,
+      0.98,
+      1.45
+    ]
+  },
+  "moves_rh": {
+    "modi": {
+      "stance": "guardbounce",
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"palm\",1)]",
+        "cross": "[call:H(\"jabelbow\")]",
+        "kick": "[call:H(\"frontkick\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"crescent\")]",
+        "finisher": "[call:H(\"butterfly\")]",
+        "lowJab": "[call:H(\"lowjab\")]",
+        "sweep": "[call:H(\"sweep360\")]",
+        "special1": "[call:H(\"palm\",1)]",
+        "special2": "[call:H(\"flyingkick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Mann Ki Baat Palm",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Lamba Bhashan Butterfly",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Sunehre Din Crescent",
+          "inputs": "J, K, K  or  K, K"
+        }
+      ]
+    },
+    "rahul": {
+      "stance": "guardbounce",
+      "pace": 1.3,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jabcross\")]",
+        "cross": "[call:H(\"jab_m\")]",
+        "kick": "[call:H(\"kick_m\")]",
+        "uppercut": "[call:H(\"uppercut_m\")]",
+        "roundhouse": "[call:H(\"highkick_m\")]",
+        "finisher": "[call:H(\"hurricane_m\")]",
+        "lowJab": "[call:H(\"lowjab_m\")]",
+        "sweep": "[call:H(\"sweep360_m\")]",
+        "special1": "[call:H(\"uppercut\")]",
+        "special2": "[call:H(\"flipkick\")]",
+        "airPunch": "[call:H(\"jab\")]",
+        "airKick": "[call:H(\"highkick\")]",
+        "grab": "[call:H(\"palm_m\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "uppercut",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Bharat Jodo Uppercut",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Yatra Flip Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Khata-Khat Hurricane",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "didi": {
+      "stance": "stance",
+      "pace": 1.35,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"palm_m\",1)]",
+        "cross": "[call:H(\"palm\",1)]",
+        "kick": "[call:H(\"snapkick2\")]",
+        "uppercut": "[call:H(\"uppercut\",1)]",
+        "roundhouse": "[call:H(\"roundhouse_m\")]",
+        "finisher": "[call:H(\"thaiknee\")]",
+        "lowJab": "[call:H(\"lowjab\",1)]",
+        "sweep": "[call:H(\"stomp\")]",
+        "special1": "[call:H(\"elbowhead\")]",
+        "special2": "[call:H(\"kick_m\")]",
+        "airPunch": "[call:H(\"cross_m\",1)]",
+        "airKick": "[call:H(\"kick_m\")]",
+        "grab": "[call:H(\"palm_m\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "finisher"
+        },
+        "lowJab": {
+          "punch": "special1",
+          "kick": "sweep"
+        }
+      },
+      "combos": [
+        {
+          "name": "Khela Hobe Elbow",
+          "inputs": "J, J, J  or  ↓J, J"
+        },
+        {
+          "name": "Didi Ka Ghutna",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Thappad-Thappad Stomp",
+          "inputs": "↓J, K"
+        }
+      ]
+    },
+    "trump": {
+      "stance": "stance",
+      "pace": 0.7,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"cross_m\")]",
+        "cross": "[call:H(\"hook\")]",
+        "kick": "[call:H(\"kick_m\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"spinback\")]",
+        "finisher": "[call:H(\"palm\",1)]",
+        "lowJab": "[call:H(\"lowjab_m\")]",
+        "sweep": "[call:H(\"sweep\")]",
+        "special1": "[call:H(\"headbutt\")]",
+        "special2": "[call:H(\"dropkick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick_m\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Huge Headbutt",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Dropkick Deal",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Tremendous Shove",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "yogi": {
+      "stance": "guardbounce",
+      "pace": 0.65,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"cross\")]",
+        "cross": "[call:H(\"cross_m\")]",
+        "kick": "[call:H(\"thrustkick\")]",
+        "uppercut": "[call:H(\"elbowupper\")]",
+        "roundhouse": "[call:H(\"roundhouse\")]",
+        "finisher": "[call:H(\"spinback\")]",
+        "lowJab": "[call:H(\"lowjab\")]",
+        "sweep": "[call:H(\"sweep360_m\")]",
+        "special1": "[call:H(\"kneeupper\")]",
+        "special2": "[call:H(\"roundhouse_m\")]",
+        "airPunch": "[call:H(\"jab_m\")]",
+        "airKick": "[call:H(\"highkick_m\")]",
+        "grab": "[call:H(\"cross\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "uppercut",
+          "kick": "special1"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Bulldozer Elbow",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Akhada Knee",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Ram Kick Spinback",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "ravi": {
+      "stance": "stance",
+      "pace": 1.1,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jab\")]",
+        "cross": "[call:H(\"palm_m\",1)]",
+        "kick": "[call:H(\"highkick\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"twirl\")]",
+        "finisher": "[call:H(\"spinflip\")]",
+        "lowJab": "[call:H(\"lowjab_m\")]",
+        "sweep": "[call:H(\"sweep360\")]",
+        "special1": "[call:H(\"eightpunch\")]",
+        "special2": "[call:H(\"hurricane\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "roundhouse"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Aath Mukke Dhishoom",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Hero Twirl",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Climax Flip Kick",
+          "inputs": "K, K"
+        },
+        {
+          "name": "Hurricane Entry",
+          "inputs": "→K"
+        }
+      ]
+    },
+    "lalu": {
+      "stance": "guardbounce",
+      "pace": 0.85,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"cross_m\")]",
+        "cross": "[call:H(\"longhook\")]",
+        "kick": "[call:H(\"pushkick\")]",
+        "uppercut": "[call:H(\"uppercut_m\")]",
+        "roundhouse": "[call:H(\"spinback\")]",
+        "finisher": "[call:H(\"spinback_m\")]",
+        "lowJab": "[call:H(\"bodypunch\")]",
+        "sweep": "[call:H(\"sweep\")]",
+        "special1": "[call:H(\"palm_m\",1)]",
+        "special2": "[call:H(\"roundhouse\")]",
+        "airPunch": "[call:H(\"jab\")]",
+        "airKick": "[call:H(\"kick_m\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "uppercut",
+          "kick": "roundhouse"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Lathi Charge Uppercut",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Gaadi Spin Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Dhakka Push-Spin",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "nitin": {
+      "stance": "guardbounce",
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jab_m\")]",
+        "cross": "[call:H(\"cross_m\")]",
+        "kick": "[call:H(\"mmaround\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"spinback_m\")]",
+        "finisher": "[call:H(\"spinback2\")]",
+        "lowJab": "[call:H(\"lowjab_m\")]",
+        "sweep": "[call:H(\"sweep360\")]",
+        "special1": "[call:H(\"quadpunch\")]",
+        "special2": "[call:H(\"sidekick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"jab_m\")]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "finisher"
+        },
+        "kick": {
+          "kick": "special2"
+        }
+      },
+      "combos": [
+        {
+          "name": "Four-Lane Punches",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Expressway Spin Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Toll Barrier Kick",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "putin": {
+      "stance": "stance",
+      "pace": 0.8,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jab\")]",
+        "cross": "[call:H(\"palm\",1)]",
+        "kick": "[call:H(\"pushkick\")]",
+        "uppercut": "[call:H(\"elbowupper\")]",
+        "roundhouse": "[call:H(\"sidekick\")]",
+        "finisher": "[call:H(\"kneeupper\")]",
+        "lowJab": "[call:H(\"bodypunch\")]",
+        "sweep": "[call:H(\"sweep\")]",
+        "special1": "[call:H(\"palm_m\",1)]",
+        "special2": "[call:H(\"thrustkick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "finisher"
+        },
+        "kick": {
+          "kick": "special2"
+        }
+      },
+      "combos": [
+        {
+          "name": "Bear Hug Palms",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Clinch Knee",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Horseback Kick",
+          "inputs": "K, K"
+        },
+        {
+          "name": "Ippon Throw",
+          "inputs": "I (grab)"
+        }
+      ]
+    },
+    "kim_jong_un": {
+      "stance": "k_stance",
+      "pace": 1.1,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"k_jab\")]",
+        "cross": "[call:H(\"k_jabcross\")]",
+        "kick": "[call:H(\"k_snapkick\")]",
+        "uppercut": "[call:H(\"k_flipupper\")]",
+        "roundhouse": "[call:H(\"k_roundhouse\")]",
+        "finisher": "[call:H(\"k_spinback\")]",
+        "lowJab": "[call:H(\"k_kneekick\")]",
+        "sweep": "[call:H(\"k_sweep\")]",
+        "special1": "[call:H(\"k_flyknee\")]",
+        "special2": "[call:H(\"k_alt2\")]",
+        "airPunch": "[call:H(\"k_longjab\")]",
+        "airKick": "[call:H(\"k_alt1\")]",
+        "grab": "[call:H(\"k_longjab\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "uppercut",
+          "kick": "special1"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Supreme Flip Uppercut",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Juche Knee-Punch",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Rocket Spin Kick",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "melodi": {
+      "stance": "m_ginga",
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"m_bodyjab\")]",
+        "cross": "[call:H(\"m_bodyjab2\")]",
+        "kick": "[call:H(\"m_bencao\")]",
+        "uppercut": "[call:H(\"m_meialua\")]",
+        "roundhouse": "[call:H(\"m_martelo\")]",
+        "finisher": "[call:H(\"m_martelochau\")]",
+        "lowJab": "[call:H(\"m_pontera\")]",
+        "sweep": "[call:H(\"m_chapeu\")]",
+        "special1": "[call:H(\"m_alt2\")]",
+        "special2": "[call:H(\"m_martelo3\")]",
+        "airPunch": "[call:H(\"m_bodyjablong\")]",
+        "airKick": "[call:H(\"m_alt1\")]",
+        "grab": "[call:H(\"m_bodyjab\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special2",
+          "kick": "finisher"
+        },
+        "kick": {
+          "kick": "special1"
+        }
+      },
+      "combos": [
+        {
+          "name": "Martelo Melody",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Viral Ground Hammer",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Ciao Queixada",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "hitler": {
+      "stance": "g_stance",
+      "pace": 0.9,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"g_jab\")]",
+        "cross": "[call:H(\"g_cross\")]",
+        "kick": "[call:H(\"g_sidekick\")]",
+        "uppercut": "[call:H(\"g_bigupper\")]",
+        "roundhouse": "[call:H(\"g_spinkick\")]",
+        "finisher": "[call:H(\"g_elbowstep\")]",
+        "lowJab": "[call:H(\"g_bodyjab\")]",
+        "sweep": "[call:H(\"g_bodyhook\")]",
+        "special1": "[call:H(\"g_fourpunch\")]",
+        "special2": "[call:H(\"g_alt2\")]",
+        "airPunch": "[call:H(\"g_leadhook\")]",
+        "airKick": "[call:H(\"g_elbow\")]",
+        "grab": "[call:H(\"g_jabcross\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Four-Fist Lockdown",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Cross Elbow Crash",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Vault Kick To Elbow",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "queen_elizabeth": {
+      "stance": "q_stance",
+      "pace": 0.8,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"q_jab\")]",
+        "cross": "[call:H(\"q_hook\")]",
+        "kick": "[call:H(\"q_lowkick\")]",
+        "uppercut": "[call:H(\"q_palmcombo\",1)]",
+        "roundhouse": "[call:H(\"q_bodyhook\")]",
+        "finisher": "[call:H(\"q_sweep360\")]",
+        "lowJab": "[call:H(\"q_bodyjab\")]",
+        "sweep": "[call:H(\"q_backsweep\")]",
+        "special1": "[call:H(\"q_frontsweep\")]",
+        "special2": "[call:H(\"q_solar\")]",
+        "airPunch": "[call:H(\"q_midjab\")]",
+        "airKick": "[call:H(\"q_midhook\")]",
+        "grab": "[call:H(\"q_alt1\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "uppercut",
+          "kick": "special1"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Royal Palm Decree",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Crown Sweep",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Jubilee Spin Sweep",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "amit": {
+      "stance": "rhguard",
+      "pace": 0.9,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jab\")]",
+        "cross": "[call:H(\"elbowhead\")]",
+        "kick": "[call:H(\"pushkick\")]",
+        "uppercut": "[call:H(\"elbowupper\")]",
+        "roundhouse": "[call:H(\"roundhouse\")]",
+        "finisher": "[call:H(\"spinkick\")]",
+        "lowJab": "[call:H(\"sbupper\")]",
+        "sweep": "[call:H(\"sweep360\")]",
+        "special1": "[call:H(\"sbcombo\")]",
+        "special2": "[call:H(\"sidekick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"sidekick\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "kick": "special2"
+        },
+        "lowJab": {
+          "punch": "special1"
+        }
+      },
+      "combos": [
+        {
+          "name": "Masterstroke Elbow",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Border Seal Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Saam Daam Dand Bhed",
+          "inputs": "↓J, J"
+        }
+      ]
+    },
+    "dhruv": {
+      "stance": "bxguard",
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"bxjab\")]",
+        "cross": "[call:H(\"bxcross\")]",
+        "kick": "[call:H(\"bigfront\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"crescent\")]",
+        "finisher": "[call:H(\"flipkick\")]",
+        "lowJab": "[call:H(\"bxbody\")]",
+        "sweep": "[call:H(\"sweep\")]",
+        "special1": "[call:H(\"bxflurry\")]",
+        "special2": "[call:H(\"flyingkick\")]",
+        "airPunch": "[call:H(\"bxjab\")]",
+        "airKick": "[call:H(\"highkick\")]",
+        "grab": "[call:H(\"bxcross\")]"
+      },
+      "chains": {
+        "kick": {
+          "kick": "special2"
+        },
+        "lowJab": {
+          "punch": "special1"
+        }
+      },
+      "combos": [
+        {
+          "name": "Flip The Narrative",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Viral Flying Kick",
+          "inputs": "K, K  or  J, K, K"
+        },
+        {
+          "name": "Bullet Points",
+          "inputs": "↓J, J"
+        }
+      ]
+    },
+    "akhilesh": {
+      "stance": "guardbounce",
+      "pace": 0.85,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jab_m\")]",
+        "cross": "[call:H(\"longhook\")]",
+        "kick": "[call:H(\"frontkick\")]",
+        "uppercut": "[call:H(\"elbowupper\")]",
+        "roundhouse": "[call:H(\"mmaround\")]",
+        "finisher": "[call:H(\"dropkick\")]",
+        "lowJab": "[call:H(\"bodypunch\")]",
+        "sweep": "[call:H(\"sweep\")]",
+        "special1": "[call:H(\"headbutt\")]",
+        "special2": "[call:H(\"thrustkick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"cross\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Akhada Takkar",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Rally Thrust Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Double-Pedal Dropkick",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "vijay": {
+      "stance": "stance",
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jabcross_m\")]",
+        "cross": "[call:H(\"hook\")]",
+        "kick": "[call:H(\"snapkick2\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"crescent_m\")]",
+        "finisher": "[call:H(\"butterfly\")]",
+        "lowJab": "[call:H(\"lowjab\")]",
+        "sweep": "[call:H(\"q_sweep360\")]",
+        "special1": "[call:H(\"quadpunch\")]",
+        "special2": "[call:H(\"hurricane_m\")]",
+        "airPunch": "[call:H(\"jab\")]",
+        "airKick": "[call:H(\"highkick\")]",
+        "grab": "[call:H(\"hook\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1"
+        },
+        "kick": {
+          "kick": "special2"
+        }
+      },
+      "combos": [
+        {
+          "name": "Housefull Flurry",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Climax Butterfly",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Blockbuster Hurricane",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "amitabh": {
+      "stance": "stance",
+      "pace": 0.9,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"g_jab\")]",
+        "cross": "[call:H(\"g_cross\")]",
+        "kick": "[call:H(\"pushkick\")]",
+        "uppercut": "[call:H(\"g_bigupper\")]",
+        "roundhouse": "[call:H(\"k_roundhouse\")]",
+        "finisher": "[call:H(\"g_fourpunch\")]",
+        "lowJab": "[call:H(\"q_bodyhook\")]",
+        "sweep": "[call:H(\"k_sweep\")]",
+        "special1": "[call:H(\"longhook_m\")]",
+        "special2": "[call:H(\"k_spinback\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"g_cross\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Angry Haymaker",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Jackpot Spin Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Dhishoom Dhishoom",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "samay": {
+      "stance": "guardbounce",
+      "pace": 1.05,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"q_jab\")]",
+        "cross": "[call:H(\"k_jabcross\")]",
+        "kick": "[call:H(\"spartankick\")]",
+        "uppercut": "[call:H(\"sbupper\")]",
+        "roundhouse": "[call:H(\"highkick2\")]",
+        "finisher": "[call:H(\"q_palmcombo\")]",
+        "lowJab": "[call:H(\"m_bodyjab\")]",
+        "sweep": "[call:H(\"q_frontsweep\")]",
+        "special1": "[call:H(\"k_flipupper\")]",
+        "special2": "[call:H(\"flyingfist\")]",
+        "airPunch": "[call:H(\"jab\")]",
+        "airKick": "[call:H(\"highkick\")]",
+        "grab": "[call:H(\"k_jabcross\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Ghoda Flip",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Rapid-Chess Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Blitz Barrage",
+          "inputs": "K, K"
+        }
+      ]
+    }
+  },
+  "comboLinks_ch": {
+    "mbapu": {
+      "strikes": {
+        "jab": {
+          "clip": "jab",
+          "start": 0.2,
+          "hit": 0.56,
+          "end": 0.95
+        },
+        "cross": {
+          "clip": "cross",
+          "start": 0.1,
+          "hit": 0.37,
+          "end": 0.8
+        },
+        "uppercut": {
+          "clip": "uppercut",
+          "start": 0.15,
+          "hit": 0.47,
+          "end": 1.2
+        },
+        "special1": {
+          "clip": "palm",
+          "start": 1,
+          "hit": 1.4,
+          "end": 2
+        },
+        "lowJab": {
+          "clip": "lowjab",
+          "start": 0.55,
+          "hit": 0.9,
+          "end": 1.5
+        },
+        "kick": {
+          "clip": "kick",
+          "start": 0.25,
+          "hit": 0.63,
+          "end": 1.4
+        },
+        "roundhouse": {
+          "clip": "roundhouse",
+          "start": 0.5,
+          "hit": 1,
+          "end": 1.9
+        },
+        "finisher": {
+          "clip": "spinback",
+          "start": 0.3,
+          "hit": 0.9,
+          "end": 1.9
+        },
+        "special2": {
+          "clip": "flyingkick",
+          "start": 0,
+          "hit": 0.37,
+          "end": 1.4
+        },
+        "sweep": {
+          "clip": "sweep",
+          "start": 0.35,
+          "hit": 0.87,
+          "end": 1.6
+        },
+        "grab": {
+          "clip": "throw",
+          "start": 0.7,
+          "hit": 1.2,
+          "end": 1.6
+        },
+        "airPunch": {
+          "clip": "cross",
+          "start": 0.1,
+          "hit": 0.37,
+          "end": 0.8
+        },
+        "airKick": {
+          "clip": "hurricane",
+          "start": 0.3,
+          "hit": 0.8,
+          "end": 1.8
+        }
+      },
+      "stance": "stance",
+      "getup": [
+        2.4,
+        4.9
+      ]
+    },
+    "modi": {
+      "stance": "guardbounce",
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"palm\",1)]",
+        "cross": "[call:H(\"jabelbow\")]",
+        "kick": "[call:H(\"frontkick\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"crescent\")]",
+        "finisher": "[call:H(\"butterfly\")]",
+        "lowJab": "[call:H(\"lowjab\")]",
+        "sweep": "[call:H(\"sweep360\")]",
+        "special1": "[call:H(\"palm\",1)]",
+        "special2": "[call:H(\"flyingkick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Mann Ki Baat Palm",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Lamba Bhashan Butterfly",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Sunehre Din Crescent",
+          "inputs": "J, K, K  or  K, K"
+        }
+      ]
+    },
+    "rahul": {
+      "stance": "guardbounce",
+      "pace": 1.3,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jabcross\")]",
+        "cross": "[call:H(\"jab_m\")]",
+        "kick": "[call:H(\"kick_m\")]",
+        "uppercut": "[call:H(\"uppercut_m\")]",
+        "roundhouse": "[call:H(\"highkick_m\")]",
+        "finisher": "[call:H(\"hurricane_m\")]",
+        "lowJab": "[call:H(\"lowjab_m\")]",
+        "sweep": "[call:H(\"sweep360_m\")]",
+        "special1": "[call:H(\"uppercut\")]",
+        "special2": "[call:H(\"flipkick\")]",
+        "airPunch": "[call:H(\"jab\")]",
+        "airKick": "[call:H(\"highkick\")]",
+        "grab": "[call:H(\"palm_m\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "uppercut",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Bharat Jodo Uppercut",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Yatra Flip Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Khata-Khat Hurricane",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "didi": {
+      "stance": "stance",
+      "pace": 1.35,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"palm_m\",1)]",
+        "cross": "[call:H(\"palm\",1)]",
+        "kick": "[call:H(\"snapkick2\")]",
+        "uppercut": "[call:H(\"uppercut\",1)]",
+        "roundhouse": "[call:H(\"roundhouse_m\")]",
+        "finisher": "[call:H(\"thaiknee\")]",
+        "lowJab": "[call:H(\"lowjab\",1)]",
+        "sweep": "[call:H(\"stomp\")]",
+        "special1": "[call:H(\"elbowhead\")]",
+        "special2": "[call:H(\"kick_m\")]",
+        "airPunch": "[call:H(\"cross_m\",1)]",
+        "airKick": "[call:H(\"kick_m\")]",
+        "grab": "[call:H(\"palm_m\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "finisher"
+        },
+        "lowJab": {
+          "punch": "special1",
+          "kick": "sweep"
+        }
+      },
+      "combos": [
+        {
+          "name": "Khela Hobe Elbow",
+          "inputs": "J, J, J  or  ↓J, J"
+        },
+        {
+          "name": "Didi Ka Ghutna",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Thappad-Thappad Stomp",
+          "inputs": "↓J, K"
+        }
+      ]
+    },
+    "trump": {
+      "stance": "stance",
+      "pace": 0.7,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"cross_m\")]",
+        "cross": "[call:H(\"hook\")]",
+        "kick": "[call:H(\"kick_m\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"spinback\")]",
+        "finisher": "[call:H(\"palm\",1)]",
+        "lowJab": "[call:H(\"lowjab_m\")]",
+        "sweep": "[call:H(\"sweep\")]",
+        "special1": "[call:H(\"headbutt\")]",
+        "special2": "[call:H(\"dropkick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick_m\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Huge Headbutt",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Dropkick Deal",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Tremendous Shove",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "yogi": {
+      "stance": "guardbounce",
+      "pace": 0.65,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"cross\")]",
+        "cross": "[call:H(\"cross_m\")]",
+        "kick": "[call:H(\"thrustkick\")]",
+        "uppercut": "[call:H(\"elbowupper\")]",
+        "roundhouse": "[call:H(\"roundhouse\")]",
+        "finisher": "[call:H(\"spinback\")]",
+        "lowJab": "[call:H(\"lowjab\")]",
+        "sweep": "[call:H(\"sweep360_m\")]",
+        "special1": "[call:H(\"kneeupper\")]",
+        "special2": "[call:H(\"roundhouse_m\")]",
+        "airPunch": "[call:H(\"jab_m\")]",
+        "airKick": "[call:H(\"highkick_m\")]",
+        "grab": "[call:H(\"cross\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "uppercut",
+          "kick": "special1"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Bulldozer Elbow",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Akhada Knee",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Ram Kick Spinback",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "ravi": {
+      "stance": "stance",
+      "pace": 1.1,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jab\")]",
+        "cross": "[call:H(\"palm_m\",1)]",
+        "kick": "[call:H(\"highkick\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"twirl\")]",
+        "finisher": "[call:H(\"spinflip\")]",
+        "lowJab": "[call:H(\"lowjab_m\")]",
+        "sweep": "[call:H(\"sweep360\")]",
+        "special1": "[call:H(\"eightpunch\")]",
+        "special2": "[call:H(\"hurricane\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "roundhouse"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Aath Mukke Dhishoom",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Hero Twirl",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Climax Flip Kick",
+          "inputs": "K, K"
+        },
+        {
+          "name": "Hurricane Entry",
+          "inputs": "→K"
+        }
+      ]
+    },
+    "lalu": {
+      "stance": "guardbounce",
+      "pace": 0.85,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"cross_m\")]",
+        "cross": "[call:H(\"longhook\")]",
+        "kick": "[call:H(\"pushkick\")]",
+        "uppercut": "[call:H(\"uppercut_m\")]",
+        "roundhouse": "[call:H(\"spinback\")]",
+        "finisher": "[call:H(\"spinback_m\")]",
+        "lowJab": "[call:H(\"bodypunch\")]",
+        "sweep": "[call:H(\"sweep\")]",
+        "special1": "[call:H(\"palm_m\",1)]",
+        "special2": "[call:H(\"roundhouse\")]",
+        "airPunch": "[call:H(\"jab\")]",
+        "airKick": "[call:H(\"kick_m\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "uppercut",
+          "kick": "roundhouse"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Lathi Charge Uppercut",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Gaadi Spin Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Dhakka Push-Spin",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "nitin": {
+      "stance": "guardbounce",
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jab_m\")]",
+        "cross": "[call:H(\"cross_m\")]",
+        "kick": "[call:H(\"mmaround\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"spinback_m\")]",
+        "finisher": "[call:H(\"spinback2\")]",
+        "lowJab": "[call:H(\"lowjab_m\")]",
+        "sweep": "[call:H(\"sweep360\")]",
+        "special1": "[call:H(\"quadpunch\")]",
+        "special2": "[call:H(\"sidekick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"jab_m\")]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "finisher"
+        },
+        "kick": {
+          "kick": "special2"
+        }
+      },
+      "combos": [
+        {
+          "name": "Four-Lane Punches",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Expressway Spin Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Toll Barrier Kick",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "putin": {
+      "stance": "stance",
+      "pace": 0.8,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jab\")]",
+        "cross": "[call:H(\"palm\",1)]",
+        "kick": "[call:H(\"pushkick\")]",
+        "uppercut": "[call:H(\"elbowupper\")]",
+        "roundhouse": "[call:H(\"sidekick\")]",
+        "finisher": "[call:H(\"kneeupper\")]",
+        "lowJab": "[call:H(\"bodypunch\")]",
+        "sweep": "[call:H(\"sweep\")]",
+        "special1": "[call:H(\"palm_m\",1)]",
+        "special2": "[call:H(\"thrustkick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "finisher"
+        },
+        "kick": {
+          "kick": "special2"
+        }
+      },
+      "combos": [
+        {
+          "name": "Bear Hug Palms",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Clinch Knee",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Horseback Kick",
+          "inputs": "K, K"
+        },
+        {
+          "name": "Ippon Throw",
+          "inputs": "I (grab)"
+        }
+      ]
+    },
+    "kim_jong_un": {
+      "stance": "k_stance",
+      "pace": 1.1,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"k_jab\")]",
+        "cross": "[call:H(\"k_jabcross\")]",
+        "kick": "[call:H(\"k_snapkick\")]",
+        "uppercut": "[call:H(\"k_flipupper\")]",
+        "roundhouse": "[call:H(\"k_roundhouse\")]",
+        "finisher": "[call:H(\"k_spinback\")]",
+        "lowJab": "[call:H(\"k_kneekick\")]",
+        "sweep": "[call:H(\"k_sweep\")]",
+        "special1": "[call:H(\"k_flyknee\")]",
+        "special2": "[call:H(\"k_alt2\")]",
+        "airPunch": "[call:H(\"k_longjab\")]",
+        "airKick": "[call:H(\"k_alt1\")]",
+        "grab": "[call:H(\"k_longjab\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "uppercut",
+          "kick": "special1"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Supreme Flip Uppercut",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Juche Knee-Punch",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Rocket Spin Kick",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "melodi": {
+      "stance": "m_ginga",
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"m_bodyjab\")]",
+        "cross": "[call:H(\"m_bodyjab2\")]",
+        "kick": "[call:H(\"m_bencao\")]",
+        "uppercut": "[call:H(\"m_meialua\")]",
+        "roundhouse": "[call:H(\"m_martelo\")]",
+        "finisher": "[call:H(\"m_martelochau\")]",
+        "lowJab": "[call:H(\"m_pontera\")]",
+        "sweep": "[call:H(\"m_chapeu\")]",
+        "special1": "[call:H(\"m_alt2\")]",
+        "special2": "[call:H(\"m_martelo3\")]",
+        "airPunch": "[call:H(\"m_bodyjablong\")]",
+        "airKick": "[call:H(\"m_alt1\")]",
+        "grab": "[call:H(\"m_bodyjab\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special2",
+          "kick": "finisher"
+        },
+        "kick": {
+          "kick": "special1"
+        }
+      },
+      "combos": [
+        {
+          "name": "Martelo Melody",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Viral Ground Hammer",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Ciao Queixada",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "hitler": {
+      "stance": "g_stance",
+      "pace": 0.9,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"g_jab\")]",
+        "cross": "[call:H(\"g_cross\")]",
+        "kick": "[call:H(\"g_sidekick\")]",
+        "uppercut": "[call:H(\"g_bigupper\")]",
+        "roundhouse": "[call:H(\"g_spinkick\")]",
+        "finisher": "[call:H(\"g_elbowstep\")]",
+        "lowJab": "[call:H(\"g_bodyjab\")]",
+        "sweep": "[call:H(\"g_bodyhook\")]",
+        "special1": "[call:H(\"g_fourpunch\")]",
+        "special2": "[call:H(\"g_alt2\")]",
+        "airPunch": "[call:H(\"g_leadhook\")]",
+        "airKick": "[call:H(\"g_elbow\")]",
+        "grab": "[call:H(\"g_jabcross\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Four-Fist Lockdown",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Cross Elbow Crash",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Vault Kick To Elbow",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "queen_elizabeth": {
+      "stance": "q_stance",
+      "pace": 0.8,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"q_jab\")]",
+        "cross": "[call:H(\"q_hook\")]",
+        "kick": "[call:H(\"q_lowkick\")]",
+        "uppercut": "[call:H(\"q_palmcombo\",1)]",
+        "roundhouse": "[call:H(\"q_bodyhook\")]",
+        "finisher": "[call:H(\"q_sweep360\")]",
+        "lowJab": "[call:H(\"q_bodyjab\")]",
+        "sweep": "[call:H(\"q_backsweep\")]",
+        "special1": "[call:H(\"q_frontsweep\")]",
+        "special2": "[call:H(\"q_solar\")]",
+        "airPunch": "[call:H(\"q_midjab\")]",
+        "airKick": "[call:H(\"q_midhook\")]",
+        "grab": "[call:H(\"q_alt1\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "uppercut",
+          "kick": "special1"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Royal Palm Decree",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Crown Sweep",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Jubilee Spin Sweep",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "amit": {
+      "stance": "rhguard",
+      "pace": 0.9,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jab\")]",
+        "cross": "[call:H(\"elbowhead\")]",
+        "kick": "[call:H(\"pushkick\")]",
+        "uppercut": "[call:H(\"elbowupper\")]",
+        "roundhouse": "[call:H(\"roundhouse\")]",
+        "finisher": "[call:H(\"spinkick\")]",
+        "lowJab": "[call:H(\"sbupper\")]",
+        "sweep": "[call:H(\"sweep360\")]",
+        "special1": "[call:H(\"sbcombo\")]",
+        "special2": "[call:H(\"sidekick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"sidekick\")]",
+        "grab": "[call:H(\"palm\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "kick": "special2"
+        },
+        "lowJab": {
+          "punch": "special1"
+        }
+      },
+      "combos": [
+        {
+          "name": "Masterstroke Elbow",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Border Seal Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Saam Daam Dand Bhed",
+          "inputs": "↓J, J"
+        }
+      ]
+    },
+    "dhruv": {
+      "stance": "bxguard",
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"bxjab\")]",
+        "cross": "[call:H(\"bxcross\")]",
+        "kick": "[call:H(\"bigfront\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"crescent\")]",
+        "finisher": "[call:H(\"flipkick\")]",
+        "lowJab": "[call:H(\"bxbody\")]",
+        "sweep": "[call:H(\"sweep\")]",
+        "special1": "[call:H(\"bxflurry\")]",
+        "special2": "[call:H(\"flyingkick\")]",
+        "airPunch": "[call:H(\"bxjab\")]",
+        "airKick": "[call:H(\"highkick\")]",
+        "grab": "[call:H(\"bxcross\")]"
+      },
+      "chains": {
+        "kick": {
+          "kick": "special2"
+        },
+        "lowJab": {
+          "punch": "special1"
+        }
+      },
+      "combos": [
+        {
+          "name": "Flip The Narrative",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Viral Flying Kick",
+          "inputs": "K, K  or  J, K, K"
+        },
+        {
+          "name": "Bullet Points",
+          "inputs": "↓J, J"
+        }
+      ]
+    },
+    "akhilesh": {
+      "stance": "guardbounce",
+      "pace": 0.85,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jab_m\")]",
+        "cross": "[call:H(\"longhook\")]",
+        "kick": "[call:H(\"frontkick\")]",
+        "uppercut": "[call:H(\"elbowupper\")]",
+        "roundhouse": "[call:H(\"mmaround\")]",
+        "finisher": "[call:H(\"dropkick\")]",
+        "lowJab": "[call:H(\"bodypunch\")]",
+        "sweep": "[call:H(\"sweep\")]",
+        "special1": "[call:H(\"headbutt\")]",
+        "special2": "[call:H(\"thrustkick\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"cross\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Akhada Takkar",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Rally Thrust Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Double-Pedal Dropkick",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "vijay": {
+      "stance": "stance",
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"jabcross_m\")]",
+        "cross": "[call:H(\"hook\")]",
+        "kick": "[call:H(\"snapkick2\")]",
+        "uppercut": "[call:H(\"uppercut\")]",
+        "roundhouse": "[call:H(\"crescent_m\")]",
+        "finisher": "[call:H(\"butterfly\")]",
+        "lowJab": "[call:H(\"lowjab\")]",
+        "sweep": "[call:H(\"q_sweep360\")]",
+        "special1": "[call:H(\"quadpunch\")]",
+        "special2": "[call:H(\"hurricane_m\")]",
+        "airPunch": "[call:H(\"jab\")]",
+        "airKick": "[call:H(\"highkick\")]",
+        "grab": "[call:H(\"hook\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1"
+        },
+        "kick": {
+          "kick": "special2"
+        }
+      },
+      "combos": [
+        {
+          "name": "Housefull Flurry",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Climax Butterfly",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Blockbuster Hurricane",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "amitabh": {
+      "stance": "stance",
+      "pace": 0.9,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"g_jab\")]",
+        "cross": "[call:H(\"g_cross\")]",
+        "kick": "[call:H(\"pushkick\")]",
+        "uppercut": "[call:H(\"g_bigupper\")]",
+        "roundhouse": "[call:H(\"k_roundhouse\")]",
+        "finisher": "[call:H(\"g_fourpunch\")]",
+        "lowJab": "[call:H(\"q_bodyhook\")]",
+        "sweep": "[call:H(\"k_sweep\")]",
+        "special1": "[call:H(\"longhook_m\")]",
+        "special2": "[call:H(\"k_spinback\")]",
+        "airPunch": "[call:H(\"cross\")]",
+        "airKick": "[call:H(\"kick\")]",
+        "grab": "[call:H(\"g_cross\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Angry Haymaker",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Jackpot Spin Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Dhishoom Dhishoom",
+          "inputs": "K, K"
+        }
+      ]
+    },
+    "samay": {
+      "stance": "guardbounce",
+      "pace": 1.05,
+      "getup": [
+        2.9,
+        5.9
+      ],
+      "strikes": {
+        "jab": "[call:H(\"q_jab\")]",
+        "cross": "[call:H(\"k_jabcross\")]",
+        "kick": "[call:H(\"spartankick\")]",
+        "uppercut": "[call:H(\"sbupper\")]",
+        "roundhouse": "[call:H(\"highkick2\")]",
+        "finisher": "[call:H(\"q_palmcombo\")]",
+        "lowJab": "[call:H(\"m_bodyjab\")]",
+        "sweep": "[call:H(\"q_frontsweep\")]",
+        "special1": "[call:H(\"k_flipupper\")]",
+        "special2": "[call:H(\"flyingfist\")]",
+        "airPunch": "[call:H(\"jab\")]",
+        "airKick": "[call:H(\"highkick\")]",
+        "grab": "[call:H(\"k_jabcross\",1)]"
+      },
+      "chains": {
+        "cross": {
+          "punch": "special1",
+          "kick": "special2"
+        },
+        "kick": {
+          "kick": "finisher"
+        }
+      },
+      "combos": [
+        {
+          "name": "Ghoda Flip",
+          "inputs": "J, J, J"
+        },
+        {
+          "name": "Rapid-Chess Kick",
+          "inputs": "J, J, K"
+        },
+        {
+          "name": "Blitz Barrage",
+          "inputs": "K, K"
+        }
+      ]
+    }
+  },
+  "grapplePoseLUT_hg": {
+    "shackle": {
+      "from": 0.9,
+      "rows": [
+        [
+          0,
+          0.396,
+          1.173,
+          -0.519,
+          -0.027,
+          0.129,
+          -0.826,
+          2.55,
+          1.047,
+          0.223,
+          -0.153,
+          -0.167,
+          0.336,
+          0.601
+        ],
+        [
+          -0.081,
+          0.493,
+          1.105,
+          -0.312,
+          0.084,
+          0.107,
+          0.265,
+          1.476,
+          0.652,
+          0.399,
+          -0.198,
+          -0.614,
+          0.293,
+          1.246
+        ],
+        [
+          -0.13,
+          0.571,
+          1.102,
+          -0.198,
+          0.228,
+          0.14,
+          0.872,
+          1.133,
+          0.475,
+          0.517,
+          -0.369,
+          -0.757,
+          0.28,
+          1.279
+        ],
+        [
+          -0.172,
+          0.615,
+          1.11,
+          -0.106,
+          0.243,
+          0.17,
+          1.002,
+          1.2,
+          0.44,
+          0.563,
+          -0.327,
+          -0.707,
+          0.247,
+          1.236
+        ],
+        [
+          -0.231,
+          0.665,
+          1.121,
+          -0.042,
+          0.19,
+          0.177,
+          -2.074,
+          1.343,
+          0.441,
+          0.539,
+          -0.322,
+          -0.625,
+          0.392,
+          1.246
+        ],
+        [
+          -0.298,
+          0.737,
+          1.145,
+          -0.052,
+          0.215,
+          0.23,
+          -2.032,
+          1.401,
+          0.599,
+          0.596,
+          -0.44,
+          -0.662,
+          0.777,
+          1.004
+        ],
+        [
+          -0.301,
+          0.795,
+          1.154,
+          -0.037,
+          0.352,
+          0.245,
+          -1.982,
+          1.231,
+          0.614,
+          0.686,
+          -0.342,
+          -0.459,
+          0.475,
+          0.873
+        ],
+        [
+          -0.295,
+          0.841,
+          1.074,
+          0.07,
+          0.503,
+          0.136,
+          -1.148,
+          1.112,
+          0.545,
+          0.81,
+          -0.423,
+          -0.259,
+          0.423,
+          1.2
+        ],
+        [
+          -0.305,
+          0.87,
+          0.921,
+          0.09,
+          0.566,
+          0.115,
+          -0.689,
+          1.2,
+          0.419,
+          0.766,
+          -0.409,
+          0.02,
+          1.059,
+          0.515
+        ],
+        [
+          -0.309,
+          0.851,
+          0.714,
+          0.139,
+          0.836,
+          0.181,
+          -0.936,
+          1.269,
+          0.28,
+          0.697,
+          -0.398,
+          0.071,
+          1.491,
+          0.474
+        ],
+        [
+          -0.327,
+          0.828,
+          0.602,
+          0.233,
+          -2.082,
+          0.254,
+          1.704,
+          -1.932,
+          0.989,
+          0.905,
+          2.726,
+          2.922,
+          1.702,
+          0.476
+        ],
+        [
+          -0.338,
+          0.801,
+          0.572,
+          0.285,
+          -1.572,
+          0.264,
+          1.035,
+          -2.311,
+          1.114,
+          1.127,
+          2.186,
+          1.803,
+          1.882,
+          0.334
+        ],
+        [
+          -0.315,
+          0.769,
+          0.578,
+          0.239,
+          -1.168,
+          0.272,
+          0.622,
+          -2.716,
+          1.092,
+          1.055,
+          1.799,
+          1.208,
+          1.896,
+          0.427
+        ],
+        [
+          -0.299,
+          0.751,
+          0.58,
+          0.166,
+          -1.38,
+          0.25,
+          0.849,
+          -2.35,
+          1.023,
+          0.961,
+          1.981,
+          1.65,
+          1.805,
+          0.512
+        ],
+        [
+          -0.32,
+          0.793,
+          0.616,
+          0.125,
+          -0.894,
+          0.197,
+          0.503,
+          -2.905,
+          0.781,
+          0.714,
+          1.437,
+          1.35,
+          1.897,
+          0.618
+        ],
+        [
+          -0.328,
+          0.837,
+          0.658,
+          0.05,
+          -0.029,
+          0.223,
+          -0.208,
+          2.34,
+          0.546,
+          0.456,
+          0.491,
+          0.386,
+          2.032,
+          0.703
+        ],
+        [
+          -0.256,
+          0.796,
+          0.719,
+          -0.069,
+          0.473,
+          0.158,
+          -0.462,
+          1.469,
+          0.289,
+          0.601,
+          -0.111,
+          0.085,
+          2.167,
+          1.017
+        ],
+        [
+          -0.139,
+          0.715,
+          0.769,
+          -0.177,
+          0.643,
+          0.107,
+          -0.451,
+          1.367,
+          0.485,
+          1.051,
+          -0.395,
+          -0.172,
+          2.034,
+          0.833
+        ],
+        [
+          -0.089,
+          0.705,
+          0.759,
+          -0.23,
+          0.747,
+          0.139,
+          -0.809,
+          1.284,
+          1.464,
+          1.011,
+          -0.746,
+          -0.214,
+          1.939,
+          0.555
+        ],
+        [
+          -0.066,
+          0.709,
+          0.683,
+          -0.196,
+          0.949,
+          0.193,
+          -1.302,
+          1.212,
+          0.773,
+          1.096,
+          -1.596,
+          -0.271,
+          1.784,
+          0.522
+        ],
+        [
+          -0.045,
+          0.743,
+          0.518,
+          -0.187,
+          1.171,
+          0.229,
+          -1.516,
+          1.167,
+          0.68,
+          0.995,
+          -2.24,
+          -0.251,
+          1.539,
+          0.413
+        ],
+        [
+          -0.026,
+          0.751,
+          0.31,
+          -0.167,
+          1.186,
+          0.255,
+          -1.332,
+          -1.628,
+          1.621,
+          0.484,
+          3.141,
+          0.241,
+          1.265,
+          0.063
+        ],
+        [
+          0.006,
+          0.764,
+          0.188,
+          -0.157,
+          1.385,
+          0.23,
+          -1.356,
+          -1.258,
+          1.783,
+          1.34,
+          3.134,
+          0.342,
+          1.781,
+          0.327
+        ],
+        [
+          0.031,
+          0.742,
+          0.189,
+          -0.222,
+          1.406,
+          0.201,
+          -1.125,
+          -1.373,
+          1.946,
+          1.416,
+          3.126,
+          0.308,
+          2.418,
+          0.501
+        ],
+        [
+          0.061,
+          0.729,
+          0.165,
+          -0.312,
+          1.472,
+          0.178,
+          -1.038,
+          -1.332,
+          2.153,
+          1.539,
+          -3.049,
+          0.128,
+          2.465,
+          0.444
+        ],
+        [
+          0.06,
+          0.738,
+          0.159,
+          -0.4,
+          1.487,
+          0.174,
+          -1.005,
+          -1.383,
+          2.198,
+          1.503,
+          -2.819,
+          0.075,
+          1.974,
+          0.263
+        ],
+        [
+          0.069,
+          0.736,
+          0.162,
+          -0.503,
+          1.495,
+          0.133,
+          -0.909,
+          -1.364,
+          2.269,
+          1.505,
+          -2.636,
+          0.011,
+          1.47,
+          0.184
+        ],
+        [
+          0.097,
+          0.709,
+          0.165,
+          -0.65,
+          1.483,
+          0.106,
+          -0.876,
+          -1.413,
+          2.268,
+          1.44,
+          -2.617,
+          -0.006,
+          1.592,
+          0.217
+        ]
+      ]
+    },
+    "slammer": {
+      "from": 3.6,
+      "rows": [
+        [
+          0,
+          0.494,
+          1.183,
+          0.094,
+          -0.121,
+          0.02,
+          0.475,
+          -0.519,
+          0.823,
+          0.416,
+          0.478,
+          -0.195,
+          0.991,
+          0.69
+        ],
+        [
+          0.051,
+          0.421,
+          1.152,
+          0.142,
+          -0.078,
+          0.041,
+          0.613,
+          -0.706,
+          1.436,
+          0.858,
+          0.349,
+          -0.392,
+          1.009,
+          0.957
+        ],
+        [
+          0.091,
+          0.372,
+          1.118,
+          0.173,
+          -0.048,
+          0.058,
+          0.714,
+          -0.627,
+          1.512,
+          1.353,
+          0.27,
+          -0.556,
+          0.962,
+          1.074
+        ],
+        [
+          0.092,
+          0.381,
+          1.104,
+          0.151,
+          0.001,
+          0.057,
+          0.684,
+          -0.474,
+          1.881,
+          1.867,
+          0.234,
+          -0.621,
+          0.973,
+          1.207
+        ],
+        [
+          0.069,
+          0.438,
+          1.084,
+          0.111,
+          0.074,
+          0.048,
+          0.823,
+          -0.612,
+          1.971,
+          1.834,
+          0.192,
+          -0.557,
+          0.966,
+          0.982
+        ],
+        [
+          0.022,
+          0.529,
+          1.068,
+          0.075,
+          0.184,
+          0.043,
+          0.872,
+          -0.743,
+          1.978,
+          1.723,
+          0.119,
+          -0.565,
+          0.958,
+          0.876
+        ],
+        [
+          -0.02,
+          0.594,
+          1.076,
+          0.076,
+          0.265,
+          0.057,
+          0.696,
+          -0.604,
+          2.113,
+          1.682,
+          0.039,
+          -0.648,
+          0.896,
+          0.832
+        ],
+        [
+          -0.048,
+          0.643,
+          1.096,
+          0.099,
+          0.311,
+          0.056,
+          0.638,
+          -0.272,
+          2.071,
+          1.554,
+          -0.008,
+          -0.676,
+          0.87,
+          0.835
+        ],
+        [
+          -0.101,
+          0.712,
+          1.132,
+          0.106,
+          0.299,
+          0.085,
+          0.563,
+          -0.316,
+          1.467,
+          1.443,
+          0.041,
+          -0.645,
+          0.903,
+          0.865
+        ],
+        [
+          -0.139,
+          0.748,
+          1.173,
+          0.077,
+          0.197,
+          0.151,
+          0.408,
+          -0.379,
+          0.725,
+          1.434,
+          0.202,
+          -0.534,
+          1.01,
+          1.06
+        ],
+        [
+          -0.128,
+          0.721,
+          1.184,
+          -0.006,
+          0.06,
+          0.242,
+          0.552,
+          -0.38,
+          0.443,
+          1.512,
+          0.41,
+          -0.368,
+          1.129,
+          1.201
+        ],
+        [
+          -0.088,
+          0.688,
+          1.174,
+          -0.137,
+          0.038,
+          0.275,
+          1.942,
+          -0.577,
+          1.105,
+          1.422,
+          0.455,
+          -0.309,
+          1.114,
+          1.161
+        ],
+        [
+          -0.081,
+          0.698,
+          1.166,
+          -0.23,
+          0.065,
+          0.257,
+          2.374,
+          -0.685,
+          0.574,
+          1.182,
+          0.491,
+          -0.31,
+          1.09,
+          1.21
+        ],
+        [
+          -0.088,
+          0.71,
+          1.209,
+          -0.321,
+          0.058,
+          0.209,
+          2.659,
+          -0.493,
+          0.963,
+          1.14,
+          0.436,
+          -0.263,
+          0.851,
+          1.062
+        ],
+        [
+          -0.116,
+          0.733,
+          1.263,
+          -0.432,
+          0.016,
+          0.165,
+          2.78,
+          -0.249,
+          1.323,
+          1.159,
+          0.353,
+          -0.225,
+          0.425,
+          0.732
+        ],
+        [
+          -0.124,
+          0.717,
+          1.274,
+          -0.536,
+          -0.068,
+          0.169,
+          2.313,
+          -0.054,
+          1.063,
+          1.248,
+          0.434,
+          -0.138,
+          0.436,
+          0.603
+        ],
+        [
+          -0.16,
+          0.707,
+          1.228,
+          -0.611,
+          -0.242,
+          0.228,
+          1.66,
+          0.135,
+          0.572,
+          1.419,
+          0.669,
+          0.094,
+          0.712,
+          0.989
+        ],
+        [
+          -0.208,
+          0.685,
+          1.066,
+          -0.61,
+          -0.57,
+          0.342,
+          1.855,
+          -0.063,
+          1.098,
+          1.819,
+          1.048,
+          0.48,
+          1.06,
+          1.256
+        ],
+        [
+          -0.223,
+          0.617,
+          0.87,
+          -0.648,
+          -1.202,
+          0.562,
+          2.237,
+          -0.242,
+          0.744,
+          1.509,
+          1.731,
+          1.073,
+          1.295,
+          1.35
+        ],
+        [
+          -0.182,
+          0.442,
+          0.734,
+          -0.725,
+          -2.257,
+          0.54,
+          -0.425,
+          0.699,
+          0,
+          0.848,
+          2.444,
+          2.026,
+          0.272,
+          0.611
+        ],
+        [
+          -0.126,
+          0.292,
+          0.615,
+          -0.699,
+          -2.52,
+          0.258,
+          -0.169,
+          0.958,
+          0,
+          1.003,
+          2.549,
+          2.15,
+          0.725,
+          0.642
+        ],
+        [
+          -0.104,
+          0.204,
+          0.472,
+          -0.693,
+          -2.408,
+          0.352,
+          -0.593,
+          1.112,
+          0,
+          1.323,
+          -0.368,
+          1.389,
+          1.289,
+          1.292
+        ],
+        [
+          -0.109,
+          0.191,
+          0.351,
+          -0.632,
+          -1.749,
+          0.464,
+          -2.726,
+          0.895,
+          0.291,
+          1.35,
+          -1.442,
+          -0.945,
+          1.423,
+          1.793
+        ],
+        [
+          -0.135,
+          0.222,
+          0.274,
+          -0.646,
+          -0.976,
+          0.423,
+          1.796,
+          0.154,
+          0.382,
+          1.235,
+          -2.496,
+          -1.961,
+          1.545,
+          2.129
+        ],
+        [
+          -0.153,
+          0.221,
+          0.18,
+          -0.753,
+          -1.049,
+          0.403,
+          2.031,
+          0.032,
+          0.923,
+          0.698,
+          -2.934,
+          -1.731,
+          1.653,
+          2.283
+        ],
+        [
+          -0.136,
+          0.204,
+          0.119,
+          -0.928,
+          -1.785,
+          0.494,
+          3.1,
+          0.929,
+          0.795,
+          0.936,
+          -2.312,
+          -1.188,
+          1.901,
+          2.186
+        ],
+        [
+          -0.117,
+          0.164,
+          0.093,
+          -1.042,
+          -1.899,
+          0.601,
+          -3.04,
+          0.8,
+          0.699,
+          0.986,
+          -2.065,
+          -0.974,
+          1.3,
+          1.85
+        ],
+        [
+          -0.109,
+          0.16,
+          0.115,
+          -1.107,
+          -0.853,
+          0.697,
+          2.129,
+          -0.358,
+          0.647,
+          1.004,
+          -3.125,
+          -1.924,
+          1.186,
+          1.913
+        ]
+      ]
+    },
+    "takedown": {
+      "from": 0.5,
+      "rows": [
+        [
+          0,
+          0.959,
+          1.213,
+          0.244,
+          -0.149,
+          0.106,
+          0.652,
+          0.84,
+          1.859,
+          1.902,
+          0.779,
+          0.33,
+          0.868,
+          0.845
+        ],
+        [
+          0.221,
+          0.743,
+          1.191,
+          0.339,
+          -0.16,
+          0.11,
+          0.919,
+          0.846,
+          1.81,
+          1.884,
+          0.858,
+          0.395,
+          0.954,
+          0.963
+        ],
+        [
+          0.458,
+          0.509,
+          1.168,
+          0.405,
+          -0.37,
+          0.156,
+          1.352,
+          0.929,
+          1.488,
+          1.845,
+          1.087,
+          0.786,
+          0.764,
+          1.166
+        ],
+        [
+          0.619,
+          0.415,
+          1.141,
+          0.426,
+          -0.551,
+          0.236,
+          1.289,
+          0.925,
+          1.213,
+          1.415,
+          1.211,
+          1.08,
+          0.54,
+          1.18
+        ],
+        [
+          0.719,
+          0.441,
+          1.108,
+          0.362,
+          -0.505,
+          0.34,
+          1.056,
+          0.702,
+          1.396,
+          0.734,
+          1.238,
+          1.354,
+          1.223,
+          1.49
+        ],
+        [
+          0.852,
+          0.449,
+          1.077,
+          0.267,
+          -0.382,
+          0.338,
+          0.911,
+          0.488,
+          1.333,
+          0.289,
+          1.189,
+          1.571,
+          1.551,
+          1.575
+        ],
+        [
+          0.968,
+          0.5,
+          0.991,
+          0.203,
+          -0.208,
+          0.274,
+          1.396,
+          0.21,
+          1.222,
+          0.393,
+          1.07,
+          1.728,
+          1.575,
+          1.082
+        ],
+        [
+          1.056,
+          0.612,
+          0.817,
+          0.157,
+          0.055,
+          0.242,
+          2.936,
+          -0.044,
+          1.003,
+          0.397,
+          1.442,
+          1.669,
+          1.711,
+          0.485
+        ],
+        [
+          1.139,
+          0.703,
+          0.546,
+          0.101,
+          0.338,
+          0.2,
+          -2.945,
+          -0.466,
+          0.63,
+          0.45,
+          1.894,
+          1.669,
+          1.876,
+          0.41
+        ],
+        [
+          1.234,
+          0.782,
+          0.26,
+          0.032,
+          0.798,
+          0.268,
+          -3.016,
+          -1.042,
+          0.417,
+          1.829,
+          1.696,
+          1.364,
+          1.801,
+          0.451
+        ],
+        [
+          1.323,
+          0.827,
+          0.166,
+          -0.015,
+          1.425,
+          0.178,
+          -2.947,
+          -0.566,
+          0.536,
+          0.718,
+          1.246,
+          0.788,
+          1.108,
+          0.427
+        ],
+        [
+          1.364,
+          0.862,
+          0.097,
+          0.005,
+          1.713,
+          0.182,
+          -3.117,
+          -0.423,
+          0.264,
+          0.856,
+          0.874,
+          0.555,
+          0.417,
+          0.377
+        ],
+        [
+          1.399,
+          0.845,
+          0.112,
+          0.058,
+          1.716,
+          0.112,
+          -3.138,
+          -0.359,
+          0.746,
+          1.158,
+          0.88,
+          0.727,
+          0.052,
+          0.391
+        ],
+        [
+          1.424,
+          0.806,
+          0.114,
+          0.082,
+          1.747,
+          0.033,
+          3.135,
+          -0.352,
+          1.453,
+          1.609,
+          0.99,
+          0.87,
+          0.065,
+          0.577
+        ],
+        [
+          1.414,
+          0.809,
+          0.108,
+          0.081,
+          1.771,
+          0.083,
+          -3.077,
+          -0.33,
+          1.872,
+          1.982,
+          0.951,
+          0.952,
+          0.14,
+          0.738
+        ],
+        [
+          1.362,
+          0.857,
+          0.105,
+          0.068,
+          1.783,
+          0.131,
+          -2.654,
+          -0.278,
+          2.019,
+          2.129,
+          0.93,
+          0.903,
+          0.523,
+          0.771
+        ],
+        [
+          1.312,
+          0.894,
+          0.109,
+          0.035,
+          1.755,
+          0.133,
+          -2.981,
+          -0.243,
+          2.055,
+          2.174,
+          1.023,
+          0.92,
+          0.822,
+          0.8
+        ],
+        [
+          1.272,
+          0.925,
+          0.109,
+          -0.013,
+          1.726,
+          0.078,
+          2.744,
+          -0.213,
+          2.032,
+          2.207,
+          1.146,
+          0.958,
+          0.984,
+          0.967
+        ],
+        [
+          1.207,
+          0.994,
+          0.103,
+          -0.093,
+          1.712,
+          0.04,
+          2.154,
+          -0.173,
+          1.976,
+          2.197,
+          1.262,
+          1,
+          1.024,
+          1.258
+        ],
+        [
+          1.103,
+          1.107,
+          0.088,
+          -0.201,
+          1.74,
+          0.057,
+          1.552,
+          -0.066,
+          1.79,
+          2.078,
+          1.25,
+          0.98,
+          1.208,
+          1.446
+        ],
+        [
+          0.999,
+          1.215,
+          0.081,
+          -0.304,
+          1.761,
+          0.076,
+          1.26,
+          -0.045,
+          1.645,
+          1.961,
+          1.272,
+          0.975,
+          1.409,
+          1.559
+        ],
+        [
+          0.913,
+          1.302,
+          0.085,
+          -0.366,
+          1.752,
+          0.089,
+          1.067,
+          -0.057,
+          1.594,
+          1.945,
+          1.321,
+          1.007,
+          1.497,
+          1.589
+        ]
+      ]
+    },
+    "upper": {
+      "from": 0.9,
+      "rows": [
+        [
+          0,
+          0.837,
+          1.224,
+          0.078,
+          0.025,
+          0.294,
+          -0.159,
+          0.991,
+          1.023,
+          1.208,
+          -0.003,
+          0.545,
+          0.74,
+          1.102
+        ],
+        [
+          0.064,
+          0.747,
+          1.228,
+          0.113,
+          -0.021,
+          0.222,
+          -0.397,
+          0.963,
+          1.177,
+          1.175,
+          -0.038,
+          0.566,
+          0.685,
+          1.093
+        ],
+        [
+          0.111,
+          0.679,
+          1.231,
+          0.15,
+          -0.077,
+          0.149,
+          -0.591,
+          1.007,
+          1.205,
+          1.204,
+          -0.082,
+          0.6,
+          0.639,
+          1.091
+        ],
+        [
+          0.153,
+          0.667,
+          1.469,
+          0.072,
+          -0.022,
+          0.099,
+          -0.71,
+          0.587,
+          0.861,
+          0.87,
+          -0.187,
+          0.36,
+          0.485,
+          0.582
+        ],
+        [
+          0.234,
+          0.64,
+          1.743,
+          -0.035,
+          0.101,
+          0.11,
+          -0.486,
+          0.314,
+          0.28,
+          0.355,
+          -0.381,
+          0.344,
+          0.594,
+          0.532
+        ],
+        [
+          0.294,
+          0.655,
+          1.842,
+          -0.232,
+          0.249,
+          0.093,
+          2.218,
+          2.063,
+          0.3,
+          0.337,
+          -0.625,
+          0.891,
+          0.974,
+          1.05
+        ],
+        [
+          0.298,
+          0.707,
+          1.829,
+          -0.445,
+          0.308,
+          0.19,
+          2.017,
+          2.493,
+          0.471,
+          0.158,
+          -1.517,
+          1.498,
+          1.126,
+          1.154
+        ],
+        [
+          0.266,
+          0.775,
+          1.644,
+          -0.611,
+          0.444,
+          0.244,
+          2.524,
+          2.492,
+          0.763,
+          0.278,
+          -3,
+          1.76,
+          0.427,
+          0.58
+        ],
+        [
+          0.193,
+          0.874,
+          1.328,
+          -0.74,
+          1.123,
+          0.259,
+          2.386,
+          1.923,
+          0.664,
+          0.297,
+          2.361,
+          1.387,
+          0.239,
+          0.484
+        ],
+        [
+          0.132,
+          0.968,
+          0.917,
+          -0.849,
+          2.084,
+          0.428,
+          2.478,
+          -0.165,
+          1.19,
+          1.145,
+          1.413,
+          0.659,
+          0.242,
+          0.394
+        ],
+        [
+          0.105,
+          1.035,
+          0.32,
+          -0.976,
+          2.48,
+          0.65,
+          2.719,
+          -1.337,
+          1.499,
+          1.566,
+          1.074,
+          0.399,
+          0.242,
+          0.335
+        ],
+        [
+          0.091,
+          1.059,
+          0.064,
+          -1.119,
+          1.64,
+          0.629,
+          -3.046,
+          -0.423,
+          1.652,
+          1.56,
+          2.238,
+          1.2,
+          0.378,
+          0.598
+        ],
+        [
+          0.057,
+          1.077,
+          0.088,
+          -1.197,
+          2.182,
+          0.673,
+          2.471,
+          -0.7,
+          1.849,
+          1.861,
+          2.249,
+          0.193,
+          0.993,
+          0.852
+        ],
+        [
+          0.047,
+          1.096,
+          0.11,
+          -1.27,
+          2.561,
+          0.643,
+          2.299,
+          -1.077,
+          1.937,
+          2.029,
+          1.843,
+          0.056,
+          0.896,
+          0.521
+        ],
+        [
+          0.052,
+          1.107,
+          0.118,
+          -1.284,
+          2.748,
+          0.535,
+          2.139,
+          -1.547,
+          1.866,
+          1.756,
+          1.559,
+          -0.126,
+          0.91,
+          0.326
+        ],
+        [
+          0.054,
+          1.117,
+          0.107,
+          -1.307,
+          2.811,
+          0.406,
+          2.081,
+          -1.719,
+          1.715,
+          1.455,
+          1.371,
+          -0.23,
+          0.851,
+          0.288
+        ]
+      ]
+    },
+    "gnp": {
+      "from": 0.5,
+      "rows": [
+        [
+          0,
+          0.873,
+          1.244,
+          0.051,
+          -0.139,
+          0.101,
+          0.746,
+          0.858,
+          1.909,
+          1.964,
+          0.649,
+          0.248,
+          0.659,
+          0.734
+        ],
+        [
+          0.028,
+          0.844,
+          1.225,
+          0.091,
+          -0.145,
+          0.106,
+          0.74,
+          0.84,
+          1.909,
+          1.938,
+          0.723,
+          0.296,
+          0.78,
+          0.833
+        ],
+        [
+          0.151,
+          0.723,
+          1.214,
+          0.142,
+          -0.153,
+          0.115,
+          0.764,
+          0.813,
+          1.919,
+          1.935,
+          0.771,
+          0.343,
+          0.84,
+          0.904
+        ],
+        [
+          0.364,
+          0.514,
+          1.209,
+          0.185,
+          -0.178,
+          0.12,
+          0.924,
+          0.82,
+          1.926,
+          1.934,
+          0.808,
+          0.409,
+          0.829,
+          0.951
+        ],
+        [
+          0.548,
+          0.327,
+          1.203,
+          0.228,
+          -0.279,
+          0.134,
+          1.094,
+          0.84,
+          1.884,
+          1.966,
+          0.902,
+          0.604,
+          0.71,
+          1.045
+        ],
+        [
+          0.725,
+          0.192,
+          1.174,
+          0.279,
+          -0.488,
+          0.234,
+          1.35,
+          1.028,
+          1.635,
+          1.822,
+          1.134,
+          1.017,
+          0.531,
+          1.176
+        ],
+        [
+          0.871,
+          0.163,
+          1.137,
+          0.241,
+          -0.505,
+          0.27,
+          1.373,
+          1.07,
+          1.29,
+          1.34,
+          1.241,
+          1.214,
+          0.609,
+          1.314
+        ],
+        [
+          0.987,
+          0.21,
+          1.058,
+          0.182,
+          -0.425,
+          0.329,
+          1.597,
+          1.156,
+          1.073,
+          0.807,
+          1.394,
+          1.445,
+          0.693,
+          1.566
+        ],
+        [
+          1.099,
+          0.293,
+          0.966,
+          0.108,
+          -0.217,
+          0.307,
+          1.687,
+          0.71,
+          0.75,
+          0.619,
+          1.491,
+          1.608,
+          0.906,
+          1.738
+        ],
+        [
+          1.259,
+          0.348,
+          0.823,
+          0.024,
+          0.078,
+          0.254,
+          2.038,
+          -0.186,
+          0.715,
+          0.698,
+          1.506,
+          1.697,
+          0.94,
+          1.587
+        ],
+        [
+          1.432,
+          0.399,
+          0.614,
+          -0.045,
+          0.386,
+          0.19,
+          2.409,
+          -0.673,
+          0.561,
+          0.401,
+          1.401,
+          1.562,
+          0.86,
+          0.872
+        ],
+        [
+          1.622,
+          0.443,
+          0.351,
+          -0.049,
+          0.767,
+          0.16,
+          2.537,
+          -0.779,
+          0.854,
+          1.44,
+          1.167,
+          0.993,
+          0.747,
+          0.118
+        ],
+        [
+          1.803,
+          0.449,
+          0.16,
+          0.023,
+          1.399,
+          0.254,
+          1.916,
+          -0.034,
+          1.286,
+          1.18,
+          0.613,
+          0.293,
+          0.772,
+          0.345
+        ],
+        [
+          1.992,
+          0.383,
+          0.092,
+          0.091,
+          1.647,
+          0.217,
+          2.135,
+          0.038,
+          1.58,
+          1.484,
+          0.478,
+          0.042,
+          0.833,
+          0.161
+        ],
+        [
+          2.199,
+          0.247,
+          0.089,
+          0.13,
+          1.725,
+          0.141,
+          2.8,
+          -0.016,
+          1.914,
+          2.076,
+          0.231,
+          -0.106,
+          0.685,
+          0.214
+        ],
+        [
+          2.328,
+          0.166,
+          0.092,
+          0.168,
+          1.683,
+          0.126,
+          2.748,
+          0.192,
+          1.772,
+          2.325,
+          -0.021,
+          -0.125,
+          0.228,
+          0.065
+        ],
+        [
+          2.415,
+          0.081,
+          0.091,
+          0.218,
+          1.685,
+          0.128,
+          2.527,
+          0.203,
+          1.883,
+          2.329,
+          -0.024,
+          -0.117,
+          0.233,
+          0.105
+        ],
+        [
+          2.476,
+          0.003,
+          0.09,
+          0.279,
+          1.687,
+          0.103,
+          2.39,
+          0.522,
+          1.859,
+          2.164,
+          0.128,
+          -0.095,
+          0.507,
+          0.152
+        ],
+        [
+          2.513,
+          -0.048,
+          0.091,
+          0.358,
+          1.667,
+          0.102,
+          2.274,
+          0.908,
+          1.705,
+          2.129,
+          0.163,
+          0.104,
+          0.525,
+          0.357
+        ],
+        [
+          2.522,
+          -0.047,
+          0.089,
+          0.448,
+          1.662,
+          0.113,
+          2.14,
+          1.079,
+          1.628,
+          2.119,
+          0.206,
+          0.569,
+          0.602,
+          1.224
+        ],
+        [
+          2.538,
+          -0.046,
+          0.081,
+          0.481,
+          1.673,
+          0.158,
+          1.88,
+          1.071,
+          1.765,
+          2.078,
+          0.443,
+          0.874,
+          1.057,
+          1.804
+        ],
+        [
+          2.565,
+          -0.058,
+          0.073,
+          0.477,
+          1.675,
+          0.202,
+          1.623,
+          1.021,
+          1.789,
+          1.936,
+          0.683,
+          0.978,
+          1.607,
+          2.132
+        ],
+        [
+          2.586,
+          -0.065,
+          0.064,
+          0.482,
+          1.69,
+          0.232,
+          1.629,
+          1.058,
+          1.728,
+          1.865,
+          0.756,
+          0.893,
+          1.936,
+          2.152
+        ],
+        [
+          2.575,
+          -0.046,
+          0.066,
+          0.485,
+          1.692,
+          0.201,
+          1.694,
+          0.904,
+          1.71,
+          2.161,
+          0.751,
+          0.882,
+          2.025,
+          2.092
+        ],
+        [
+          2.568,
+          -0.044,
+          0.072,
+          0.475,
+          1.674,
+          0.175,
+          1.671,
+          0.632,
+          1.99,
+          2.228,
+          0.74,
+          0.94,
+          2.001,
+          2.12
+        ],
+        [
+          2.566,
+          -0.052,
+          0.075,
+          0.455,
+          1.654,
+          0.213,
+          1.711,
+          0.4,
+          2.234,
+          2.103,
+          0.777,
+          0.954,
+          2.011,
+          2.127
+        ],
+        [
+          2.571,
+          -0.053,
+          0.068,
+          0.441,
+          1.684,
+          0.193,
+          1.826,
+          0.202,
+          1.5,
+          2.004,
+          0.758,
+          0.914,
+          2.004,
+          2.111
+        ],
+        [
+          2.565,
+          -0.045,
+          0.061,
+          0.44,
+          1.704,
+          0.202,
+          1.993,
+          0.168,
+          0.629,
+          2.01,
+          0.745,
+          0.883,
+          2.02,
+          2.101
+        ],
+        [
+          2.564,
+          -0.042,
+          0.059,
+          0.447,
+          1.71,
+          0.223,
+          2.565,
+          0.541,
+          0.414,
+          1.953,
+          0.743,
+          0.863,
+          2.036,
+          2.099
+        ],
+        [
+          2.561,
+          -0.031,
+          0.065,
+          0.479,
+          1.686,
+          0.219,
+          -3.038,
+          0.568,
+          0.786,
+          1.639,
+          0.804,
+          0.87,
+          2.044,
+          2.089
+        ],
+        [
+          2.548,
+          -0.017,
+          0.065,
+          0.486,
+          1.684,
+          0.212,
+          3.078,
+          0.502,
+          1.015,
+          1.357,
+          0.811,
+          0.875,
+          2.047,
+          2.087
+        ],
+        [
+          2.533,
+          -0.006,
+          0.068,
+          0.467,
+          1.681,
+          0.168,
+          -3.109,
+          0.44,
+          1.195,
+          1.002,
+          0.806,
+          0.908,
+          2.04,
+          2.098
+        ],
+        [
+          2.533,
+          -0.01,
+          0.066,
+          0.456,
+          1.681,
+          0.195,
+          -3.068,
+          0.356,
+          1.65,
+          0.693,
+          0.778,
+          0.926,
+          2.027,
+          2.11
+        ],
+        [
+          2.539,
+          -0.02,
+          0.071,
+          0.443,
+          1.655,
+          0.242,
+          2.887,
+          0.388,
+          1.923,
+          0.729,
+          0.767,
+          0.991,
+          2.014,
+          2.137
+        ],
+        [
+          2.545,
+          -0.027,
+          0.075,
+          0.429,
+          1.641,
+          0.258,
+          2.474,
+          0.45,
+          1.55,
+          1.056,
+          0.769,
+          0.987,
+          2.016,
+          2.113
+        ],
+        [
+          2.534,
+          -0.016,
+          0.067,
+          0.441,
+          1.667,
+          0.23,
+          1.943,
+          0.821,
+          0.698,
+          1.316,
+          0.791,
+          0.944,
+          2.057,
+          2.103
+        ],
+        [
+          2.53,
+          -0.005,
+          0.062,
+          0.459,
+          1.688,
+          0.188,
+          1.778,
+          1.23,
+          0.304,
+          1.332,
+          0.819,
+          0.913,
+          2.082,
+          2.101
+        ],
+        [
+          2.531,
+          0.001,
+          0.068,
+          0.48,
+          1.677,
+          0.173,
+          1.856,
+          1.664,
+          0.449,
+          1.142,
+          0.889,
+          0.908,
+          2.126,
+          2.088
+        ],
+        [
+          2.532,
+          -0.001,
+          0.068,
+          0.458,
+          1.678,
+          0.156,
+          1.834,
+          2.019,
+          0.575,
+          0.893,
+          0.901,
+          0.908,
+          2.141,
+          2.086
+        ],
+        [
+          2.532,
+          -0.005,
+          0.069,
+          0.428,
+          1.668,
+          0.165,
+          1.738,
+          2.118,
+          0.742,
+          0.832,
+          0.897,
+          0.921,
+          2.135,
+          2.088
+        ],
+        [
+          2.538,
+          -0.015,
+          0.07,
+          0.42,
+          1.657,
+          0.195,
+          1.849,
+          2.063,
+          1.182,
+          0.877,
+          0.875,
+          0.947,
+          2.134,
+          2.097
+        ],
+        [
+          2.548,
+          -0.029,
+          0.069,
+          0.416,
+          1.653,
+          0.23,
+          2.286,
+          1.692,
+          1.5,
+          0.863,
+          0.831,
+          0.961,
+          2.113,
+          2.107
+        ],
+        [
+          2.545,
+          -0.024,
+          0.066,
+          0.429,
+          1.664,
+          0.219,
+          2.791,
+          1.504,
+          1.592,
+          0.813,
+          0.807,
+          0.96,
+          2.102,
+          2.106
+        ],
+        [
+          2.524,
+          -0.003,
+          0.065,
+          0.443,
+          1.669,
+          0.222,
+          3.043,
+          1.206,
+          1.476,
+          1.038,
+          0.826,
+          0.942,
+          2.106,
+          2.104
+        ]
+      ]
+    }
+  },
+  "voiceMap_ih": {
+    "modi": {
+      "jab": [
+        0.72,
+        1.57,
+        1.41
+      ],
+      "cross": [
+        0.59,
+        1.53,
+        0.97
+      ],
+      "kick": [
+        0.94,
+        0.93,
+        1.16
+      ],
+      "uppercut": [
+        0.67,
+        1.32,
+        0.46
+      ],
+      "roundhouse": [
+        1.05,
+        1.33,
+        1.34
+      ],
+      "finisher": [
+        0.58,
+        0.96,
+        2.26
+      ],
+      "lowJab": [
+        0.44,
+        0.99,
+        0.82
+      ],
+      "sweep": [
+        1,
+        0.77,
+        1.34
+      ],
+      "special1": [
+        0.72,
+        1.57,
+        1.41
+      ],
+      "special2": [
+        0.94,
+        1.62,
+        0.44
+      ],
+      "airPunch": [
+        0.75,
+        1.34,
+        0.37
+      ],
+      "airKick": [
+        0.75,
+        1.34,
+        0.66
+      ]
+    },
+    "rahul": {
+      "jab": [
+        0.67,
+        1.08,
+        0.67
+      ],
+      "cross": [
+        0.77,
+        1.39,
+        0.57
+      ],
+      "kick": [
+        0.89,
+        1.34,
+        0.62
+      ],
+      "uppercut": [
+        0.56,
+        1.46,
+        1.02
+      ],
+      "roundhouse": [
+        0.85,
+        1.5,
+        0.56
+      ],
+      "finisher": [
+        1.06,
+        1.16,
+        0.87
+      ],
+      "lowJab": [
+        0.45,
+        1.2,
+        0.89
+      ],
+      "sweep": [
+        0.97,
+        0.81,
+        1.44
+      ],
+      "special1": [
+        0.67,
+        1.31,
+        0.46
+      ],
+      "special2": [
+        0.92,
+        1.18,
+        1.32
+      ],
+      "airPunch": [
+        0.64,
+        1.39,
+        0.57
+      ],
+      "airKick": [
+        0.93,
+        1.54,
+        0.69
+      ]
+    },
+    "didi": {
+      "jab": [
+        0.58,
+        1.37,
+        1.77
+      ],
+      "cross": [
+        0.61,
+        1.32,
+        1.41
+      ],
+      "kick": [
+        0.75,
+        0.83,
+        0.67
+      ],
+      "uppercut": [
+        0.57,
+        1.11,
+        0.46
+      ],
+      "roundhouse": [
+        0.79,
+        1.15,
+        1.07
+      ],
+      "finisher": [
+        0.33,
+        1,
+        0.84
+      ],
+      "lowJab": [
+        0.38,
+        0.83,
+        0.82
+      ],
+      "sweep": [
+        0.5,
+        0.1,
+        0.71
+      ],
+      "special1": [
+        0.49,
+        1.1,
+        0.74
+      ],
+      "special2": [
+        0.75,
+        1.13,
+        0.62
+      ],
+      "airPunch": [
+        0.55,
+        1.14,
+        0.34
+      ],
+      "airKick": [
+        0.75,
+        1.13,
+        0.62
+      ]
+    },
+    "trump": {
+      "jab": [
+        0.64,
+        1.4,
+        0.34
+      ],
+      "cross": [
+        0.48,
+        1.16,
+        0.77
+      ],
+      "kick": [
+        1.08,
+        1.39,
+        0.66
+      ],
+      "uppercut": [
+        0.6,
+        1.34,
+        0.46
+      ],
+      "roundhouse": [
+        1,
+        1.68,
+        0.94
+      ],
+      "finisher": [
+        0.62,
+        1.68,
+        1.41
+      ],
+      "lowJab": [
+        0.43,
+        1.29,
+        0.92
+      ],
+      "sweep": [
+        0.92,
+        0.09,
+        0.89
+      ],
+      "special1": [
+        0.48,
+        1.32,
+        0.82
+      ],
+      "special2": [
+        0.88,
+        1.35,
+        1.37
+      ],
+      "airPunch": [
+        0.68,
+        1.39,
+        0.37
+      ],
+      "airKick": [
+        1.08,
+        1.39,
+        0.66
+      ]
+    },
+    "yogi": {
+      "jab": [
+        0.74,
+        1.2,
+        0.34
+      ],
+      "cross": [
+        0.65,
+        1.2,
+        0.34
+      ],
+      "kick": [
+        0.77,
+        0.91,
+        1.04
+      ],
+      "uppercut": [
+        0.61,
+        1.31,
+        0.62
+      ],
+      "roundhouse": [
+        0.95,
+        1.1,
+        0.97
+      ],
+      "finisher": [
+        0.86,
+        1.4,
+        0.91
+      ],
+      "lowJab": [
+        0.42,
+        0.98,
+        0.86
+      ],
+      "sweep": [
+        0.94,
+        0.79,
+        1.44
+      ],
+      "special1": [
+        0.39,
+        0.46,
+        1.34
+      ],
+      "special2": [
+        0.9,
+        1.33,
+        1.07
+      ],
+      "airPunch": [
+        0.78,
+        1.23,
+        0.57
+      ],
+      "airKick": [
+        0.83,
+        1.46,
+        0.56
+      ]
+    },
+    "nitin": {
+      "jab": [
+        0.89,
+        1.39,
+        0.54
+      ],
+      "cross": [
+        0.84,
+        1.25,
+        0.34
+      ],
+      "kick": [
+        1.02,
+        1.57,
+        0.77
+      ],
+      "uppercut": [
+        0.77,
+        1.19,
+        0.46
+      ],
+      "roundhouse": [
+        0.84,
+        1.42,
+        1.04
+      ],
+      "finisher": [
+        1.12,
+        1.38,
+        1.84
+      ],
+      "lowJab": [
+        0.6,
+        1.09,
+        0.89
+      ],
+      "sweep": [
+        1.09,
+        0.67,
+        1.34
+      ],
+      "special1": [
+        0.73,
+        1.46,
+        1.17
+      ],
+      "special2": [
+        0.97,
+        1.29,
+        0.71
+      ],
+      "airPunch": [
+        0.9,
+        1.25,
+        0.34
+      ],
+      "airKick": [
+        0.78,
+        1.27,
+        0.69
+      ]
+    },
+    "ravi": {
+      "jab": [
+        0.73,
+        1.28,
+        0.57
+      ],
+      "cross": [
+        0.72,
+        1.49,
+        1.77
+      ],
+      "kick": [
+        0.82,
+        1.38,
+        0.76
+      ],
+      "uppercut": [
+        0.72,
+        1.07,
+        0.46
+      ],
+      "roundhouse": [
+        0.92,
+        0.61,
+        1.69
+      ],
+      "finisher": [
+        0.91,
+        1.26,
+        1.94
+      ],
+      "lowJab": [
+        0.53,
+        1.07,
+        0.92
+      ],
+      "sweep": [
+        0.94,
+        0.57,
+        1.34
+      ],
+      "special1": [
+        0.69,
+        1.18,
+        1.64
+      ],
+      "special2": [
+        0.75,
+        1.41,
+        0.5
+      ],
+      "airPunch": [
+        0.82,
+        1.13,
+        0.37
+      ],
+      "airKick": [
+        0.67,
+        0.95,
+        0.32
+      ]
+    },
+    "lalu": {
+      "jab": [
+        0.76,
+        1.02,
+        0.34
+      ],
+      "cross": [
+        0.73,
+        1.11,
+        0.59
+      ],
+      "kick": [
+        0.86,
+        0.93,
+        1.27
+      ],
+      "uppercut": [
+        0.64,
+        1.28,
+        0.99
+      ],
+      "roundhouse": [
+        0.76,
+        1.43,
+        0.94
+      ],
+      "finisher": [
+        0.73,
+        1.36,
+        1.04
+      ],
+      "lowJab": [
+        0.6,
+        0.54,
+        1.04
+      ],
+      "sweep": [
+        0.75,
+        0.12,
+        0.89
+      ],
+      "special1": [
+        0.75,
+        1.38,
+        1.77
+      ],
+      "special2": [
+        0.92,
+        0.83,
+        0.94
+      ],
+      "airPunch": [
+        0.74,
+        1.17,
+        0.57
+      ],
+      "airKick": [
+        0.84,
+        1.18,
+        0.66
+      ]
+    },
+    "mbapu": {
+      "jab": [
+        0.78,
+        1.42,
+        0.61
+      ],
+      "cross": [
+        0.85,
+        1.3,
+        0.37
+      ],
+      "kick": [
+        0.8,
+        1.24,
+        0.69
+      ],
+      "uppercut": [
+        0.72,
+        1.22,
+        0.49
+      ],
+      "roundhouse": [
+        1.04,
+        1.05,
+        1.01
+      ],
+      "finisher": [
+        1,
+        1.5,
+        0.97
+      ],
+      "lowJab": [
+        0.48,
+        1,
+        0.89
+      ],
+      "sweep": [
+        0.75,
+        0.03,
+        0.92
+      ],
+      "special1": [
+        0.79,
+        1.65,
+        1.44
+      ],
+      "special2": [
+        0.95,
+        1.57,
+        0.47
+      ],
+      "airPunch": [
+        0.85,
+        1.3,
+        0.37
+      ],
+      "airKick": [
+        1.1,
+        1.14,
+        1.44
+      ]
+    },
+    "putin": {
+      "jab": [
+        0.75,
+        1.37,
+        0.57
+      ],
+      "cross": [
+        0.77,
+        1.59,
+        1.41
+      ],
+      "kick": [
+        0.97,
+        1,
+        1.27
+      ],
+      "uppercut": [
+        0.68,
+        1.46,
+        0.62
+      ],
+      "roundhouse": [
+        0.94,
+        1.32,
+        0.71
+      ],
+      "finisher": [
+        0.39,
+        0.47,
+        1.34
+      ],
+      "lowJab": [
+        0.6,
+        0.55,
+        1.21
+      ],
+      "sweep": [
+        0.8,
+        0.08,
+        0.89
+      ],
+      "special1": [
+        0.75,
+        1.6,
+        1.77
+      ],
+      "special2": [
+        0.89,
+        0.99,
+        1.04
+      ],
+      "airPunch": [
+        0.83,
+        1.25,
+        0.37
+      ],
+      "airKick": [
+        0.8,
+        1.28,
+        0.69
+      ]
+    },
+    "kim_jong_un": {
+      "jab": [
+        0.75,
+        1.52,
+        0.41
+      ],
+      "cross": [
+        0.77,
+        1.36,
+        0.44
+      ],
+      "kick": [
+        0.98,
+        0.7,
+        0.91
+      ],
+      "uppercut": [
+        0.8,
+        1.09,
+        2.67
+      ],
+      "roundhouse": [
+        1.04,
+        0.93,
+        0.96
+      ],
+      "finisher": [
+        1.05,
+        1.34,
+        1.81
+      ],
+      "lowJab": [
+        0.6,
+        0.9,
+        0.79
+      ],
+      "sweep": [
+        0.82,
+        0.17,
+        0.87
+      ],
+      "special1": [
+        0.91,
+        2.01,
+        1.29
+      ],
+      "special2": [
+        0.97,
+        1.46,
+        0.71
+      ],
+      "airPunch": [
+        0.81,
+        1.42,
+        0.49
+      ],
+      "airKick": [
+        0.81,
+        0.96,
+        0.76
+      ]
+    },
+    "melodi": {
+      "jab": [
+        0.52,
+        0.95,
+        0.36
+      ],
+      "cross": [
+        0.65,
+        1.07,
+        0.41
+      ],
+      "kick": [
+        0.85,
+        1.34,
+        0.67
+      ],
+      "uppercut": [
+        1,
+        1.16,
+        0.87
+      ],
+      "roundhouse": [
+        0.87,
+        1.42,
+        0.42
+      ],
+      "finisher": [
+        0.9,
+        1.23,
+        1.17
+      ],
+      "lowJab": [
+        0.81,
+        1.05,
+        0.67
+      ],
+      "sweep": [
+        0.75,
+        1.31,
+        1.49
+      ],
+      "special1": [
+        0.91,
+        0.99,
+        2.17
+      ],
+      "special2": [
+        0.92,
+        1.3,
+        0.86
+      ],
+      "airPunch": [
+        0.66,
+        0.96,
+        0.41
+      ],
+      "airKick": [
+        0.91,
+        1.42,
+        0.51
+      ]
+    },
+    "hitler": {
+      "jab": [
+        0.76,
+        0.91,
+        0.41
+      ],
+      "cross": [
+        0.84,
+        0.92,
+        0.67
+      ],
+      "kick": [
+        0.77,
+        0.69,
+        0.97
+      ],
+      "uppercut": [
+        0.73,
+        1.26,
+        0.47
+      ],
+      "roundhouse": [
+        0.93,
+        1.53,
+        0.92
+      ],
+      "finisher": [
+        0.62,
+        1.07,
+        0.62
+      ],
+      "lowJab": [
+        0.69,
+        0.82,
+        0.47
+      ],
+      "sweep": [
+        0.61,
+        0.51,
+        0.97
+      ],
+      "special1": [
+        0.83,
+        1.48,
+        0.62
+      ],
+      "special2": [
+        0.56,
+        1.35,
+        0.74
+      ],
+      "airPunch": [
+        0.7,
+        1.32,
+        0.44
+      ],
+      "airKick": [
+        0.58,
+        1.2,
+        0.36
+      ]
+    },
+    "queen_elizabeth": {
+      "jab": [
+        0.68,
+        1.51,
+        0.36
+      ],
+      "cross": [
+        0.6,
+        1.4,
+        0.34
+      ],
+      "kick": [
+        0.88,
+        0.46,
+        0.61
+      ],
+      "uppercut": [
+        0.78,
+        1.7,
+        1.41
+      ],
+      "roundhouse": [
+        0.52,
+        0.9,
+        0.84
+      ],
+      "finisher": [
+        0.66,
+        0.05,
+        1.01
+      ],
+      "lowJab": [
+        0.71,
+        1.1,
+        0.44
+      ],
+      "sweep": [
+        0.7,
+        0.03,
+        1.02
+      ],
+      "special1": [
+        0.73,
+        0.03,
+        0.89
+      ],
+      "special2": [
+        0.93,
+        1.1,
+        0.72
+      ],
+      "airPunch": [
+        0.72,
+        0.93,
+        0.49
+      ],
+      "airKick": [
+        0.86,
+        1.43,
+        0.46
+      ]
+    },
+    "amit": {
+      "jab": [
+        0.8,
+        1.25,
+        0.57
+      ],
+      "cross": [
+        0.63,
+        1.21,
+        0.74
+      ],
+      "kick": [
+        0.91,
+        0.9,
+        1.27
+      ],
+      "uppercut": [
+        0.69,
+        1.34,
+        0.62
+      ],
+      "roundhouse": [
+        1,
+        0.98,
+        0.97
+      ],
+      "finisher": [
+        0.98,
+        0.8,
+        0.89
+      ],
+      "lowJab": [
+        0.66,
+        1.06,
+        0.19
+      ],
+      "sweep": [
+        1.04,
+        0.64,
+        1.34
+      ],
+      "special1": [
+        0.83,
+        1.24,
+        0.46
+      ],
+      "special2": [
+        0.91,
+        1.21,
+        0.71
+      ],
+      "airPunch": [
+        0.82,
+        1.13,
+        0.34
+      ],
+      "airKick": [
+        0.91,
+        1.21,
+        0.71
+      ]
+    },
+    "dhruv": {
+      "jab": [
+        0.62,
+        1.33,
+        0.51
+      ],
+      "cross": [
+        0.81,
+        1.27,
+        0.21
+      ],
+      "kick": [
+        0.89,
+        0.96,
+        0.87
+      ],
+      "uppercut": [
+        0.66,
+        1.19,
+        0.46
+      ],
+      "roundhouse": [
+        1.09,
+        1.41,
+        1.34
+      ],
+      "finisher": [
+        1.01,
+        1.23,
+        1.32
+      ],
+      "lowJab": [
+        0.65,
+        1.19,
+        0.27
+      ],
+      "sweep": [
+        0.81,
+        0.09,
+        0.89
+      ],
+      "special1": [
+        0.69,
+        1.39,
+        0.44
+      ],
+      "special2": [
+        0.99,
+        1.68,
+        0.44
+      ],
+      "airPunch": [
+        0.62,
+        1.33,
+        0.51
+      ],
+      "airKick": [
+        1.02,
+        1.6,
+        0.69
+      ]
+    },
+    "akhilesh": {
+      "jab": [
+        0.71,
+        1.29,
+        0.57
+      ],
+      "cross": [
+        0.64,
+        1.26,
+        0.59
+      ],
+      "kick": [
+        0.88,
+        0.92,
+        1.16
+      ],
+      "uppercut": [
+        0.57,
+        1.39,
+        0.62
+      ],
+      "roundhouse": [
+        1.01,
+        1.5,
+        0.77
+      ],
+      "finisher": [
+        0.78,
+        1.17,
+        1.37
+      ],
+      "lowJab": [
+        0.5,
+        0.64,
+        1.07
+      ],
+      "sweep": [
+        0.74,
+        0.05,
+        0.89
+      ],
+      "special1": [
+        0.45,
+        1.22,
+        0.82
+      ],
+      "special2": [
+        0.88,
+        0.99,
+        1.04
+      ],
+      "airPunch": [
+        0.71,
+        1.21,
+        0.34
+      ],
+      "airKick": [
+        0.77,
+        1.22,
+        0.69
+      ]
+    },
+    "vijay": {
+      "jab": [
+        0.66,
+        0.95,
+        0.64
+      ],
+      "cross": [
+        0.53,
+        1.04,
+        0.74
+      ],
+      "kick": [
+        0.93,
+        1.08,
+        0.67
+      ],
+      "uppercut": [
+        0.74,
+        1.15,
+        0.46
+      ],
+      "roundhouse": [
+        1.05,
+        1.24,
+        1.31
+      ],
+      "finisher": [
+        0.63,
+        0.95,
+        2.26
+      ],
+      "lowJab": [
+        0.46,
+        0.95,
+        0.86
+      ],
+      "sweep": [
+        0.81,
+        0.09,
+        1.01
+      ],
+      "special1": [
+        0.69,
+        1.35,
+        0.51
+      ],
+      "special2": [
+        1.13,
+        1.23,
+        1.33
+      ],
+      "airPunch": [
+        0.82,
+        1.36,
+        0.57
+      ],
+      "airKick": [
+        1.06,
+        1.58,
+        0.69
+      ]
+    },
+    "amitabh": {
+      "jab": [
+        0.74,
+        1.19,
+        0.41
+      ],
+      "cross": [
+        0.88,
+        1.22,
+        0.67
+      ],
+      "kick": [
+        1.02,
+        1.03,
+        1.27
+      ],
+      "uppercut": [
+        0.75,
+        1.09,
+        0.44
+      ],
+      "roundhouse": [
+        1.09,
+        1.03,
+        0.96
+      ],
+      "finisher": [
+        0.75,
+        1.79,
+        0.62
+      ],
+      "lowJab": [
+        0.53,
+        1.03,
+        0.84
+      ],
+      "sweep": [
+        0.83,
+        0.16,
+        0.87
+      ],
+      "special1": [
+        0.84,
+        1.58,
+        0.66
+      ],
+      "special2": [
+        1.15,
+        1.45,
+        1.84
+      ],
+      "airPunch": [
+        0.9,
+        1.4,
+        0.37
+      ],
+      "airKick": [
+        0.84,
+        1.36,
+        0.69
+      ]
+    },
+    "samay": {
+      "jab": [
+        0.69,
+        1.51,
+        0.36
+      ],
+      "cross": [
+        0.79,
+        1.4,
+        0.44
+      ],
+      "kick": [
+        0.91,
+        1.09,
+        0.74
+      ],
+      "uppercut": [
+        0.74,
+        1.23,
+        0.19
+      ],
+      "roundhouse": [
+        0.9,
+        1.74,
+        0.59
+      ],
+      "finisher": [
+        0.84,
+        1.7,
+        1.41
+      ],
+      "lowJab": [
+        0.66,
+        1.14,
+        0.36
+      ],
+      "sweep": [
+        0.84,
+        0.08,
+        0.89
+      ],
+      "special1": [
+        0.81,
+        1.53,
+        2.94
+      ],
+      "special2": [
+        0.89,
+        1.76,
+        0.99
+      ],
+      "airPunch": [
+        0.82,
+        1.47,
+        0.57
+      ],
+      "airKick": [
+        1.05,
+        1.56,
+        0.69
+      ]
+    }
+  },
+  "hitSoundMap_oh": {
+    "hp": 2,
+    "power": 1.15,
+    "super": 0.4,
+    "regen": 2,
+    "regenDelay": 3,
+    "budgetShare": 0.25,
+    "budgetSeconds": 15
+  },
+  "nirmalaBudget2026_Nu": {
+    "startLine": 7271,
+    "endLine": 7446,
+    "timelines": [],
+    "gstSlabs": [
+      "5%",
+      "12%",
+      "18%",
+      "28%"
+    ]
+  },
+  "combatHelpers_lines": {
+    "hitResolve_kE": 29562,
+    "blockResolve_AE": 29567,
+    "comboScaling_jE": 29642,
+    "grabResolve_NE": 29661,
+    "roundEval_IE": 29971,
+    "matchEval_LE": 29995,
+    "s400Radar_tD": 30281,
+    "matchEngine_rO": 31681
+  }
+}

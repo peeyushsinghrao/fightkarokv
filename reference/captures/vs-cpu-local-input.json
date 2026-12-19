@@ -1,0 +1,43 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": false
+  },
+  "start_url": {
+    "url": "http://127.0.0.1:4173/",
+    "query": [
+      { "name": "mobile", "value": { "source": "literal", "value": "1" } }
+    ]
+  },
+  "storage": {
+    "local_storage": [
+      {
+        "origin": "http://127.0.0.1:4173",
+        "entries": [
+          { "name": "sansad-showdown:legal-v1", "value": { "source": "literal", "value": "1" } }
+        ]
+      }
+    ]
+  },
+  "actions": [
+    { "step_id": "wait_title", "action": "wait_for", "locator": { "kind": "css", "selector": "#title:not(.hidden)" }, "state": "visible", "timeout_ms": 45000 },
+    { "step_id": "enter_select", "action": "click", "locator": { "kind": "css", "selector": "#title" }, "timeout_ms": 10000 },
+    { "step_id": "wait_fight_btn", "action": "wait_for", "locator": { "kind": "css", "selector": "#fight-btn:not(:disabled)" }, "state": "visible", "timeout_ms": 20000 },
+    { "step_id": "click_fight", "action": "click", "locator": { "kind": "css", "selector": "#fight-btn" }, "timeout_ms": 10000 },
+    { "step_id": "wait_hud", "action": "wait_for", "locator": { "kind": "css", "selector": "#hud:not(.hidden)" }, "state": "visible", "timeout_ms": 20000 },
+    { "step_id": "fight_intro_settle", "action": "wait_for_timeout", "duration_ms": 4500 },
+    { "step_id": "punch_1", "action": "press", "locator": { "kind": "css", "selector": "body" }, "key": "KeyJ", "timeout_ms": 5000 },
+    { "step_id": "punch_2", "action": "press", "locator": { "kind": "css", "selector": "body" }, "key": "KeyJ", "timeout_ms": 5000 },
+    { "step_id": "kick_1", "action": "press", "locator": { "kind": "css", "selector": "body" }, "key": "KeyK", "timeout_ms": 5000 },
+    { "step_id": "combat_settle", "action": "wait_for_timeout", "duration_ms": 1500 },
+    { "step_id": "pause_click", "action": "click", "locator": { "kind": "css", "selector": "#pause-btn" }, "timeout_ms": 10000 },
+    { "step_id": "pause_settle", "action": "wait_for_timeout", "duration_ms": 500 }
+  ],
+  "capture": {
+    "after_each_step": ["screenshot"],
+    "at_end": ["url", "dom", "storage"],
+    "events": ["console", "page-errors", "network", "websockets"],
+    "network": { "header_values": false, "request_body": false, "response_body": false }
+  }
+}

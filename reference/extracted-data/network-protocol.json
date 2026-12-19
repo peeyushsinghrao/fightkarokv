@@ -1,0 +1,93 @@
+{
+  "sourceBundles": [
+    "main-CCWTWGpF.js",
+    "rooms-gTsKdpkn.js",
+    "types-BcWGTVRW.js"
+  ],
+  "apiEndpoints_main": [
+    "/api/auth",
+    "/api/coins",
+    "/api/mm/leaderboard",
+    "/api/mm/me",
+    "/api/mm/rematch",
+    "/api/mm/result",
+    "/api/pay",
+    "/api/profile"
+  ],
+  "endpoints_rooms": [
+    "/api/ice",
+    "/api/room"
+  ],
+  "roomMessageTypes": [
+    "rollback"
+  ],
+  "iceServers": [],
+  "rankedTiers_cw": [
+    {
+      "id": "karyakarta",
+      "name": "Karyakarta",
+      "min": 0,
+      "color": "#b08d6a",
+      "icon": "🪧"
+    },
+    {
+      "id": "parshad",
+      "name": "Parshad",
+      "min": 900,
+      "color": "#9fb4c7",
+      "icon": "📣"
+    },
+    {
+      "id": "vidhayak",
+      "name": "Vidhayak",
+      "min": 1050,
+      "color": "#e0b84a",
+      "icon": "🎖️"
+    },
+    {
+      "id": "saansad",
+      "name": "Saansad",
+      "min": 1200,
+      "color": "#4fc3a1",
+      "icon": "🏛️"
+    },
+    {
+      "id": "mantri",
+      "name": "Mantri",
+      "min": 1350,
+      "color": "#7aa7ff",
+      "icon": "💼"
+    },
+    {
+      "id": "samrat",
+      "name": "Kursi Samrat",
+      "min": 1500,
+      "color": "#ff7a59",
+      "icon": "👑"
+    }
+  ],
+  "netcodeSymbols_lines": {
+    "inputCodec": [
+      26994,
+      26998,
+      27012,
+      27021
+    ],
+    "jitterBuffer_YC": 27034,
+    "inputDelay_ZC_XC": [
+      27081,
+      27078
+    ],
+    "guestRollback_XE": 30248,
+    "peerWrapper_rw": 27103,
+    "rankedUI_Aw": 27625,
+    "abandonAdjudicator_gw_xN": [
+      27329,
+      35997,
+      35846
+    ],
+    "matchHistory_Nw": 27969
+  },
+  "typesChunkBytes": 1333,
+  "roomsChunkLines": 706
+}

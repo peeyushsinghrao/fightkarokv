@@ -1,0 +1,14 @@
+# private: teacher photos, baked faces, generated overlay, local DB/passwords
+staff/photos/
+staff/work/
+staff/out/
+app/public/
+app/data/
+# dependencies
+node_modules/
+tools/node_modules/
+app/node_modules/
+netlify-site/
+
+# Local Netlify folder
+.netlify

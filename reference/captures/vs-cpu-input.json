@@ -1,0 +1,33 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": true
+  },
+  "start_url": {
+    "url": "https://fightkaro.com/",
+    "query": []
+  },
+  "actions": [
+    { "step_id": "wait_legal", "action": "wait_for", "locator": { "kind": "css", "selector": "#legal-ok" }, "state": "visible", "timeout_ms": 30000 },
+    { "step_id": "accept_legal", "action": "click", "locator": { "kind": "css", "selector": "#legal-ok" } },
+    { "step_id": "wait_title", "action": "wait_for", "locator": { "kind": "css", "selector": "#title:not(.hidden)" }, "state": "visible", "timeout_ms": 90000 },
+    { "step_id": "enter_select", "action": "click", "locator": { "kind": "css", "selector": "#title" } },
+    { "step_id": "wait_fight_btn", "action": "wait_for", "locator": { "kind": "css", "selector": "#fight-btn:not(:disabled)" }, "state": "visible", "timeout_ms": 30000 },
+    { "step_id": "click_fight", "action": "click", "locator": { "kind": "css", "selector": "#fight-btn" } },
+    { "step_id": "wait_hud", "action": "wait_for", "locator": { "kind": "css", "selector": "#hud:not(.hidden)" }, "state": "visible", "timeout_ms": 30000 },
+    { "step_id": "fight_intro_settle", "action": "wait_for_timeout", "duration_ms": 4500 },
+    { "step_id": "punch_1", "action": "press", "locator": { "kind": "css", "selector": "body" }, "key": "KeyJ" },
+    { "step_id": "punch_2", "action": "press", "locator": { "kind": "css", "selector": "body" }, "key": "KeyJ" },
+    { "step_id": "kick_1", "action": "press", "locator": { "kind": "css", "selector": "body" }, "key": "KeyK" },
+    { "step_id": "combat_settle", "action": "wait_for_timeout", "duration_ms": 1500 },
+    { "step_id": "pause_click", "action": "click", "locator": { "kind": "css", "selector": "#pause-btn" } },
+    { "step_id": "pause_settle", "action": "wait_for_timeout", "duration_ms": 600 }
+  ],
+  "capture": {
+    "after_each_step": ["screenshot"],
+    "at_end": ["url", "dom", "storage"],
+    "events": ["console", "page-errors", "network", "websockets"],
+    "network": { "header_values": false, "request_body": false, "response_body": false }
+  }
+}

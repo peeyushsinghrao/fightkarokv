@@ -1,0 +1,39 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": true
+  },
+  "start_url": {
+    "url": "http://127.0.0.1:4173/",
+    "query": []
+  },
+  "environment": {
+    "viewport": { "width": 960, "height": 540, "device_scale_factor": 1 }
+  },
+  "storage": {
+    "local_storage": [
+      {
+        "origin": "http://127.0.0.1:4173",
+        "entries": [
+          { "name": "sansad-showdown:legal-v1", "value": { "source": "literal", "value": "1" } },
+          { "name": "sansad-showdown:gfx", "value": { "source": "literal", "value": "saver" } }
+        ]
+      }
+    ]
+  },
+  "actions": [
+    { "step_id": "wait_title", "action": "wait_for", "locator": { "kind": "css", "selector": "#title:not(.hidden)" }, "state": "visible", "timeout_ms": 95000 },
+    { "step_id": "enter_select", "action": "click", "locator": { "kind": "css", "selector": "#title" }, "timeout_ms": 10000 },
+    { "step_id": "wait_select", "action": "wait_for", "locator": { "kind": "css", "selector": "#select:not(.hidden)" }, "state": "visible", "timeout_ms": 15000 },
+    { "step_id": "open_daily", "action": "click", "locator": { "kind": "css", "selector": "#daily-btn" }, "timeout_ms": 10000 },
+    { "step_id": "close_daily", "action": "click", "locator": { "kind": "css", "selector": "#daily-panel .st-close" }, "timeout_ms": 10000 },
+    { "step_id": "open_styles", "action": "click", "locator": { "kind": "css", "selector": "#coin-btn" }, "timeout_ms": 10000 }
+  ],
+  "capture": {
+    "after_each_step": ["screenshot"],
+    "at_end": ["url", "dom", "storage"],
+    "events": ["console", "page-errors"],
+    "network": { "header_values": false, "request_body": false, "response_body": false }
+  }
+}

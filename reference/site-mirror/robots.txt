@@ -1,0 +1,6 @@
+# Sansad Showdown (fightkaro.com). Every page is open to search engines; the game's API is not a page.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://fightkaro.com/sitemap.xml
