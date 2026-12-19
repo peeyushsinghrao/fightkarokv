@@ -157,7 +157,14 @@ outward('after fix')
 import xatlas
 lv = np.array([v.co[:] for v in low.data.vertices], np.float32)
 lf = np.array([p.vertices[:] for p in low.data.polygons], np.uint32)
-atlas = xatlas.Atlas(); atlas.add_mesh(lv, lf)
+# give the face more of the texture: scale it up for the unwrap only, so its charts come out bigger
+fs = float(opt.get('faceScale', 1))
+lvu = lv.copy()
+if fs != 1:
+    hc = jget('Head'); hz = jget('Neck').z
+    wf = np.clip((lv[:, 2] - (hz - 0.02)) / 0.04, 0, 1) * np.clip((hc.y - lv[:, 1]) / 0.03 + 0.5, 0, 1)
+    lvu = lv + (lv - np.array(hc[:], np.float32)) * ((fs - 1) * wf)[:, None]
+atlas = xatlas.Atlas(); atlas.add_mesh(lvu.astype(np.float32), lf)
 po = xatlas.PackOptions(); po.resolution = TEX; po.padding = 6; po.bilinear = True
 co_ = xatlas.ChartOptions(); co_.max_iterations = 2
 atlas.generate(co_, po)

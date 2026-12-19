@@ -1,5 +1,5 @@
 {
- "note": "Clean rebuild (tools/sumo3d/cleanbuild.py) of Kunal's 2M-triangle model: arms posed out to an A-pose, head turned to face forward, made solid, even voxel retopology thinned to 40k triangles, xatlas UVs, his own colours and a normal map baked from the full-detail model. Previous settings: archive/sumo_sonii.scan40k.json.",
+ "note": "Clean rebuild (tools/sumo3d/cleanbuild.py) of Kunal's 2M-triangle model: arms posed out to an A-pose, head turned to face forward, made solid, even voxel retopology thinned to 40k triangles, xatlas UVs, his own colours and a normal map baked from the full-detail model. Previous settings: archive/sumo_sonii.scan40k.json. v2: face rebuilt from his reference picture with tools/sumo3d/face.py (settings in sumo_sonii.face.json), on a rebuild unwrapped with --faceScale=3.5 so the face gets more texture; v1 is kept in staff/v1/.",
  "source": "staff/sumo3d/sumo_sonii.source.glb",
  "base": "nitin",
  "height": 1.75,

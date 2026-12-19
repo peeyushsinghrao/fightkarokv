@@ -69,3 +69,17 @@ clean game mesh before rigging:
    poses the arms out (A-pose) and the head forward, makes the body solid, even voxel retopology thinned
    to 40k triangles, xatlas UVs, bakes the scan's own colours and a normal map at 2048. Needs `pip install xatlas`.
 5. set `yaw` 0, drop `headTurn`/`capArmCut`, add `keepArmContact` and `singleSided`, and run make.mjs as usual.
+
+## Rebuilding the face from a picture (face.py)
+
+`staff/sumo3d/sumo_sonii.face.json` holds the camera that matches the picture's 3/4 view and 17
+face landmarks (eyes, brows, nose, mouth, chin) marked on a render of the model and on the picture.
+
+1. Rebuild the clean model with a bigger face in the texture: `cleanbuild.py ... --faceScale=3.5`
+2. `python3 tools/sumo3d/face.py <clean.glb> staff/sumo3d/sumo_sonii.face.json <prefix> --grow=16 --feather=10 [--debug=dir]`
+   moves the face vertices toward the picture's proportions (mirrored so the face stays symmetric),
+   projects the picture's face onto the model (the side the picture doesn't show comes from the
+   mirror), tones it to the model's own skin and clears the old wrinkles from the normal map.
+3. `node tools/sumo3d/applyface.mjs <clean.glb> <prefix> staff/sumo3d/sumo_sonii.source.glb`, then make.mjs.
+
+The version before the face rebuild is kept in `staff/v1/`.
