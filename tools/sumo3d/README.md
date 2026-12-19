@@ -1,0 +1,38 @@
+# sumo3d: image-to-3D model -> playable staff fighter
+
+Turns a static, textured GLB made from a picture (Meshy, Tripo or any image-to-3D tool) into a fighter that
+uses Nitin's 22-bone skeleton and all 22 of his move clips, so every move, super and entrance just works.
+
+## Needs
+- Node deps in `tools/` (`npm ci` there).
+- Blender as a Python module: `pip install bpy scipy` (Python 3.11+). The pip build can't read Draco files,
+  so the pipeline always hands Blender Draco-free copies.
+- Chrome/Chromium for the previews and the smoke test (`CHROME_PATH` env var, defaults to the Windows Chrome path).
+
+## Steps
+1. Make the model on meshy.ai or tripo3d.ai from the character picture (texture on; T-pose or A-pose if offered)
+   and save it as `staff/sumo3d/<id>.source.glb`.
+2. `node tools/sumo3d/make.mjs <id>`: the first run writes a joint guess to `staff/work/<id>.fit.json` and a
+   front/side drawing to `staff/work/<id>.fit.png` (grid = 10 cm, left joints red, right blue). Move the joints
+   onto the model (only the Left side and the middle are needed; Right mirrors Left), then put them in
+   `staff/sumo3d/<id>.json` under `"joints"`.
+3. `node tools/sumo3d/make.mjs <id> --build`: skins desktop (60k tris, 2048 texture) and mobile (24k tris,
+   1024 texture) versions, writes them to `staff/models/` (committed) and `staff/out/`, renders the select-screen
+   portrait, and rebuilds the Staff Room overlay.
+4. Check in the game: `node tools/sumo3d/smoke.mjs <outDir> [--mobile]` screenshots select, entrance, punch,
+   kick, grab and the Super, and fails on any page error or missing file.
+
+## Config (`staff/sumo3d/<id>.json`)
+`source`, `height` (normalized height, default 1.75; the spec's `modelHeight` scales him in the game),
+`yaw` (degrees, if the source doesn't face +Z), `tris.desktop` / `tris.mobile`, `voxel` (weight-solve voxel size,
+default 0.012 m), `armRadius` (default 0.07 m), `smooth` (weight smoothing passes, default 3), `portrait`
+(extra render-glb options), `joints`.
+
+## How it works
+- `normalize.mjs`: bakes node transforms, turns +Z forward, feet on y=0, scales to `height`.
+- `rig.py` + `voxelweights.py`: builds bones at the fit joints and computes skin weights by geodesic distance
+  through a voxelized body (Blender's heat solve fails on most image-to-3D meshes). Legs don't pull skin above
+  the hips; arms don't pull the torso they hang against.
+- `assemble.mjs`: keeps Nitin's bone rest rotations (the game's procedural poses depend on them), gives the
+  bones the model's own lengths, builds inverse bind matrices from the fit pose (so any source pose works),
+  scales the Hips translation keys to the new hip height, then writes Draco + WebP.
